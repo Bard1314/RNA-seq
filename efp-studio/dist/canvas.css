@@ -1,0 +1,9 @@
+#artboard-settings .paper-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 3px}
+#artboard-settings .paper-inputs label{min-width:0;font-size:.84rem;font-weight:500;color:var(--muted)}
+#artboard-settings input{box-sizing:border-box;display:block;width:100%;min-width:0;margin-top:3px;padding:6px 7px;border:1px solid #cbd5cb;background:white;color:var(--ink);border-radius:6px;font:inherit}
+#artboard-settings input[aria-invalid=true]{border-color:#a34a36}
+#paper-orientation{margin-left:8px;font-size:.8rem;color:var(--muted)}
+#paper-error{font-size:.82rem;color:#963d2e;margin-top:6px}
+#plate-preview.paper-proof{display:flex;align-items:center;justify-content:center;min-height:0;overflow:visible}
+#plate-preview.paper-proof>svg{box-sizing:content-box;display:block;width:min(100%, calc(53vh * var(--paper-aspect)));height:auto;max-height:none;flex:none;margin:0;outline:1px solid #d5dbd4}
+@media(max-width:680px){#artboard-settings{grid-column:1 / -1}#plate-preview.paper-proof>svg{width:min(100%,calc(37dvh * var(--paper-aspect)))}}

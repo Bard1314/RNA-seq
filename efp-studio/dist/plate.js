@@ -197,13 +197,14 @@
       }
     }
 
-    function svg({startRow=0,rowCount=rows.length}={}) {
+    function svg({startRow=0,rowCount=rows.length, previewRows=rowCount}={}) {
       if (!Number.isInteger(startRow) || startRow<0 || startRow>=rows.length ||
           !Number.isInteger(rowCount) || rowCount<1) throw new Error('组合图行范围无效。');
       const end = Math.min(rows.length,startRow+rowCount);
+      const renderEnd = Math.min(end,startRow+previewRows);
       const partial = startRow!==0 || end!==rows.length;
       const firstIndex = startRow*columns;
-      const lastIndex = Math.min(ordered.length,end*columns);
+      const lastIndex = Math.min(ordered.length,renderEnd*columns);
       const height = figureHeight(startRow,end);
       const subject=first.template ? first.templateName : 'Expression';
       const root = element(null,'svg',{version:'1.1',width:(width/unitsPerMM)+'mm',height:(height/unitsPerMM)+'mm',
@@ -228,7 +229,7 @@
         label(root,margin,margin+5,'Genes '+(firstIndex+1)+'–'+lastIndex+' / '+ordered.length,10,{fill:secondary});
       }
       let top = margin + (partial ? continuationHeader : shortHeader);
-      for (let r=startRow;r<end;r++) {
+      for (let r=startRow;r<renderEnd;r++) {
         const row=rows[r];
         const rowGroup=element(root,'g',{'data-plate-row':r,'data-y':top,'data-height':row.height,
           transform:'translate(0 '+top+')'});
@@ -237,6 +238,7 @@
         }
         top += row.height+rowGap;
       }
+      top += rowOffsets[end]-rowOffsets[renderEnd];
       drawFooter(root,top-rowGap+15,gradientID);
       return root;
     }

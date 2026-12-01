@@ -55,6 +55,7 @@
     const missing = config.color(null, max);
     const palette = Array.from(config.palette);
     return {
+      artboard:config.artboard ? {...config.artboard} : null,
       sizePercent:window.EfpSize.validate(config.sizePercent), gene: xmlText(config.gene), matrixName: xmlText(config.matrixName || ''), 
       template:config.template || null, templateName: xmlText(config.template?.name || config.templateName || 'template.svg'), unit: config.unit || 'FPKM',
       log: Boolean(config.log), scope: config.scope, sampleNames: Array.from(config.sampleNames, n => xmlText(n)),
@@ -365,6 +366,7 @@
       legend.append(svgNode('rect', {x:187,y:287,width:12,height:12,rx:1,fill:config.missing,stroke:'#98a497','stroke-width':0.65}));
       legend.append(svgNode('text', {x:205,y:298,'font-size':13,fill:ink}, 'NA'));
     }
+    window.EfpCanvas.fit(svg,config.artboard);
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
   }
 

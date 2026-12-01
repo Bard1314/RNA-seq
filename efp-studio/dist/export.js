@@ -2,12 +2,14 @@
   'use strict';
   const el = id => document.getElementById(id);
   const nextFrame = () => new Promise(resolve => setTimeout(resolve, 0));
-  const formatNumber = n => Number(n.toFixed(1)).toLocaleString('zh-CN');
+  const formatNumber = n => n.toLocaleString('zh-CN',{maximumFractionDigits:3});
   const previewRows = 5;
   const previewGeneLimit = 100;
   let view = null;
   let lastFormat = 'svg';
   let lastColumns = 4;
+  const canvas = window.EfpCanvas;
+  const boards = {single:canvas.automatic(), plate:canvas.automatic()};
 
   function saveFile(file) {
     const href = URL.createObjectURL(file.blob);
@@ -22,14 +24,14 @@
 
   function selectedSVG(session) {
     if (session.single) return session.singleSvg;
-    return session.plate.svg();
+    return canvas.fit(session.plate.svg(),session.board);
   }
 
   function makePages(session) {
     // Typical gene panels fit a single sheet. Tile exceptionally tall figures
     // before reaching the 200-inch compatibility limit of PDF readers.
     const plate = session.plate;
-    if (!plate || plate.heightMM < 4900) return selectedSVG(session);
+    if (canvas.fixed(session.board) || !plate || plate.heightMM < 4900) return selectedSVG(session);
     const pageRows = Math.max(1, Math.floor(4600 * plate.rows / plate.heightMM));
     const pages = [];
     for (let row = 0; row < plate.rows; row += pageRows) {
@@ -50,25 +52,29 @@
     const single = view.single;
     const columns = Number(el('plate-columns').value);
     const plate = view.plate;
-    const mmWidth = single ? parseFloat(view.singleSvg.getAttribute('width')) : plate.widthMM;
-    const mmHeight = single ? parseFloat(view.singleSvg.getAttribute('height')) : plate.heightMM;
+    const fixed=canvas.fixed(view.board);
+    const separate=single||zip;
+    const mmWidth = fixed ? view.board.width : separate ? parseFloat(view.singleSvg.getAttribute('width')) : plate.widthMM;
+    const mmHeight = fixed ? view.board.height : separate ? parseFloat(view.singleSvg.getAttribute('height')) : plate.heightMM;
     el('columns-field').hidden = single;
     el('plate-columns').disabled = zip || !!view.controller;
     el('output-format').disabled = !!view.controller;
     sizeControl.disable(!!view.controller);
+    paperControl.disable(!!view.controller);
     el('plate-layout-label').textContent = single ? '当前基因 · '+view.sampleCount+' 个样本' : zip ?
       view.names.length.toLocaleString() + ' 张独立 SVG' : plate.rows.toLocaleString() + ' 行 × ' + Math.min(plate.columns,view.names.length) + ' 列';
     const mm = [mmWidth,mmHeight].map(formatNumber).join(' × ')+' mm';
     const px = [mmWidth,mmHeight].map(v=>Math.round(v*300/25.4).toLocaleString('zh-CN')).join(' × ')+' px';
-    el('plate-size-label').textContent = zip ? '每张宽 '+formatNumber(180*view.percent/100)+' mm' : (format==='tif' ? mm+' · '+px : mm);
+    el('plate-size-label').textContent = !view.paperValid ? '请填写有效尺寸' : (zip ? '每张 '+mm : format==='tif' ? mm+' · '+px : mm);
     const note = el('preview-note');
     let message = '';
-    if (zip) message = 'ZIP 包含每个基因各自的矢量图。';
+    if (zip) message = '预览首个基因。ZIP 中每个基因各占一张画布。';
     else if (!single && plate.geneCount>previewGeneLimit && plate.rows>previewRows) message = '预览前 '+previewRows+' 行，下载包含全部 '+plate.rows.toLocaleString()+' 行。';
-    if (!single && format==='pdf' && plate.heightMM>=4900) message += ' 超长 PDF 会按完整行分页。';
-    note.textContent = message;
+    if (!fixed && !single && format==='pdf' && plate.heightMM>=4900) message += ' 超长 PDF 会按完整行分页。';
+    if (fixed) message += ' 图形居中排列，超过画布边界时等比缩小。';
+    note.textContent = message.trim();
     note.hidden = !message;
-    el('plate-save').disabled = !!view.controller;
+    el('plate-save').disabled = !!view.controller || !view.paperValid;
     el('plate-save').querySelector('span').textContent = view.controller ? '正在生成…' :
       (zip ? '下载 ZIP' : single ? '下载单图' : '下载组图');
     lastColumns = columns;
@@ -77,29 +83,37 @@
   function updatePreview() {
     if (!view) return;
     const preview = el('plate-preview');
-    if (view.single) {
+    const zip=el('output-format').value==='zip';
+    const fixed=canvas.fixed(view.board);
+    preview.classList.toggle('paper-proof', fixed);
+    if (fixed) preview.style.setProperty('--paper-aspect',view.board.width/view.board.height);
+    if (view.single || zip) {
       const api=window.PistilExport;
-      const snap=api.snapshot({...view.configForGene(view.current),sizePercent:view.percent});
+      const gene=view.single ? view.current : view.names[0];
+      const snap=api.snapshot({...view.configForGene(gene),sizePercent:view.percent,artboard:view.board});
       view.singleFilename=api.filename(snap);
       view.singleSvg=new DOMParser().parseFromString(api.serialize(snap),'image/svg+xml').documentElement;
       preview.classList.remove('long-proof');
       preview.replaceChildren(view.singleSvg.cloneNode(true));
     } else {
-      view.plate = window.PistilPlate.create({
-        names:view.names,configForGene:view.configForGene,percent:view.percent,columns:Number(el('plate-columns').value)
-      });
+      const columns=Number(el('plate-columns').value);
+      if (!view.plate || view.plate.columns!==columns || view.platePercent!==view.percent) {
+        view.plate=window.PistilPlate.create({names:view.names,configForGene:view.configForGene,percent:view.percent,columns});
+        view.platePercent=view.percent;
+      }
       const rows = view.plate.geneCount<=previewGeneLimit ? view.plate.rows : Math.min(previewRows,view.plate.rows);
-      preview.classList.toggle('long-proof',rows>previewRows);
-      preview.replaceChildren(view.plate.svg({startRow:0,rowCount:rows}));
+      preview.classList.toggle('long-proof',!fixed && rows>previewRows);
+      const proof=view.plate.svg(fixed ? {previewRows:rows} : {rowCount:rows});
+      preview.replaceChildren(canvas.fit(proof,view.board));
     }
-    preview.style.setProperty('--proof-width',view.percent+'%');
+    preview.style.setProperty('--proof-width',fixed ? '100%' : view.percent+'%');
     status('');
     updateControls();
   }
 
   async function exportPicture() {
     const session = view;
-    if (!session || session.controller) return;
+    if (!session || session.controller || !session.paperValid) return;
     const ctrl = new AbortController();
     session.controller = ctrl;
     const format = el('output-format').value;
@@ -112,7 +126,7 @@
       let file;
       if (format==='zip') {
         file = await window.exportAllGenes({
-          names:session.names,configForGene:name=>({...session.configForGene(name),sizePercent:session.percent}),signal:ctrl.signal,
+          names:session.names,configForGene:name=>({...session.configForGene(name),sizePercent:session.percent,artboard:session.board}),signal:ctrl.signal,
           onProgress:(count,total)=>{if (!ctrl.signal.aborted) status('正在打包 '+count+' / '+total+' 张 SVG');}
         });
       } else {
@@ -153,6 +167,9 @@
     const dialog = el('plate-dialog');
     if (dialog.open) return;
     view=session;
+    session.board={...boards[session.single?'single':'plate']};
+    session.paperValid=true;
+    paperControl.show(session.board);
     session.percent=window.EfpSize.validate(session.percent);
     sizeControl.set(session.percent);
     el('export-size-label').textContent=session.single?'单图大小':'每张子图大小';
@@ -169,6 +186,13 @@
     dialog.showModal();
   }
 
+  const paperControl=canvas.controls(el('artboard-settings'),(board,valid)=>{
+    if (!view) return;
+    view.paperValid=valid;
+    if (!valid) {updateControls();return;}
+    view.board=board;boards[view.single?'single':'plate']={...board};
+    updatePreview();
+  });
   const sizeControl=window.EfpSize.control(el('plate-size'),'导出单张图大小',percent=>{
     if(!view)return;
     view.percent=percent;view.onSize(percent);updatePreview();
@@ -177,8 +201,7 @@
   el('plate-columns').addEventListener('change',updatePreview);
   el('output-format').addEventListener('change',()=>{
     lastFormat=el('output-format').value;
-    status('');
-    updateControls();
+    updatePreview();
   });
   el('plate-save').addEventListener('click',exportPicture);
   el('plate-close').addEventListener('click',()=>dialog.close());

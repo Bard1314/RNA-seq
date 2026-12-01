@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#143c32"><title>表达图谱 · eFP Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143c32'/%3E%3Cpath d='M7 25Q19 20 24 5M12 21Q6 20 8 13Q13 15 12 21M18 15Q19 9 26 9Q24 15 18 15' fill='none' stroke='%23d0e7bd' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="import.css"><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="export.css"><link rel="stylesheet" href="template.css"><link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="import.css"><link rel="stylesheet" href="palette.css"><link rel="stylesheet" href="export.css"><link rel="stylesheet" href="template.css"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="file-preview.css"><link rel="stylesheet" href="canvas.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -25,7 +25,7 @@
 <div class="fileline" id="dataset-info" hidden><svg><use href="#grid"/></svg><span id="source-label"></span><span class="sep"></span><span id="dataset-count"></span><span class="sep"></span><span id="dataset-unit"></span></div>
 </div><div class="template-bar" id="template-info" hidden><div class="template-info"><span>模式图</span><b id="template-name"></b><small id="mapping-status"></small></div>
 </div></section>
-<section class="empty-workspace" id="empty-workspace" aria-labelledby="empty-title"><div class="empty-mark" aria-hidden="true"><svg><use href="#stack"/></svg></div><h2 id="empty-title">工作区为空</h2><p id="empty-instructions">点击右上角「输入文件」，选择表达矩阵、SVG 模式图和颜色映射文件，开始绘图。</p><span>文件仅保存在你的浏览器中。</span></section>
+<section class="empty-workspace" id="empty-workspace" aria-labelledby="empty-title"><div class="empty-mark" aria-hidden="true"><svg><use href="#stack"/></svg></div><h2 id="empty-title">工作区为空</h2><p id="empty-instructions">点击右上角「输入文件」，选择表达矩阵、SVG 模式图和颜色映射文件，开始绘图。</p><span>刷新或重新打开页面后，工作区会清空。</span></section>
 <div class="workspace" id="workspace" hidden>
 <aside class="sidebar panel"><div class="sidebar-heading"><h2>基因目录</h2><span id="gene-count" class="counter"></span></div>
 <label class="search-box"><svg><use href="#search"/></svg><input id="gene-search" type="search" placeholder="搜索基因名称" aria-label="搜索基因名称" spellcheck="false" autocomplete="off"></label>
@@ -34,7 +34,7 @@
 <section class="results" aria-label="表达图与数值">
 <section class="panel figure-panel">
  <div class="figure-head"><div><p class="minor">当前基因</p><h2 id="gene-title" aria-live="polite"></h2></div>
- <div class="plot-tools"><div id="single-size"></div><button id="palette-btn" class="btn light"><span class="palette-preview" aria-hidden="true"></span>更改配色</button><button id="export-svg" class="btn icon-btn" title="导出当前基因" aria-label="导出当前基因"><svg><use href="#download"/></svg></button></div></div>
+ <div class="plot-tools"><div id="single-size"></div><button id="palette-btn" class="btn light"><span class="palette-preview" aria-hidden="true"></span>更改配色</button><button id="export-svg" class="btn light" title="设置画布并导出当前基因" aria-label="图版 / 导出当前基因"><svg aria-hidden="true"><use href="#download"/></svg>图版 / 导出</button></div></div>
  <p id="mapping-notice" class="mapping-notice" role="status" hidden></p>
  <div class="figure-viewport"><div id="figure-stage"></div></div>
  <div class="scale-info"><div class="scale-title"><b id="legend-title"></b><span id="legend-scope"></span></div><div class="ramp-group"><div class="scale-ramp"></div><div class="ticks" id="legend-ticks"></div></div><span id="na-key" hidden><i></i>未测</span></div>
@@ -47,7 +47,7 @@
 <section class="panel data-panel"><div class="data-head"><h2>样本表达值</h2><span id="peak"></span></div>
 <div class="table-scroll"><table id="value-table"><thead><tr><th scope="col">样本</th><th id="raw-header" scope="col">FPKM</th><th id="log-header" scope="col">log₂(FPKM + 1)</th><th class="profile" scope="col">色标位置</th></tr></thead><tbody></tbody></table></div></section>
 </section></div>
-<footer><span id="storage-status">矩阵在当前浏览器内处理</span><span class="resource-links"><a href="efp-offline.html" download="efp-studio.html" id="offline-link">下载离线版</a></span></footer>
+<footer><span id="storage-status">文件仅在当前标签页内处理。</span><span class="resource-links"><a href="efp-offline.html" download="efp-studio.html" id="offline-link">下载离线版</a></span></footer>
 </main>
 <dialog id="plate-dialog" aria-labelledby="plate-title">
 <div class="export-header"><div><h2 id="plate-title">全部基因组图</h2><p id="plate-description"></p></div><button type="button" id="plate-close" aria-label="关闭导出窗口" class="export-dismiss">×</button></div>
@@ -56,6 +56,7 @@
   <div class="export-settings">
     <div id="columns-field"><label for="plate-columns">每行基因数</label><select id="plate-columns"><option value="1">1 个</option><option value="2">2 个</option><option value="3">3 个</option><option value="4" selected>4 个</option><option value="5">5 个</option><option value="6">6 个</option></select></div>
     <div id="export-size"><span class="size-label" id="export-size-label">单张图大小</span><div id="plate-size"></div></div>
+    <div id="artboard-settings"></div>
     <div><label for="output-format">文件格式</label><select id="output-format"><option value="svg">SVG · 可编辑矢量图</option><option value="pdf">PDF · 矢量图</option><option value="tif">TIFF / TIF · 300 dpi</option><option value="zip">ZIP · 每个基因单独 SVG</option></select></div>
     <dl class="export-info"><dt>版面</dt><dd id="plate-layout-label"></dd><dt>成图尺寸</dt><dd id="plate-size-label"></dd></dl>
     <p id="preview-note" hidden></p>
@@ -64,5 +65,5 @@
 <div class="export-bottom"><span id="plate-status" role="status" aria-live="polite"></span><button id="plate-save" class="btn dark"><svg aria-hidden="true"><use href="#download"/></svg><span>下载组图</span></button></div>
 </dialog>
 <noscript>启用 JavaScript 后即可导入矩阵、切换基因和导出图片。</noscript>
-<script src="normalization.js"></script><script src="color-code.js"></script><script src="template.js"></script><script src="studio-template.js"></script><script src="figure.js"></script><script src="batch.js"></script><script src="import.js"></script><script src="palette.js"></script><script src="plate.js"></script><script src="vector-pdf.js"></script><script src="tiff.js"></script><script src="size.js"></script><script src="export.js"></script><script src="files.js"></script><script src="studio.js"></script>
+<script src="normalization.js"></script><script src="color-code.js"></script><script src="template.js"></script><script src="studio-template.js"></script><script src="figure.js"></script><script src="batch.js"></script><script src="import.js"></script><script src="palette.js"></script><script src="plate.js"></script><script src="vector-pdf.js"></script><script src="tiff.js"></script><script src="size.js"></script><script src="canvas.js"></script><script src="export.js"></script><script src="files.js"></script><script src="studio.js"></script>
 </body></html>

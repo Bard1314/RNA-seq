@@ -7,34 +7,22 @@
   const pageSize = 12;
   const fmt = value => Number.isFinite(value) ? String(Number(value.toPrecision(5))) : 'NA';
   const logValue = value => Number.isFinite(value) ? Math.log1p(value)/Math.LN2 : null;
-  let matrix, geneNames=[], filtered=[], current='', picked=-1, page=0, chosenTemplate=null, activeTemplate=null, palette=defaults.slice(), channels, db;
+  let matrix, geneNames=[], filtered=[], current='', picked=-1, page=0, chosenTemplate=null, activeTemplate=null, palette=defaults.slice(), channels;
 
-  const storeName='workspace';
-  function openStorage() {
-    return new Promise((resolve,reject) => {
-      const req=indexedDB.open('rice-pistil-efp-studio',1);
-      req.onupgradeneeded=()=>req.result.createObjectStore(storeName);
-      req.onsuccess=()=>{db=req.result;db.onversionchange=()=>db.close();resolve();};
-      req.onerror=()=>reject(req.error);
-      req.onblocked=()=>reject(new Error('本地存储暂时不可用'));
-    });
-  }
-  function read(key) {
-    return new Promise((resolve,reject)=>{
-      const req=db.transaction(storeName).objectStore(storeName).get(key);
-      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-    });
-  }
-  function save(key,value) {
-    if(!db)return;
+  // Older versions saved inputs in this app-specific database. Never read it.
+  function removeLegacyWorkspace(){
     try{
-      const tx=db.transaction(storeName,'readwrite');
-      const store=tx.objectStore(storeName);
-      if(value==null)store.delete(key);else store.put(value,key);
-      tx.onabort=()=>{ $('storage-status').textContent='本地保存未完成，当前标签页仍可使用'; };
-    }catch{ $('storage-status').textContent='本地保存未完成，当前标签页仍可使用'; }
+      const removal=window.indexedDB.deleteDatabase('rice-pistil-efp-studio');
+      const status=$('storage-status'),normal=status.textContent;
+      removal.onblocked=()=>{status.textContent='请关闭同一网站的旧标签页，以完成旧工作区缓存清理。';};
+      removal.onerror=()=>{status.textContent='此页仅使用内存。浏览器未能清除旧版缓存，可在浏览器中清除此站点的数据。';};
+      removal.onsuccess=()=>{status.textContent=normal;};
+    }catch{
+      // Some private or file:// contexts disallow IndexedDB entirely.
+      // Rendering and imports do not depend on access to storage.
+    }
   }
-  function storeSettings(){save('options',{palette,transform:$('transform').value,scope:$('scope').value,singlePercent,platePercent});}
+
   function updatePalette(colors){
     palette=colors.slice();
     channels=palette.map(hex=>[1,3,5].map(pos=>parseInt(hex.slice(pos,pos+2),16)));
@@ -207,12 +195,12 @@
     };
     $('prev').onclick=()=>{if(page>0){page--;geneList();}};
     $('next').onclick=()=>{if((page+1)*pageSize<filtered.length){page++;geneList();}};
-    for(const id of ['transform','scope'])$(id).onchange=()=>{render();storeSettings();};
+    for(const id of ['transform','scope'])$(id).onchange=render;
     $('palette-btn').onclick=()=>{
       const {min,max}=configForGene(current);
       window.openPaletteEditor({
         palette,lowLabel:fmt(min),centerLabel:fmt(min+(max-min)/2),highLabel:fmt(max),
-        onApply:colors=>{updatePalette(colors);render();storeSettings();}
+        onApply:colors=>{updatePalette(colors);render();}
       });
     };
     $('import-btn').onclick=()=>window.openInputFiles({matrix,template:chosenTemplate,code:colorCode,onApply:next=>{
@@ -220,15 +208,6 @@
       chosenTemplate=next.template;colorCode=next.code;
       useMatrix(next.matrix);
       if(keepGene && geneNames.includes(keepGene)){current=keepGene;geneList();render();}
-      if(db){
-        try{
-          const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName);
-          for(const [key,value] of [['matrix',next.matrix],['template',chosenTemplate],['colorCode',colorCode]]){
-            if(value==null)store.delete(key);else store.put(value,key);
-          }
-          tx.onabort=()=>{$('storage-status').textContent='文件已载入，本次更改未保存到浏览器';};
-        }catch{$('storage-status').textContent='文件已载入，本次更改未保存到浏览器';}
-      }
     }});
     function setSingle(percent){
       singlePercent=percent;mainSizeControl.set(percent);
@@ -236,32 +215,27 @@
       viewport.style.setProperty('--figure-ratio',String(percent/100));
       viewport.dataset.scaled=String(percent!==100);
     }
-    mainSizeControl=window.EfpSize.control($('single-size'),'单图大小',percent=>{setSingle(percent);storeSettings();});
+    mainSizeControl=window.EfpSize.control($('single-size'),'单图大小',setSingle);
     setSingle(singlePercent);
     const openExport = single => window.openExpressionExport({
       single,current,names:geneNames,configForGene,source:matrix.source,sampleCount:matrix.samples.length,
       percent:single?singlePercent:platePercent,onSize:percent=>{
         if(single)setSingle(percent);else platePercent=percent;
-        storeSettings();
       }
     });
     $('export-svg').onclick=()=>openExport(true);
     $('batch-btn').onclick=()=>openExport(false);
   }
-  async function init(){
-    let saved,options;
-    try{
-      await openStorage();[saved,options,chosenTemplate,colorCode]=await Promise.all([read('matrix'),read('options'),read('template'),read('colorCode')]);
-      colorCode=colorCode||chosenTemplate?.colorCode||null;
-      $('storage-status').textContent='数据、模式图与配色仅保存在当前浏览器';
-    }catch{$('storage-status').textContent='数据与配色仅在本次页面中使用';}
-    const custom=options?.palette;
-    updatePalette(Array.isArray(custom)&&custom.length===5&&custom.every(v=>/^#[a-f0-9]{6}$/i.test(v))?custom:defaults);
-    if(['raw','log'].includes(options?.transform))$('transform').value=options.transform;
-    if(Array.from($('scope').options).some(o=>o.value===options?.scope))$('scope').value=options.scope;
-    singlePercent=window.EfpSize.validate(options?.singlePercent);platePercent=window.EfpSize.validate(options?.platePercent);
-    useMatrix(saved?.genes&&saved.samples?.length?saved:null);
-    bind();
-  }
-  init();
+  updatePalette(defaults);
+  useMatrix(null);
+  bind();
+  removeLegacyWorkspace();
+
+  // A history-cache restoration otherwise revives the entire prior workspace.
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted) document.body.hidden=true;
+  });
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted) window.location.reload();
+  });
 })();
