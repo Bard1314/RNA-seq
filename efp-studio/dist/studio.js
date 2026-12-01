@@ -56,13 +56,30 @@
     $('reset-template').hidden=isRice && !chosenTemplate;
     const missing=activeTemplate ? window.EfpTemplate.missing(activeTemplate,matrix.samples) : [];
     const linked=matrix.samples.length-missing.length;
-    $('mapping-status').textContent=resolved.kind==='grid'?'按样本显示色块，可换成你的 SVG':
-      (missing.length ? '已映射 '+linked+' / '+matrix.samples.length+' 个样本，点击按钮核对' : '已映射全部 '+matrix.samples.length+' 个样本');
-    $('mapping-status').title=missing.length?'未映射：'+missing.join('、'):'';
+    const key=activeTemplate?.colorCode;
+    const report=key ? window.EfpTemplate.colorCoverage(activeTemplate,matrix.samples) : null;
+    const detail=report ? '颜色表 '+key.name+' · 匹配 '+report.matchedRegions+' 个区域' : '';
+    $('mapping-status').textContent=detail ? detail+' · 已映射 '+linked+' / '+matrix.samples.length+' 个样本' :
+      resolved.kind==='grid' ? '按样本显示色块，可换成你的 SVG' :
+      (missing.length ? '已映射 '+linked+' / '+matrix.samples.length+' 个样本' : '已映射全部 '+matrix.samples.length+' 个样本');
+    $('mapping-status').title=[detail,missing.length?'未映射样本：'+missing.join('、'):''].filter(Boolean).join('。');
+    let notice='';
+    if(linked===0){
+      notice=key ? '尚无区域对应当前矩阵样本。请在「导入颜色对照表」核对样本名与 SVG 原色，或更换对应文件。'
+        : '尚未建立区域对应关系。请导入颜色对照表，或在「更换 SVG / 映射区域」中逐个指定样本。';
+      notice+=' 图中显示的是模板原色。';
+    }else if(missing.length){
+      notice='有 '+missing.length+' 个矩阵样本尚未映射。已分配区域按表达量着色，其余区域保留模板原色。';
+    }else if(report && !report.matchedRegions){
+      notice='颜色表与当前文件没有可用匹配。已分配的区域使用手动映射，可在「导入颜色对照表」中核对。';
+    }
+    $('mapping-notice').textContent=notice;
+    $('mapping-notice').hidden=!notice;
+    $('export-svg').disabled=$('batch-btn').disabled=linked===0;
   }
-  function editTemplate(starter){
+  function editTemplate(starter,startAt){
     window.EfpTemplate.open({
-      template:starter,sampleNames:matrix.samples,
+      template:starter,sampleNames:matrix.samples,startAt,
       onApply:next=>{chosenTemplate=next;save('template',next);refreshTemplate();picked=-1;render();}
     });
   }
@@ -201,6 +218,7 @@
     };
     $('import-btn').onclick=()=>{
       const candidates=new Set(matrix.samples);
+      if (chosenTemplate?.colorCode) for(const entry of chosenTemplate.colorCode.entries) candidates.add(entry.sample);
       if (chosenTemplate) for (const region of [...chosenTemplate.regions,...(chosenTemplate.groups||[])]) {
         if(region.sourceId) candidates.add(region.sourceId);
         if(region.label) candidates.add(region.label);
@@ -209,6 +227,7 @@
         onApply:next=>{useMatrix(next);save('matrix',next);}});
     };
     $('template-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate());
+    $('color-code-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate(),'color-code');
     $('reset-template').onclick=()=>{
       if(matrix.samples.length===6 && matrix.samples.every(name=>example.samples.includes(name))){
         chosenTemplate=null;save('template',null);refreshTemplate();picked=-1;render();

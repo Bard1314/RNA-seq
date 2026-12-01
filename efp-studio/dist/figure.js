@@ -66,6 +66,15 @@
     };
   }
 
+  function sourceColorKey(template) {
+    const key = template?.colorCode;
+    if (!key || !Array.isArray(key.entries)) return undefined;
+    return {
+      filename:key.name,
+      samplesBySourceColor:Object.fromEntries(key.entries.map(({color,sample}) => [color,sample]))
+    };
+  }
+
   function utf8Length(char) {
     const code = char.codePointAt(0);
     if (code <= 0x7f) return 1;
@@ -309,7 +318,7 @@
     svg.append(svgNode('metadata', {}, JSON.stringify({
       gene:config.gene, template:config.templateName, matrix:config.matrixName, rawUnit:config.unit, colorUnit:unit(config),
       scaleScope:config.scope,transform:config.transform,normalization:config.mode,method:config.method, colorDomain:config.domain, colorAnchors:config.palette,
-      regions:tpl ? tpl.mapping : undefined,
+      regions:tpl ? tpl.mapping : undefined, sourceColorKey:sourceColorKey(tpl),
       samples:config.sampleNames.map((name,i) => ({
         name, [config.unit]:config.values[i], inputValue:config.inputValues[i],mappedValue:config.transformed[i]
       }))
@@ -372,7 +381,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem, templatePanel});
+  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem, templatePanel, sourceColorKey});
   window.drawPistilFigure = draw;
   window.markPistilSample = markSample;
   window.savePistilSVG = saveSVG;

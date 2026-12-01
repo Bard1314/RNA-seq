@@ -215,7 +215,7 @@
       element(root,'metadata',{},JSON.stringify({
         matrix:first.matrixName,template:first.templateName,unit:first.unit,transform:unit,
         geneCount:ordered.length,columns,firstRow:startRow+1,lastRow:end,
-        samples:first.sampleNames,scope:first.scope,normalization:first.mode,method:first.method,inputTransform:first.transform,regions:first.template?.mapping,colors:first.palette,missingColor:first.missing,
+        samples:first.sampleNames,scope:first.scope,normalization:first.mode,method:first.method,inputTransform:first.transform,regions:first.template?.mapping,sourceColorKey:window.PistilExport.sourceColorKey(first.template),colors:first.palette,missingColor:first.missing,
         genes:members.map(({snap,index})=>({rowInMatrix:index+1,name:snap.gene,raw:snap.values,
           input:snap.inputValues,transformed:snap.transformed,colorDomain:snap.domain}))
       }));

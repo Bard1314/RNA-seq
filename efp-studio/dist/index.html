@@ -24,7 +24,7 @@
 <section class="overview"><div><p class="taxon" id="taxon"><i>Oryza sativa</i> L.</p><h1 id="workspace-title">水稻雌蕊表达图谱</h1>
 <div class="fileline"><svg><use href="#grid"/></svg><span id="source-label"></span><span class="sep"></span><span id="dataset-count"></span><span class="sep"></span><span id="dataset-unit"></span><button id="reset-demo" hidden>恢复示例矩阵</button></div>
 </div><div class="template-bar"><div class="template-info"><span>模式图</span><b id="template-name">水稻雌蕊</b><small id="mapping-status"></small></div>
-<div class="template-actions"><button type="button" id="template-btn" class="btn light">更换 SVG / 映射区域</button><button type="button" id="reset-template" class="text-action" hidden>使用水稻模板</button></div></div></section>
+<div class="template-actions"><button type="button" id="template-btn" class="btn light">更换 SVG / 映射区域</button><button type="button" id="color-code-btn" class="btn light">导入颜色对照表</button><button type="button" id="reset-template" class="text-action" hidden>使用水稻模板</button></div></div></section>
 <div class="workspace">
 <aside class="sidebar panel"><div class="sidebar-heading"><h2>基因目录</h2><span id="gene-count" class="counter"></span></div>
 <label class="search-box"><svg><use href="#search"/></svg><input id="gene-search" type="search" placeholder="搜索基因名称" aria-label="搜索基因名称" spellcheck="false" autocomplete="off"></label>
@@ -34,6 +34,7 @@
 <section class="panel figure-panel">
  <div class="figure-head"><div><p class="minor">当前基因</p><h2 id="gene-title" aria-live="polite"></h2></div>
  <div class="plot-tools"><button id="palette-btn" class="btn light"><span class="palette-preview" aria-hidden="true"></span>更改配色</button><button id="export-svg" class="btn icon-btn" title="导出当前基因" aria-label="导出当前基因"><svg><use href="#download"/></svg></button></div></div>
+ <p id="mapping-notice" class="mapping-notice" role="status" hidden></p>
  <div id="figure-stage"></div>
  <div class="scale-info"><div class="scale-title"><b id="legend-title"></b><span id="legend-scope"></span></div><div class="ramp-group"><div class="scale-ramp"></div><div class="ticks" id="legend-ticks"></div></div><span id="na-key" hidden><i></i>未测</span></div>
  <div class="control-row"><span class="control-title"><svg><use href="#adjust"/></svg>表达映射</span><label>数值变换<select id="transform"><option value="log">log₂(FPKM + 1)</option><option value="raw">原始 FPKM</option></select></label><label>标准化<select id="scope">
@@ -45,7 +46,7 @@
 <section class="panel data-panel"><div class="data-head"><h2>样本表达值</h2><span id="peak"></span></div>
 <div class="table-scroll"><table id="value-table"><thead><tr><th scope="col">样本</th><th id="raw-header" scope="col">FPKM</th><th id="log-header" scope="col">log₂(FPKM + 1)</th><th class="profile" scope="col">色标位置</th></tr></thead><tbody></tbody></table></div></section>
 </section></div>
-<footer><span id="storage-status">矩阵在当前浏览器内处理</span><span class="resource-links"><a href="efp-demo.zip" download="efp-custom-template-demo.zip">下载 SVG 与两种方向的示例矩阵</a><a href="efp-offline.html" download="rice_pistil_efp_studio.html" id="offline-link">下载离线版</a></span></footer>
+<footer><span id="storage-status">矩阵在当前浏览器内处理</span><span class="resource-links"><a href="efp-demo.zip" download="efp-custom-template-demo.zip">下载 SVG、颜色对照表和示例矩阵</a><a href="efp-offline.html" download="rice_pistil_efp_studio.html" id="offline-link">下载离线版</a></span></footer>
 </main>
 <dialog id="plate-dialog" aria-labelledby="plate-title">
 <div class="export-header"><div><h2 id="plate-title">全部基因组图</h2><p id="plate-description"></p></div><button type="button" id="plate-close" aria-label="关闭导出窗口" class="export-dismiss">×</button></div>
@@ -61,5 +62,5 @@
 <div class="export-bottom"><span id="plate-status" role="status" aria-live="polite"></span><button id="plate-save" class="btn dark"><svg aria-hidden="true"><use href="#download"/></svg><span>下载组图</span></button></div>
 </dialog>
 <noscript>启用 JavaScript 后即可导入矩阵、切换基因和导出图片。</noscript>
-<script src="example.js"></script><script src="normalization.js"></script><script src="template.js"></script><script src="studio-template.js"></script><script src="figure.js"></script><script src="batch.js"></script><script src="import.js"></script><script src="palette.js"></script><script src="plate.js"></script><script src="vector-pdf.js"></script><script src="tiff.js"></script><script src="export.js"></script><script src="studio.js"></script>
+<script src="example.js"></script><script src="normalization.js"></script><script src="color-code.js"></script><script src="template.js"></script><script src="studio-template.js"></script><script src="figure.js"></script><script src="batch.js"></script><script src="import.js"></script><script src="palette.js"></script><script src="plate.js"></script><script src="vector-pdf.js"></script><script src="tiff.js"></script><script src="export.js"></script><script src="studio.js"></script>
 </body></html>

@@ -18,6 +18,9 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;co
 @media(max-width:840px){.overview{align-items:flex-start;flex-direction:column;gap:14px}.template-bar{max-width:100%;justify-content:flex-start}.scope-note{padding-inline:14px}}
 @media(max-width:680px){.template-bar{gap:10px}.template-info{font-size:.76rem}.template-info b{font-size:.84rem}.template-actions .btn{font-size:.78rem;padding:7px 10px}.scope-note{font-size:.76rem;padding:0 9px 9px}.resource-links{justify-content:flex-end;gap:5px}.resource-links a{text-align:right}}
 
+.mapping-notice{margin:14px 22px 0;padding:9px 12px;border-inline-start:3px solid #bd8e39;background:#fbf5e7;color:#67491f;font-size:.86rem;line-height:1.55}.template-info small{max-width:370px}.template-actions{justify-content:flex-end}
+@media(max-width:840px){.template-actions{justify-content:flex-start}}@media(max-width:680px){.mapping-notice{margin:10px 12px 0}}
+
 </style><style>
 .mi-dialog{box-sizing:border-box;width:min(668px,calc(100vw - 28px));max-width:none;max-height:min(90vh,860px);margin:auto;padding:0;border:1px solid #cdd8d0;border-radius:16px;color:#203c31;background:#fbfcfa;box-shadow:0 24px 96px #0c201f45;font:14px/1.5 "Inter","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow:auto}
 .mi-dialog::backdrop{background:#0b211e80}
@@ -204,6 +207,28 @@ dialog.efp-palette {
 .tm-drop{outline:2px solid #4d805c;outline-offset:-3px}.tm-actions{position:sticky;bottom:0;justify-content:flex-end;padding:11px 22px;background:#fbfcfa;border-top:1px solid #d4dfd4}
 .tm-actions span{margin-right:auto;font-size:12px;color:#4c6956}.tm-dialog .tm-primary{background:#285d44;color:#fff;border-color:#285d44;font-weight:600}
 @media(max-width:650px){.tm-head,.tm-filebar{padding-left:14px;padding-right:14px}.tm-editor{padding-left:14px;padding-right:14px}.tm-actions{padding:10px 14px}.tm-panes{grid-template-columns:1fr;gap:8px}.tm-graphic{height:185px;min-height:160px}.tm-list{min-height:65px;max-height:130px}.tm-find{flex-wrap:nowrap;white-space:nowrap}.tm-find input{flex:1}.tm-summary{gap:5px}.tm-blank{margin:7px 14px 15px}.tm-filebar span{font-size:12px}}
+.tm-dialog .tm-filebar strong{font-size:13px}.tm-code-panel{margin:8px 22px 15px;padding:13px 15px;background:#f2f7f1;border:1px solid #cad9c8;border-radius:8px}
+.tm-code-head,.tm-code-tools,.tm-code-report-head,.tm-paint-preview{display:flex;align-items:center;gap:8px}.tm-code-head,.tm-code-report-head{justify-content:space-between;flex-wrap:wrap}
+.tm-code-head h3{margin:0 0 3px;font-size:16px}.tm-dialog .tm-code-head p,.tm-dialog .tm-paste label,.tm-code-report-head span,.tm-dialog .tm-code-notes,.tm-dialog .tm-code-error{font-size:12px;line-height:1.6;color:#506557}
+.tm-code-tools{flex-wrap:wrap}.tm-dialog .tm-pick-code{display:inline-flex;position:relative;align-items:center;cursor:pointer;
+  border:1px solid #95b49c;background:#fff;color:#234e35;border-radius:6px;font-size:13px;font-weight:600;padding:6px 10px;line-height:1.45;white-space:nowrap}
+.tm-pick-code input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.tm-pick-code:focus-within{outline:2px solid #548069;outline-offset:2px}
+.tm-dialog .tm-code-tools button,.tm-dialog .tm-code-reset,.tm-dialog .tm-code-more,.tm-dialog .tm-paste button{padding:4px 9px;font-size:12px;background:#fff}
+.tm-dialog .tm-code-tools button,.tm-dialog .tm-code-more{border-color:transparent;background:transparent;color:#426747}
+.tm-paste{margin-top:8px}.tm-paste summary{cursor:pointer;color:#365e43;font-size:12px}.tm-paste label{display:block;margin:6px 0}
+.tm-paste textarea{display:block;resize:vertical;width:100%;border:1px solid #c4d2c3;border-radius:5px;margin-top:5px;padding:6px 8px;font:12px/1.45 monospace;background:white}
+.tm-code-report{margin-top:10px;border-top:1px solid #d7e1d5;padding-top:8px}.tm-code-report-head b{font-size:13px;overflow-wrap:anywhere}
+.tm-code-table-wrap{margin-top:6px;max-height:150px;overflow:auto;border:1px solid #d6e0d4;border-radius:5px;background:#fff}
+.tm-code-table-wrap table{margin:0;width:100%;border-collapse:collapse;font-size:12px;line-height:1.35;font-variant-numeric:tabular-nums}
+.tm-code-table-wrap :is(th,td){height:auto;text-align:left;padding:4px 7px;border:0;border-bottom:1px solid #e6ede4;white-space:normal;overflow-wrap:anywhere}
+.tm-code-table-wrap th{position:sticky;top:0;background:#e9f1e8;color:#415c48;font-size:11.5px;font-weight:600}
+.tm-code-table-wrap td:nth-child(2){white-space:nowrap;font-family:monospace}
+.tm-code-table-wrap i,.tm-source-ink{display:inline-block;width:11px;height:11px;border:1px solid #263a3045;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.tm-code-table-wrap tr:not([data-state="matched"]) td:last-child,.tm-dialog .tm-code-error{color:#8d442d}
+.tm-dialog .tm-code-error,.tm-dialog .tm-code-notes,.tm-dialog .tm-code-reset{margin-top:7px}
+.tm-dialog .tm-code-reset{color:#785035}.tm-paint-preview{gap:2px;margin:3px 0 6px}.tm-dialog .tm-paint-preview button{font-size:11px;padding:4px 8px;background:transparent;border-color:transparent}
+.tm-dialog .tm-paint-preview button[aria-pressed=true]{background:#e6ede6;border-color:#c4d2c5}.tm-item small{white-space:nowrap}
+@media(max-width:650px){.tm-code-panel{margin:7px 14px 12px;padding:10px}.tm-code-head{align-items:flex-start}.tm-code-report-head{gap:2px}.tm-code-table-wrap :is(th,td){padding:4px}}
 
 </style>
 </head>
@@ -225,7 +250,7 @@ dialog.efp-palette {
 <section class="overview"><div><p class="taxon" id="taxon"><i>Oryza sativa</i> L.</p><h1 id="workspace-title">水稻雌蕊表达图谱</h1>
 <div class="fileline"><svg><use href="#grid"/></svg><span id="source-label"></span><span class="sep"></span><span id="dataset-count"></span><span class="sep"></span><span id="dataset-unit"></span><button id="reset-demo" hidden>恢复示例矩阵</button></div>
 </div><div class="template-bar"><div class="template-info"><span>模式图</span><b id="template-name">水稻雌蕊</b><small id="mapping-status"></small></div>
-<div class="template-actions"><button type="button" id="template-btn" class="btn light">更换 SVG / 映射区域</button><button type="button" id="reset-template" class="text-action" hidden>使用水稻模板</button></div></div></section>
+<div class="template-actions"><button type="button" id="template-btn" class="btn light">更换 SVG / 映射区域</button><button type="button" id="color-code-btn" class="btn light">导入颜色对照表</button><button type="button" id="reset-template" class="text-action" hidden>使用水稻模板</button></div></div></section>
 <div class="workspace">
 <aside class="sidebar panel"><div class="sidebar-heading"><h2>基因目录</h2><span id="gene-count" class="counter"></span></div>
 <label class="search-box"><svg><use href="#search"/></svg><input id="gene-search" type="search" placeholder="搜索基因名称" aria-label="搜索基因名称" spellcheck="false" autocomplete="off"></label>
@@ -235,6 +260,7 @@ dialog.efp-palette {
 <section class="panel figure-panel">
  <div class="figure-head"><div><p class="minor">当前基因</p><h2 id="gene-title" aria-live="polite"></h2></div>
  <div class="plot-tools"><button id="palette-btn" class="btn light"><span class="palette-preview" aria-hidden="true"></span>更改配色</button><button id="export-svg" class="btn icon-btn" title="导出当前基因" aria-label="导出当前基因"><svg><use href="#download"/></svg></button></div></div>
+ <p id="mapping-notice" class="mapping-notice" role="status" hidden></p>
  <div id="figure-stage"></div>
  <div class="scale-info"><div class="scale-title"><b id="legend-title"></b><span id="legend-scope"></span></div><div class="ramp-group"><div class="scale-ramp"></div><div class="ticks" id="legend-ticks"></div></div><span id="na-key" hidden><i></i>未测</span></div>
  <div class="control-row"><span class="control-title"><svg><use href="#adjust"/></svg>表达映射</span><label>数值变换<select id="transform"><option value="log">log₂(FPKM + 1)</option><option value="raw">原始 FPKM</option></select></label><label>标准化<select id="scope">
@@ -246,7 +272,7 @@ dialog.efp-palette {
 <section class="panel data-panel"><div class="data-head"><h2>样本表达值</h2><span id="peak"></span></div>
 <div class="table-scroll"><table id="value-table"><thead><tr><th scope="col">样本</th><th id="raw-header" scope="col">FPKM</th><th id="log-header" scope="col">log₂(FPKM + 1)</th><th class="profile" scope="col">色标位置</th></tr></thead><tbody></tbody></table></div></section>
 </section></div>
-<footer><span id="storage-status">矩阵在当前浏览器内处理</span><span class="resource-links"><a href="data:application/zip;base64,UEsDBBQAAAAIAG6ZgV1AnN+OEgMAAKgFAAAXAAAAcGlzdGlsLWZvdXItcmVnaW9ucy5zdmd1VM1u2zgQvvcpBtzLBqhtDSmJ5MLOYQ305KII0lNvjERL3JUlQ6Kj5sl675N1hpbbdIMFZJPz/30zJLfTcwNfT10/7UQb4/mvzWae5/Ws1sPYbGSWZRvyEDCHOrY7YbLTSUDrQ9PGnSgNS8/Bz38PX3dilQN9MjOAuhQwDp3fiXCiaDcGt+rck+86Xz+97EQ9ujn0zSqG2Hlx/w5gm7YQ6jfGD8NlhNE3YegnGI7gYAyVh3OYYujg+zcIXXeZ4uhiePYw+SqS53aTolPm2k/V/WMMzcm9h8f40vn38OnZjS/g+pp2F6rrRqrd1/7s6a+PUA0dl41ubHyc1vC59RDnAaaUBp5G11etn2BqOXLo/YLw6jmknIHNw9xT82IbeojJQnXX203CxOAaIOT9dBzG006kbeei/7MEvBNUbRz+pSb+oXSeK39TrJZp4FoWP3Vd6P0/Q+h3Yhwuff2bvnLnm5qLprLc6WtTBNQuutXkTmee2E15pL5S6br2RV0tcRR5drEFiv1oFegS9iaHUkKZQy4htyANHHIFsqSlSJKiM1GQJEFJOEhysSQhqDJJZOYAMh9UAaQ/FBknOuSUksJLhEKTsoCCAkoDpaIlT4vWoDM4mBI0ZbEZmAy+iM3/YsVMMVKUCAQOlU04kYrKjFeZkCIBQF5zvch0otmvkIkQUgopWS5BIcsGpL76MSkkTMwKCTfTwlInXhzPxLCw15UYFqmOhYL9iX/J/pJQch6UoImlNWDwF6/tplk2id51jnSo34wx6ZYp+sI7n4vUDKO5GQ8WwUiwORgWDAuYSTYdMCtAG9JaNloN1NoHSx3LEMgT6YofjE3rg+WwDCgbO5GWDgR92r5C/BNounb/AbrobkCVt16K29Qwy+mIXVeNgEiDJwA0hn1JeKiDNHmkLhJO7uueKSCbJA+RZy3ToPdIo04/JODIGYtEYM+kWEjEcliK/gJPj1Y4T37Bf3nT6EW34D/Ko/JPAip6EC3dzopeO1T8HJICidjICi1eX/txiHzn0QD3WJV319pp0Ft+f+/f/QBQSwMEFAAAAAgAbpmBXcl8C6FNAAAAawAAABEAAABnZW5lcy1pbi1yb3dzLnRzdnNPzUvlDC7JTM9NBFKVOamc/mWJRZVAsjQnlcslNTffwJDTgNOI04zTAsI14rQAcow4DSBcYyATDCFcE04/R5AkpxmEb8oJFrEAKgcAUEsDBBQAAAAIAG6ZgV2r4rA1TAAAAG0AAAATAAAAc2FtcGxlcy1pbi1yb3dzLnRzdgtOzC3ISeV0Sc3NNzCEUEYQyhhCmUAoU67gksz03EROA04LTiNOP0dOE6BIJVCrEacZEIOEuPzLEosqoVygOiC/FKjAAsgGKTLgAgBQSwECFAMUAAAACABumYFdQJzfjhIDAACoBQAAFwAAAAAAAAAAAAAApIEAAAAAcGlzdGlsLWZvdXItcmVnaW9ucy5zdmdQSwECFAMUAAAACABumYFdyXwLoU0AAABrAAAAEQAAAAAAAAAAAAAApIFHAwAAZ2VuZXMtaW4tcm93cy50c3ZQSwECFAMUAAAACABumYFdq+KwNUwAAABtAAAAEwAAAAAAAAAAAAAApIHDAwAAc2FtcGxlcy1pbi1yb3dzLnRzdlBLBQYAAAAAAwADAMUAAABABAAAAAA=" download="efp-custom-template-demo.zip">下载 SVG 与两种方向的示例矩阵</a><a href="" download="rice_pistil_efp_studio.html" id="offline-link">下载离线版</a></span></footer>
+<footer><span id="storage-status">矩阵在当前浏览器内处理</span><span class="resource-links"><a href="data:application/zip;base64,UEsDBBQAAAAIABiegV1AnN+OEgMAAKgFAAAXAAAAcGlzdGlsLWZvdXItcmVnaW9ucy5zdmd1VM1u2zgQvvcpBtzLBqhtDSmJ5MLOYQ305KII0lNvjERL3JUlQ6Kj5sl675N1hpbbdIMFZJPz/30zJLfTcwNfT10/7UQb4/mvzWae5/Ws1sPYbGSWZRvyEDCHOrY7YbLTSUDrQ9PGnSgNS8/Bz38PX3dilQN9MjOAuhQwDp3fiXCiaDcGt+rck+86Xz+97EQ9ujn0zSqG2Hlx/w5gm7YQ6jfGD8NlhNE3YegnGI7gYAyVh3OYYujg+zcIXXeZ4uhiePYw+SqS53aTolPm2k/V/WMMzcm9h8f40vn38OnZjS/g+pp2F6rrRqrd1/7s6a+PUA0dl41ubHyc1vC59RDnAaaUBp5G11etn2BqOXLo/YLw6jmknIHNw9xT82IbeojJQnXX203CxOAaIOT9dBzG006kbeei/7MEvBNUbRz+pSb+oXSeK39TrJZp4FoWP3Vd6P0/Q+h3Yhwuff2bvnLnm5qLprLc6WtTBNQuutXkTmee2E15pL5S6br2RV0tcRR5drEFiv1oFegS9iaHUkKZQy4htyANHHIFsqSlSJKiM1GQJEFJOEhysSQhqDJJZOYAMh9UAaQ/FBknOuSUksJLhEKTsoCCAkoDpaIlT4vWoDM4mBI0ZbEZmAy+iM3/YsVMMVKUCAQOlU04kYrKjFeZkCIBQF5zvch0otmvkIkQUgopWS5BIcsGpL76MSkkTMwKCTfTwlInXhzPxLCw15UYFqmOhYL9iX/J/pJQch6UoImlNWDwF6/tplk2id51jnSo34wx6ZYp+sI7n4vUDKO5GQ8WwUiwORgWDAuYSTYdMCtAG9JaNloN1NoHSx3LEMgT6YofjE3rg+WwDCgbO5GWDgR92r5C/BNounb/AbrobkCVt16K29Qwy+mIXVeNgEiDJwA0hn1JeKiDNHmkLhJO7uueKSCbJA+RZy3ToPdIo04/JODIGYtEYM+kWEjEcliK/gJPj1Y4T37Bf3nT6EW34D/Ko/JPAip6EC3dzopeO1T8HJICidjICi1eX/txiHzn0QD3WJV319pp0Ft+f+/f/QBQSwMEFAAAAAgAGJ6BXcl8C6FNAAAAawAAABEAAABnZW5lcy1pbi1yb3dzLnRzdnNPzUvlDC7JTM9NBFKVOamc/mWJRZVAsjQnlcslNTffwJDTgNOI04zTAsI14rQAcow4DSBcYyATDCFcE04/R5AkpxmEb8oJFrEAKgcAUEsDBBQAAAAIABiegV2r4rA1TAAAAG0AAAATAAAAc2FtcGxlcy1pbi1yb3dzLnRzdgtOzC3ISeV0Sc3NNzCEUEYQyhhCmUAoU67gksz03EROA04LTiNOP0dOE6BIJVCrEacZEIOEuPzLEosqoVygOiC/FKjAAsgGKTLgAgBQSwMEFAAAAAgAGJ6BXX7FmQdcAAAAaQAAABUAAAByZWdpb24tY29sb3ItY29kZS50c3YLLslMz03kNDIy1DEysgRiA05lFxdXUxdnruCSypxUTrCosQlQxoJT2dXU1dHVhMu/LLGoEihjDpQxBsqYAWWMXS1djYAypSA9JkY6RiZAGWNTTmU3IzdjVycuAFBLAQIUAxQAAAAIABiegV1AnN+OEgMAAKgFAAAXAAAAAAAAAAAAAACAAQAAAABwaXN0aWwtZm91ci1yZWdpb25zLnN2Z1BLAQIUAxQAAAAIABiegV3JfAuhTQAAAGsAAAARAAAAAAAAAAAAAACAAUcDAABnZW5lcy1pbi1yb3dzLnRzdlBLAQIUAxQAAAAIABiegV2r4rA1TAAAAG0AAAATAAAAAAAAAAAAAACAAcMDAABzYW1wbGVzLWluLXJvd3MudHN2UEsBAhQDFAAAAAgAGJ6BXX7FmQdcAAAAaQAAABUAAAAAAAAAAAAAAIABQAQAAHJlZ2lvbi1jb2xvci1jb2RlLnRzdlBLBQYAAAAABAAEAAgBAADPBAAAAAA=" download="efp-custom-template-demo.zip">下载 SVG、颜色对照表和示例矩阵</a><a href="" download="rice_pistil_efp_studio.html" id="offline-link">下载离线版</a></span></footer>
 </main>
 <dialog id="plate-dialog" aria-labelledby="plate-title">
 <div class="export-header"><div><h2 id="plate-title">全部基因组图</h2><p id="plate-description"></p></div><button type="button" id="plate-close" aria-label="关闭导出窗口" class="export-dismiss">×</button></div>
@@ -427,6 +453,181 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
 </script><script>
 (() => {
   'use strict';
+  const headerKey = value => value.toLowerCase().replace(/[\s_-]/g, '');
+  const columnKinds = new Map(Object.entries({
+    sample:'sample', samples:'sample', samplename:'sample', sampleid:'sample', tissue:'sample', stage:'sample',
+    region:'sample', name:'sample', id:'sample', 样本:'sample', 样本名:'sample', 样本名称:'sample', 样本编号:'sample',
+    部位:'sample', 组织:'sample', 时期:'sample', 区域:'sample',
+    rgb:'rgb', rgb值:'rgb', rgbcolor:'rgb', rgbcolour:'rgb', rgb颜色:'rgb', rgb颜色值:'rgb',
+    hex:'hex', hexcolor:'hex', hexcolour:'hex', hex值:'hex', 十六进制:'hex', 十六进制颜色:'hex', 十六进制色值:'hex',
+    color:'color', colour:'color', colorcode:'color', colourcode:'color', colorvalue:'color',
+    sourcecolor:'color', sourcecolour:'color', 颜色:'color', 颜色代码:'color', 颜色编码:'color', 原色:'color', 色值:'color'
+  }));
+
+  // Only opaque source colours identify a region. A gradient or "none" is not a colour code.
+  function normalize(input) {
+    const value = String(input ?? '').trim();
+    const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(value);
+    if (hex) {
+      const digits = hex[1].length === 3 ? Array.from(hex[1], ch => ch + ch).join('') : hex[1];
+      return '#' + digits.toUpperCase();
+    }
+    const css = /^rgb\(\s*([^()]+)\s*\)$/i.exec(value);
+    const channels = (css ? css[1] : value).trim().replace(/，/g, ',');
+    const parts = channels.includes(',') ? channels.split(/\s*,\s*/) : css ? channels.split(/\s+/) : [];
+    if (parts.length !== 3) return null;
+    const bytes = [];
+    for (const part of parts) {
+      if (/^\d{1,3}$/.test(part) && Number(part) <= 255) {
+        bytes.push(Number(part));
+      } else if (css && /^(?:\d+(?:\.\d+)?|\.\d+)%$/.test(part) && parseFloat(part) <= 100) {
+        bytes.push(Math.round(255 * parseFloat(part) / 100));
+      } else if (css && /^(?:\d+\.\d+|\.\d+)$/.test(part) && Number(part) <= 255) {
+        bytes.push(Math.round(Number(part)));
+      } else return null;
+    }
+    return '#' + bytes.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  // Respect quoted fields and rgb(...) when CSV uses commas inside a colour value.
+  function readRecords(input) {
+    const text = String(input ?? '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    const firstLine = text.split('\n').find(line => line.trim());
+    if (!firstLine) throw Error('颜色编码表为空。');
+    const sep = firstLine.includes('\t') ? '\t' : ',';
+    const rows = [];
+    let row = [], field = '', quoted = false, closed = false, rgbGroup = false, line = 1, start = 1;
+    const fail = message => { throw Error('颜色编码表第 ' + line + ' 行' + message); };
+    for (let i = 0; i <= text.length; i++) {
+      const end = i === text.length, ch = text[i];
+      if (quoted) {
+        if (end) fail('的引号未闭合。');
+        if (ch === '"') {
+          if (text[i + 1] === '"') {field += '"';i++;}
+          else {quoted = false;closed = true;}
+        } else {
+          field += ch;
+          if (ch === '\n') line++;
+        }
+      } else if (end || ch === '\n') {
+        if (row.length || field.trim() || closed) rows.push({line:start, fields:[...row, field.trim()]});
+        row=[];field='';closed=false;rgbGroup=false;start=++line;
+      } else if (ch === sep && !rgbGroup) {
+        row.push(field.trim());field='';closed=false;
+      } else if (closed) {
+        if (ch !== ' ' && ch !== '\t') fail('的引号后有多余字符。');
+      } else if (ch === '"') {
+        if (field.trim()) fail('的引号位置有误。');
+        quoted = true;field = '';
+      } else {
+        if (sep === ',' && ch === '(' && /^rgb$/i.test(field.trim())) rgbGroup=true;
+        if (ch === ')') rgbGroup=false;
+        field += ch;
+      }
+    }
+    return {rows, sep};
+  }
+
+  function parse(text, name='colorcode.txt') {
+    const {rows, sep} = readRecords(text);
+    const kinds = rows[0].fields.map(v => columnKinds.get(headerKey(v)));
+    const colorCols = kinds.map((kind,i) => kind && kind !== 'sample' ? i : -1).filter(i => i >= 0);
+    const named = kinds.includes('sample') && colorCols.length > 0;
+    if (named && kinds.filter(k => k === 'sample').length !== 1) throw Error('颜色编码表需要唯一的样本名称列。');
+    const header = named ? rows.shift().fields : null;
+    if (!rows.length) throw Error('颜色编码表只有表头，请提供至少一条样本记录。');
+    const samplesByColor = new Map(), entries = [];
+    for (const {line, fields} of rows) {
+      const fail = msg => {throw Error('颜色编码表第 ' + line + ' 行：' + msg);};
+      let cells = fields;
+      // Also accept the common export "sample,252,6,6,#FC0606" with an unquoted triplet.
+      if (sep === ',' && cells.length >= 4 && (header ? cells.length === header.length+2 : cells.length <= 5)) {
+        const count = cells.length;
+        const possible = [1,0,2].filter(i => i+2 < count &&
+          cells.slice(i,i+3).every(c => /^\d{1,3}$/.test(c) && Number(c) <= 255));
+        const explicitHex = cells.find(v => /^#/.test(v));
+        const consistent = possible.find(i => explicitHex && normalize(cells.slice(i,i+3).join(',')) === normalize(explicitHex));
+        const rgbIdx = header ? kinds.indexOf('rgb') : (consistent ?? possible[0] ?? -1);
+        if (rgbIdx >= 0 && cells.slice(rgbIdx,rgbIdx+3).length===3)
+          cells = [...cells.slice(0,rgbIdx),cells.slice(rgbIdx,rgbIdx+3).join(','),...cells.slice(rgbIdx+3)];
+      }
+      if (header && cells.length !== header.length) fail('列数与表头不一致。');
+      if (!header && (cells.length < 2 || cells.length > 3)) fail('请用制表符分隔样本名和 RGB 或 HEX 色值。');
+      let sampleIndex = named ? kinds.indexOf('sample') : 0;
+      if (!named && normalize(cells[0])) {
+        const other = cells.map((c,i) => c && !normalize(c) ? i : -1).filter(i => i >= 0);
+        if (other.length === 1) sampleIndex = other[0];
+      }
+      const sample = cells[sampleIndex];
+      if (!sample) fail('样本名为空。');
+      const colorFields = (named ? colorCols.map(i => cells[i]) : cells.filter((_,i) => i !== sampleIndex)).filter(Boolean);
+      if (!colorFields.length) fail('样本「' + sample + '」缺少色值。');
+      const colors = colorFields.map(v => {
+        const color = normalize(v);
+        if (!color) fail('无效的色值「' + v + '」。请输入 #RGB、#RRGGBB 或 0–255 的 RGB 三元组。');
+        return color;
+      });
+      const color = colors[0];
+      if (colors.some(c => c !== color)) fail('样本「' + sample + '」的 RGB 与 HEX 色值不一致。');
+      const existing = samplesByColor.get(color);
+      if (existing && existing.sample !== sample)
+        fail(color + ' 已在第 ' + existing.line + ' 行分配给「' + existing.sample + '」，不能同时分配给「' + sample + '」。');
+      if (!existing) samplesByColor.set(color, {sample,line});
+      entries.push({sample,color,line});
+    }
+    return {name:String(name || 'colorcode.txt'),entries};
+  }
+
+  function resolve(code, regions, sampleNames) {
+    const names=Array.from(sampleNames);
+    const exact=new Set(names), folded=new Map();
+    for (const name of exact) {
+      const key=name.toLowerCase();
+      if (!folded.has(key)) folded.set(key,[]);
+      folded.get(key).push(name);
+    }
+    function match(sample) {
+      if (exact.has(sample)) return {sampleName:sample,status:'matched'};
+      const options=folded.get(sample.toLowerCase()) || [];
+      if (options.length===1) return {sampleName:options[0],status:'matched'};
+      return {sampleName:null,status:options.length?'ambiguous-sample':'unknown-sample'};
+    }
+    const sources=Array.from(regions,r=>({id:r.id,color:normalize(r.sourceColor)}));
+    const regionIdsByColor=new Map();
+    for (const {id,color} of sources) {
+      if (!color) continue;
+      if (!regionIdsByColor.has(color)) regionIdsByColor.set(color,[]);
+      regionIdsByColor.get(color).push(id);
+    }
+    const mapping=Object.create(null), resolvedByColor=new Map();
+    const unused=new Set(), usedNames=new Set();
+    const rows=code.entries.map(entry=>{
+      const result=match(entry.sample);
+      const regionIds=regionIdsByColor.get(entry.color) || [];
+      if (!regionIds.length) unused.add(entry.color);
+      resolvedByColor.set(entry.color,result);
+      return {...entry,sampleName:result.sampleName,
+        status:result.status==='matched' && !regionIds.length?'no-region':result.status,regionIds};
+    });
+    const details=sources.map(({id,color})=>{
+      const result=resolvedByColor.get(color);
+      if (result?.sampleName!=null) {
+        mapping[id]=result.sampleName;
+        usedNames.add(result.sampleName);
+      }
+      return {id,color,sampleName:result?.sampleName??null,status:result?.status||(color?'no-code':'no-color')};
+    });
+    const unmatchedRegions=details.filter(r=>r.status!=='matched').map(r=>r.id);
+    return {mapping,rows,regions:details,missingSamples:names.filter(name=>!usedNames.has(name)),unusedColors:[...unused],
+      unmatchedRegions,matchedRegions:details.length-unmatchedRegions.length,
+      matchedSamples:names.filter(name=>usedNames.has(name)),totalRegions:details.length};
+  }
+  window.EfpColorCode=Object.freeze({normalize,parse,resolve});
+})();
+
+</script><script>
+(() => {
+  'use strict';
   const NS='http://www.w3.org/2000/svg';
   const XLINK='http://www.w3.org/1999/xlink';
   const INK='http://www.inkscape.org/namespaces/inkscape';
@@ -436,7 +637,8 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   const prop=new Set('fill stroke color fill-rule clip-rule fill-opacity stroke-opacity opacity stroke-width stroke-miterlimit stroke-linejoin stroke-linecap stroke-dasharray stroke-dashoffset vector-effect display visibility font-family font-size font-weight font-style text-anchor dominant-baseline alignment-baseline letter-spacing word-spacing text-decoration stop-color stop-opacity clip-path mask mask-type overflow paint-order'.split(' '));
   const lengths=new Set('x y x1 y1 x2 y2 width height cx cy fx fy r rx ry fr offset dx dy textLength stroke-dashoffset stroke-width stroke-miterlimit stroke-opacity fill-opacity stop-opacity opacity font-size letter-spacing word-spacing'.split(' '));
   const plainGeom=new Set('d points viewBox transform gradientTransform patternTransform patternUnits patternContentUnits maskUnits maskContentUnits gradientUnits spreadMethod clipPathUnits preserveAspectRatio lengthAdjust rotate'.split(' '));
-  const cached=new WeakMap(), recovered=new WeakMap();
+  const cached=new WeakMap(), recovered=new WeakMap(), hydrated=new WeakMap();
+  let cssColorContext;
   const safeChars=/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g;
   const number='[+-]?(?:\\d*\\.\\d+|\\d+\\.?\\d*)(?:[Ee][+-]?\\d+)?';
   const scalar=new RegExp('^'+number+'(?:px|pt|mm|cm|in|pc|em|ex|%)?$','i');
@@ -514,10 +716,35 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     return v.length<140&&/^[\w\s.-]+$/.test(v);
   }
   function effective(n,key,fallback){
-    for(let p=n;p;p=p.parentElement){if(p.hasAttribute(key))return p.getAttribute(key);}
+    for(let p=n;p;p=p.parentElement){
+      const v=p.getAttribute(key);
+      if(!v||/^(?:inherit|unset)$/i.test(v)||(key==='color'&&v.toLowerCase()==='currentcolor'))continue;
+      if(/^(?:initial|revert|revert-layer)$/i.test(v))return fallback;
+      return v;
+    }
     return fallback;
   }
-  function build(markup,name){
+  function originalPaint(node,key,memo){
+    let v=effective(node,key,key==='fill'?'black':'none');
+    if(v.toLowerCase()==='currentcolor')v=effective(node,'color','black');
+    const opacity=effective(node,key+'-opacity','1');
+    if(parseFloat(opacity)===0||v.toLowerCase()==='none'||(key==='stroke'&&parseFloat(effective(node,'stroke-width','1'))===0))return {visible:false,color:null};
+    if(memo.has(v))return memo.get(v);
+    let color=null,visible=true;
+    if(!/^url\(/i.test(v)&&solidColor(v)){
+      cssColorContext??=document.createElement('canvas').getContext('2d');
+      cssColorContext.fillStyle='#000000';cssColorContext.fillStyle=v;
+      const parsed=String(cssColorContext.fillStyle);
+      const rgba=/^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)$/i.exec(parsed);
+      if(rgba&&Number(rgba[4])===0)visible=false;
+      else{
+        const rgb=rgba?'#'+rgba.slice(1,4).map(x=>Math.round(Number(x)).toString(16).padStart(2,'0')).join(''):parsed;
+        color=window.EfpColorCode?.normalize(rgb)||(/^#[a-f\d]{6}$/i.test(rgb)?rgb.toUpperCase():null);
+      }
+    }
+    const val={visible,color};memo.set(v,val);return val;
+  }
+  function build(markup,name,restoreIDs=false){
     if(typeof markup!=='string'||!markup.trim())throw Error('SVG 文件为空。');
     if(markup.length>12*1024*1024)throw Error('请使用小于 12 MB 的矢量 SVG。');
     // Strip only a simple, recognised public SVG prolog. Never hand a DTD to the parser.
@@ -561,6 +788,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     }
     function copyAttributes(src,out,ctx,skip=new Set()){
       const srcId=src.getAttribute('id'), sourceId=src.getAttribute('data-origin-id')||srcId;
+      if(restoreIDs&&/^r[1-9]\d*$/.test(src.getAttribute('data-region')||''))out.setAttribute('data-region',src.getAttribute('data-region'));
       if(srcId&&getId(srcId,ctx))out.setAttribute('id',getId(srcId,ctx));
       if(sourceId)out.setAttribute('data-origin-id',sourceId);
       const n=srcName(src);if(n)out.setAttribute('data-origin-name',n.slice(0,700));
@@ -639,7 +867,8 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     }
     if(!vb)throw Error('SVG 缺少可用的画布尺寸或 viewBox。');
     root.setAttribute('viewBox',vb.join(' '));root.setAttribute('width',vb[2]);root.setAttribute('height',vb[3]);
-    const regs=[],groups=[];
+    const regs=[],groups=[],paintCache=new Map(),keptIDs=new Set();
+    let regionSequence=0;
     function scan(node,family,hidden){
       const t=node.localName;if(definition.has(t))return;
       const invisible=hidden||node.getAttribute('display')==='none'||node.getAttribute('visibility')==='hidden'||(node.hasAttribute('opacity')&&Number(node.getAttribute('opacity'))===0);
@@ -652,12 +881,16 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       if(drawTags.has(t)){
         const d=node.getAttribute('d')||'';
         const geometry=t!=='path'||(/[LlHhVvCcSsQqTtAa]/.test(d)||(d.match(/[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:[Ee][+-]?\d+)?/g)||[]).length>=4);
-        const hasFill=t!=='line'&&effective(node,'fill','black')!=='none';
-        const hasStroke=effective(node,'stroke','none')!=='none';
-        if(geometry&&(hasFill||hasStroke)){
-          const id='r'+(regs.length+1), sourceId=node.getAttribute('data-origin-id')||'';
+        const fill=originalPaint(node,'fill',paintCache),stroke=originalPaint(node,'stroke',paintCache);
+        const hasFill=t!=='line'&&fill.visible;
+        const oldId=node.getAttribute('data-region');
+        if(geometry&&(hasFill||stroke.visible||(restoreIDs&&oldId))){
+          let id=oldId;
+          if(!id||keptIDs.has(id)){do{id='r'+(++regionSequence);}while(keptIDs.has(id));}
+          keptIDs.add(id);
+          const sourceId=node.getAttribute('data-origin-id')||'',paint=hasFill?'fill':'stroke';
           const reg={id,sourceId,label:node.getAttribute('data-origin-name')||sourceId||'区域 '+(regs.length+1),
-            type:t,group:chain.length?chain[chain.length-1].id:null,paint:hasFill?'fill':'stroke'};
+            type:t,group:chain.length?chain[chain.length-1].id:null,paint,sourceColor:hasFill?fill.color:stroke.color};
           regs.push(reg);node.setAttribute('data-region',id);for(const g of chain)g.ids.push(id);
         }
       }
@@ -668,34 +901,75 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     const useful=groups.filter(g=>g.ids.length);
     useful.forEach((g,i)=>{if(!g.label)g.label='组合 '+(i+1);});
     const tpl={name:String(name||'template.svg').replace(safeChars,''),svg:xml.serializeToString(root),
-      viewBox:vb,regions:regs,groups:useful,mapping:{},warnings:Array.from(notes)};
+      viewBox:vb,regions:regs,groups:useful,mapping:{},mappingOrigins:{},manualMapping:{},warnings:Array.from(notes)};
     cached.set(tpl,root);
     return tpl;
   }
   const norm=value=>String(value).normalize('NFKC').trim().toLocaleLowerCase('en-US');
-  function reconcile(template,sampleNames){
-    if(!template)return null;
+  function restored(template){
+    if(!recovered.has(template))recovered.set(template,build(template.svg,template.name,true));
+    return recovered.get(template);
+  }
+  function ensureOriginalColors(template){
+    if(hydrated.has(template))return hydrated.get(template);
+    if(template.regions.every(r=>Object.hasOwn(r,'sourceColor')))return template;
+    const rebuilt=restored(template),byID=new Map(rebuilt.regions.map(r=>[r.id,r]));
+    const fixed={...template,regions:template.regions.map(r=>({...r,sourceColor:byID.get(r.id)?.sourceColor??null}))};
+    cached.set(fixed,cached.get(rebuilt));hydrated.set(template,fixed);return fixed;
+  }
+  function nameMatches(template,sampleNames){
     const options=new Set(sampleNames),lookup=new Map();
-    sampleNames.forEach(s=>{const k=norm(s);lookup.set(k,lookup.has(k)?null:s);});
+    for(const s of options){const k=norm(s);lookup.set(k,lookup.has(k)?null:s);}
     const match=value=>options.has(value)?value:lookup.get(norm(value));
-    const ids=new Set(template.regions.map(r=>r.id)), mapping={};
-    for(const [id,s] of Object.entries(template.mapping||{}))if(ids.has(id)&&(s===null||options.has(s)))mapping[id]=s;
-    // Nested groups take precedence over the enclosing group; an explicit shape ID wins.
+    const mapping={};
     for(const group of Array.from(template.groups||[]).reverse()){
       const sample=match(group.sourceId)||match(group.label);
       if(sample)for(const id of group.ids)if(!Object.hasOwn(mapping,id))mapping[id]=sample;
     }
-    for(const reg of template.regions){
-      const sample=match(reg.sourceId)||match(reg.label);
-      if(sample&&!Object.hasOwn(template.mapping||{},reg.id))mapping[reg.id]=sample;
-      else if(sample&&!options.has(template.mapping?.[reg.id])&&template.mapping?.[reg.id]!==null)mapping[reg.id]=sample;
-    }
-    return cloneTemplate(template,mapping);
+    for(const r of template.regions){const sample=match(r.sourceId)||match(r.label);if(sample)mapping[r.id]=sample;}
+    return mapping;
   }
-  function cloneTemplate(tpl,mapping){
-    const result={...tpl,mapping,paintModes:{...(tpl.paintModes||{})}};
+  function cloneTemplate(tpl,mapping=tpl.mapping){
+    const result={...tpl,mapping:{...mapping},mappingOrigins:{...(tpl.mappingOrigins||{})},
+      manualMapping:{...(tpl.manualMapping||{})},paintModes:{...(tpl.paintModes||{})}};
     if(cached.has(tpl))cached.set(result,cached.get(tpl));
     return result;
+  }
+  function colorCoverage(tpl,names){
+    if(!tpl?.colorCode)return null;
+    return window.EfpColorCode.resolve(tpl.colorCode,ensureOriginalColors(tpl).regions,names);
+  }
+  function reconcile(template,sampleNames){
+    if(!template)return null;
+    const src=ensureOriginalColors(template),out=cloneTemplate(src),valid=new Set(sampleNames);
+    const ids=new Set(src.regions.map(r=>r.id));
+    const previous=src.mapping||{},origins=src.mappingOrigins||{};
+    const manual={...(src.manualMapping||{})};
+    const untracked=Object.keys(previous).filter(id=>!origins[id]&&!Object.hasOwn(manual,id));
+    if(untracked.length){
+      // Old saves predate provenance. Their same-name matches can be regenerated.
+      // Preserve explicit unmapping and assignments which cannot come from name matching.
+      const legacyNames=nameMatches(src,[...sampleNames,...Object.values(previous).filter(s=>typeof s==='string')]);
+      for(const id of untracked)if(previous[id]===null||legacyNames[id]!==previous[id])manual[id]=previous[id];
+    }
+    for(const [id,origin] of Object.entries(origins))if(origin==='manual'&&Object.hasOwn(previous,id)&&!Object.hasOwn(manual,id))manual[id]=previous[id];
+    const candidates=src.colorCode?colorCoverage(src,sampleNames).mapping:nameMatches(src,sampleNames);
+    out.manualMapping={};out.mapping={};out.mappingOrigins={};
+    for(const id of ids){
+      if(Object.hasOwn(manual,id)){
+        const sample=manual[id];
+        out.manualMapping[id]=sample;out.mappingOrigins[id]='manual';
+        if(sample===null||valid.has(sample))out.mapping[id]=sample;
+      }else if(Object.hasOwn(candidates,id)){
+        out.mapping[id]=candidates[id];out.mappingOrigins[id]=src.colorCode?'color':'name';
+      }
+    }
+    return out;
+  }
+  function withColorCode(template,code,sampleNames){
+    if(!template)return null;
+    const src=ensureOriginalColors(template),draft=cloneTemplate(src);draft.colorCode=code||null;
+    return reconcile(draft,sampleNames);
   }
   function missing(tpl,names){const used=new Set(Object.values(tpl?.mapping||{}));return names.filter(n=>!used.has(n));}
   function render(tpl,config={},opts={}){
@@ -703,8 +977,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     let stored=cached.get(tpl);
     if(!stored){
       // Never insert persisted markup into a live document without rebuilding the allowlisted tree.
-      let rebuilt=recovered.get(tpl);
-      if(!rebuilt){rebuilt=build(tpl.svg,tpl.name);recovered.set(tpl,rebuilt);}
+      const rebuilt=restored(tpl);
       stored=cached.get(rebuilt);cached.set(tpl,stored);
     }
     const root=stored.cloneNode(true);
@@ -727,23 +1000,37 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       const color=config.colors?.[i]??(typeof config.color==='function'?config.color(mapped,config.max):undefined);
       const param=tpl.paintModes?.[id];
       const paint=node.localName==='line'?'stroke':(param==='stroke'||param==='fill'?param:r.paint==='stroke'?'stroke':'fill');
-      if(color&&solidColor(color)){
+      if(!opts.originalPaint&&color&&solidColor(color)){
         node.setAttribute(paint,color);
         if(paint==='stroke'&&Number(effective(node,'stroke-width','1'))===0)node.setAttribute('stroke-width',1);
       }
     }
     return root;
   }
-  function open({template=null,sampleNames=[],onApply}={}){
+  function open({template=null,sampleNames=[],startAt='',onApply}={}){
     const old=document.querySelector('dialog.tm-dialog');if(old){old.close();old.remove();}
     const names=Array.from(sampleNames), pickerColors=names.map((_,i)=>'hsl('+Math.round((i*137.5+128)%360)+' 48% 64%)');
     const dlg=document.createElement('dialog');dlg.className='tm-dialog';dlg.setAttribute('aria-labelledby','tm-title');
     dlg.innerHTML=`<div class="tm-head"><h2 id="tm-title">SVG 模板与区域映射</h2><button type="button" data-cmd="close" aria-label="关闭" class="tm-x">×</button></div>
-      <div class="tm-filebar"><label>选择 SVG<input type="file" accept=".svg,image/svg+xml" data-el="file"></label><span data-el="filename">尚未选择文件</span></div>
+      <div class="tm-filebar"><strong>模板 SVG</strong><label>选择 SVG<input type="file" accept=".svg,image/svg+xml" data-el="file"></label><span data-el="filename">尚未选择文件</span></div>
+      <section class="tm-code-panel" data-el="code-panel" aria-labelledby="tm-code-title">
+        <div class="tm-code-head"><div><h3 id="tm-code-title">颜色对照表</h3><p>用 SVG 原色与矩阵样本名建立对应关系。同一颜色的多个区域可一起匹配。</p></div>
+          <div class="tm-code-tools"><label class="tm-pick-code"><span data-el="code-pick-label">选择颜色对照表文件</span><input data-el="code-file" type="file" accept=".txt,.tsv,.csv,text/plain,text/csv,text/tab-separated-values"></label>
+          <button type="button" data-cmd="code-clear" hidden>移除对照表</button></div></div>
+        <details class="tm-paste"><summary>粘贴对照表或查看格式</summary><label>每行填写样本名、RGB 或 HEX。两种色值都提供时应一致。
+          <textarea data-el="code-text" rows="3" spellcheck="false" placeholder="Leaf&#9;69,150,80&#9;#459650&#10;Root&#9;180,110,60&#9;#B46E3C"></textarea></label>
+          <button type="button" data-cmd="code-parse">使用粘贴内容</button></details>
+        <p data-el="code-error" role="alert" hidden class="tm-code-error"></p>
+        <div class="tm-code-report" data-el="code-report" hidden><div class="tm-code-report-head"><b data-el="code-name"></b><span data-el="code-summary" role="status"></span></div>
+          <div class="tm-code-table-wrap"><table data-el="code-table"><thead><tr><th>样本名</th><th>SVG 原色</th><th>原色区域</th><th>匹配结果</th></tr></thead><tbody></tbody></table></div>
+          <button type="button" class="tm-code-more" data-cmd="code-more" hidden>显示更多</button>
+          <p data-el="code-notes" class="tm-code-notes" hidden></p>
+          <button type="button" data-cmd="code-reset-manual" class="tm-code-reset" hidden>清除手动覆盖，按对照表重算</button></div>
+      </section>
       <p class="tm-alert" data-el="error" role="alert" hidden></p>
       <section class="tm-editor" data-el="editor" hidden>
         <div class="tm-mapbar"><label>分配到样本 <select data-el="sample"></select></label><label>着色 <select data-el="paint"><option value="auto">自动</option><option value="fill">填充</option><option value="stroke">描边</option></select></label><div class="tm-modes" role="group" aria-label="选择范围"><button type="button" data-cmd="regions" aria-pressed="true">单个区域</button><button type="button" data-cmd="groups" aria-pressed="false">组合</button></div><button type="button" data-cmd="auto" class="tm-auto">按名称匹配</button></div>
-        <p class="tm-help">选择样本后，点击图形或右侧列表即可分配。一个样本可以对应多个区域。未分配的图形保留原色。</p>
+        <p class="tm-help">选择样本后，点击图形或右侧列表即可分配。一个样本可对应多个区域，未分配的图形保留原色。SVG 原色预览用于定位，点击“应用模板”后主图显示当前基因的表达量。</p><div class="tm-paint-preview" role="group" aria-label="预览颜色"><button type="button" data-cmd="preview-original">SVG 原色</button><button type="button" data-cmd="preview-map">样本分配</button></div>
         <div class="tm-panes"><div class="tm-graphic" data-el="graphic" aria-label="模板区域预览"></div>
           <section class="tm-side"><label class="tm-find">查找区域或组合<input data-el="search" type="search" placeholder="名称或原始 SVG ID"></label><div class="tm-list" data-el="list" aria-label="区域分配列表"></div></section></div>
         <div class="tm-summary"><span data-el="summary"></span><button type="button" data-cmd="undo" disabled>撤销上次分配</button></div>
@@ -755,6 +1042,9 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     const sampleSelect=$('sample'), graphic=$('graphic'), list=$('list'), error=$('error');
     for(const s of names)sampleSelect.add(new Option(s,s));sampleSelect.add(new Option('取消区域映射',''));
     let draft=template?reconcile(template,names):null, mode='regions', filter='', limit=90, request=0, focusID=null;
+    let pendingCode=draft?.colorCode||null, codeRequest=0, reportLimit=70, previewOriginal=Boolean(pendingCode), readSVG=false,readCode=false;
+    const revertValue='__EFP_RESTORE_AUTO__'+Math.random().toString(36).slice(2);
+    sampleSelect.add(new Option('恢复此区域的自动匹配',revertValue));
     const history=[];
     function notify(text){$('status').textContent=text;}
     function invalidateError(msg){error.hidden=!msg;error.textContent=msg||'';}
@@ -763,20 +1053,89 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     }
     function stage(tpl){
       history.length=0;focusID=null;limit=90;filter='';$('search').value='';mode='regions';
-      draft=reconcile(tpl,names);sampleSelect.value=names[0]||'';
+      draft=withColorCode(tpl,pendingCode,names);sampleSelect.value=names[0]||'';
       paintAll();invalidateError(null);
       const mapped=draft.regions.filter(r=>draft.mapping[r.id]).length;
       notify(mapped?'已匹配 '+mapped+' 个区域。':'可以先保存模板，之后再分配样本。');
     }
     async function load(file){
       if(!file)return;
-      const serial=++request;invalidateError(null);notify('正在读取 SVG…');cmd('apply').disabled=true;
+      const serial=++request;readSVG=true;invalidateError(null);notify('正在读取 SVG…');cmd('apply').disabled=true;
       try{
         if(file.size>12*1024*1024)throw Error('请使用小于 12 MB 的矢量 SVG。');
         const str=await file.text();if(serial!==request||!dlg.isConnected)return;
         stage(build(str,file.name));
       }catch(e){if(serial===request){invalidateError(e.message);notify('');}}
-      finally{if(serial===request&&dlg.isConnected)cmd('apply').disabled=!draft;}
+      finally{if(serial===request&&dlg.isConnected){readSVG=false;cmd('apply').disabled=!draft||readCode;}}
+    }
+    function showCodeError(message=''){
+      $('code-error').textContent=message;$('code-error').hidden=!message;
+    }
+    function replaceCode(code){
+      reportLimit=70;pendingCode=code;history.length=0;focusID=null;
+      if(draft)draft=withColorCode(draft,code,names);
+      previewOriginal=Boolean(code);showCodeError();paintAll();
+      notify(code?(draft?'已读取对照表，点击下方按钮保存。':'已读取对照表，继续选择 SVG。'):'已移除对照表，手动分配仍保留。');
+    }
+    async function loadCode(file){
+      const serial=++codeRequest;readCode=true;cmd('apply').disabled=true;showCodeError();
+      try{
+        if(file.size>4*1024*1024)throw Error('对照表超过 4 MB，请核对文件。');
+        const source=await file.text();
+        if(serial!==codeRequest||!dlg.isConnected)return;
+        replaceCode(window.EfpColorCode.parse(source,file.name));
+      }catch(e){if(serial===codeRequest)showCodeError(e.message);}
+      finally{if(serial===codeRequest&&dlg.isConnected){readCode=false;cmd('apply').disabled=!draft||readSVG;}}
+    }
+    function paintCodeReport(){
+      const available=Boolean(pendingCode);
+      $('code-report').hidden=!available;cmd('code-clear').hidden=!available;
+      $('code-pick-label').textContent=available?'更换颜色对照表文件':'选择颜色对照表文件';
+      if(!available)return;
+      const report=window.EfpColorCode.resolve(pendingCode,draft?.regions||[],names);
+      const map=draft?.mapping||{},orig=draft?.mappingOrigins||{},manual=draft?.manualMapping||{};
+      const owners=Object.keys(manual),manualCount=owners.length;
+      const linked=Object.keys(map).filter(id=>map[id]&&orig[id]==='color').length;
+      $('code-name').textContent=pendingCode.name;
+      $('code-summary').textContent='对照 '+report.rows.length+' 项 · 已匹配 '+report.matchedSamples.length+' 个矩阵样本 · 原色命中 '+new Set(report.rows.flatMap(row=>row.regionIds)).size+
+        ' 个区域 · 按对照表映射 '+linked+' 个区域'+(manualCount?' · 手动覆盖 '+manualCount+' 个区域':'');
+      const tbody=$('code-table').tBodies[0];tbody.replaceChildren();
+      const rows=document.createDocumentFragment();
+      for(const entry of report.rows.slice(0,reportLimit)){
+        const row=document.createElement('tr');
+        const add=value=>{const c=row.insertCell();c.textContent=String(value);return c;};
+        add(entry.sample);const c=add(entry.color),sw=document.createElement('i');sw.style.background=entry.color;sw.setAttribute('aria-hidden','true');c.prepend(sw);
+        add(draft?entry.regionIds.length:'—');
+        let status='已匹配';
+        if(!draft)status='等待 SVG';
+        else if(entry.status==='no-region')status='SVG 无此原色';
+        if(entry.status==='unknown-sample')status=names.length?'矩阵无此样本':'等待矩阵';
+        if(entry.status==='ambiguous-sample')status='矩阵样本名有歧义';
+        if(entry.status==='matched'){
+          const count=entry.regionIds.filter(id=>orig[id]==='manual').length;
+          if(count)status+=' · '+count+' 个手动覆盖';
+          if(entry.sampleName!==entry.sample)status+=' → '+entry.sampleName;
+        }
+        if(!draft&&entry.status==='unknown-sample'&&names.length)status+=' · 等待 SVG';
+        row.dataset.state=entry.status;add(status);rows.append(row);
+      }
+      tbody.append(rows);
+      cmd('code-more').hidden=reportLimit>=report.rows.length;
+      cmd('code-more').textContent='显示更多（共 '+report.rows.length+' 项）';
+      const notes=[];
+      if(draft&&report.unmatchedRegions.length)notes.push('对照表未匹配 '+report.unmatchedRegions.length+' 个 SVG 区域');
+      if(report.missingSamples.length){const rest=report.missingSamples.slice(0,12).join('、');notes.push('未按编号匹配的矩阵样本：'+rest+(report.missingSamples.length>12?' 等 '+report.missingSamples.length+' 个':''));}
+      const stale=[...new Set(Object.values(manual).filter(s=>s&&!names.includes(s)))];
+      if(stale.length)notes.push('手动映射的样本已不在矩阵中：'+stale.slice(0,10).join('、')+(stale.length>10?' 等':''));
+      $('code-notes').textContent=notes.join('。');$('code-notes').hidden=!notes.length;
+      cmd('code-reset-manual').hidden=!draft||!manualCount;
+    }
+    function rememberManual(ids){
+      const before=ids.map(id=>[id,Object.hasOwn(draft.manualMapping,id),draft.manualMapping[id],draft.paintModes[id]]);
+      history.push(before);if(history.length>40)history.shift();
+    }
+    function dropManual(id){
+      delete draft.manualMapping[id];delete draft.mappingOrigins[id];delete draft.mapping[id];delete draft.paintModes[id];
     }
     function activeMembers(item){
       return mode==='groups'?item.ids:[item.id];
@@ -789,13 +1148,17 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     function assign(item){
       if(!draft||!item)return;
       const ids=activeMembers(item),sample=sampleSelect.value||null,paint=$('paint').value;
-      const changes=ids.filter(id=>sample!==draft.mapping[id]||(sample&&paint!==(draft.paintModes[id]||'auto')));
+      const restore=sample===revertValue;
+      const changes=ids.filter(id=>restore?Object.hasOwn(draft.manualMapping,id):
+        !Object.hasOwn(draft.manualMapping,id)||sample!==draft.manualMapping[id]||(sample&&paint!==(draft.paintModes[id]||'auto')));
       if(!changes.length){notify(item.label+' 已是当前分配。');return;}
-      history.push(changes.map(id=>[id,Object.hasOwn(draft.mapping,id),draft.mapping[id],draft.paintModes[id]]));
-      if(history.length>40)history.shift();
-      const repaint=changes.some(id=>draft.paintModes[id]||paint!=='auto');
-      changes.forEach(id=>{draft.mapping[id]=sample;if(sample&&paint!=='auto')draft.paintModes[id]=paint;else delete draft.paintModes[id];});focusID=item.id;
-      if(repaint)paintGraphic();else updateAssigned(changes);paintList();updateSummary();notify((sample?'已分配给 '+sample:'已取消分配')+' · '+item.label);
+      rememberManual(changes);
+      changes.forEach(id=>{
+        dropManual(id);
+        if(!restore){draft.manualMapping[id]=sample;if(sample&&paint!=='auto')draft.paintModes[id]=paint;}
+      });
+      draft=reconcile(draft,names);focusID=item.id;paintAll();
+      notify((restore?'已恢复自动匹配':sample?'已手动分配给 '+sample:'已手动取消分配')+' · '+item.label);
     }
     function items(){
       return mode==='groups'?draft.groups:draft.regions;
@@ -820,14 +1183,19 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     function paintList(){
       list.replaceChildren();if(!draft)return;
       const groupMode=mode==='groups',query=filter.toLocaleLowerCase();
-      const all=items().filter(i=>!query||(i.label+' '+i.sourceId+' '+assignedLabel(activeMembers(i))).toLocaleLowerCase().includes(query));
+      const all=items().filter(i=>!query||(i.label+' '+i.sourceId+' '+(i.sourceColor||'')+' '+assignedLabel(activeMembers(i))).toLocaleLowerCase().includes(query));
       const fragment=document.createDocumentFragment();
       for(const item of all.slice(0,limit)){
         const btn=document.createElement('button');btn.type='button';btn.className='tm-item';btn.dataset.key=item.id;
         const label=document.createElement('span'), assigned=document.createElement('span');
         label.className='tm-item-name';label.textContent=item.label;label.title=item.sourceId||item.label;
         assigned.className='tm-item-value';assigned.textContent=assignedLabel(activeMembers(item));assigned.title=assigned.textContent;
-        btn.append(label,assigned);if(groupMode){const count=document.createElement('small');count.textContent=item.ids.length+' 个区域';btn.append(count);}
+        btn.append(label,assigned);
+        if(!groupMode&&item.sourceColor){
+          const meta=document.createElement('small'),sw=document.createElement('i');sw.className='tm-source-ink';sw.style.background=item.sourceColor;
+          const origin={manual:'手动',color:'对照表',name:'名称匹配'}[draft.mappingOrigins?.[item.id]];
+          meta.append(sw,document.createTextNode(item.sourceColor+(origin?' · '+origin:'')));btn.append(meta);
+        }if(groupMode){const count=document.createElement('small');count.textContent=item.ids.length+' 个区域';btn.append(count);}
         btn.onclick=()=>assign(item);btn.onmouseenter=()=>highlight(item.id);btn.onmouseleave=()=>highlight(focusID);
         btn.onfocus=()=>highlight(item.id);btn.onblur=()=>highlight(focusID);
         fragment.append(btn);
@@ -842,6 +1210,9 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     }
     function updateSummary(){
       if(!draft)return;
+      cmd('preview-original').setAttribute('aria-pressed',previewOriginal);
+      cmd('preview-map').setAttribute('aria-pressed',!previewOriginal);
+      cmd('auto').textContent=pendingCode?'重新核对匹配':'按名称匹配';
       const used=draft.regions.filter(r=>draft.mapping[r.id]&&names.includes(draft.mapping[r.id]));
       $('summary').textContent='已映射 '+used.length+' / '+draft.regions.length+' 个区域 · 使用 '+(names.length-missing(draft,names).length)+' / '+names.length+' 个样本';
       cmd('undo').disabled=!history.length;
@@ -853,23 +1224,14 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     function previewConfig(){return {sampleNames:names,values:names.map(()=>0),transformed:names.map(()=>0),colors:pickerColors};}
     function paintGraphic(){
       graphic.replaceChildren();if(!draft)return;
-      const drawing=render(draft,previewConfig(),{prefix:'map'});
+      const drawing=render(draft,previewConfig(),{prefix:'map',originalPaint:previewOriginal});
       drawing.setAttribute('class','tm-drawing');drawing.removeAttribute('width');drawing.removeAttribute('height');
       drawing.setAttribute('preserveAspectRatio','xMidYMid meet');graphic.append(drawing);highlight(focusID);
     }
-    function updateAssigned(ids){
-      // Restoring an unassigned shape may restore a referenced gradient or inherited paint.
-      if(ids.some(id=>!draft.mapping[id])){paintGraphic();return;}
-      const selected=new Set(ids),lookup=new Map(draft.regions.filter(r=>selected.has(r.id)).map(r=>[r.id,r]));
-      graphic.querySelectorAll('[data-region]').forEach(n=>{
-        const id=n.getAttribute('data-region'),r=lookup.get(id);if(!r)return;
-        const s=draft.mapping[id],ix=names.indexOf(s);if(ix>=0){n.setAttribute(r.paint,pickerColors[ix]);n.setAttribute('data-sample',s);}
-      });
-      highlight(focusID);
-    }
     function paintAll(){
-      const ready=Boolean(draft);$('editor').hidden=!ready;$('blank').hidden=ready;cmd('apply').disabled=!ready;
+      const ready=Boolean(draft);$('editor').hidden=!ready;$('blank').hidden=ready;cmd('apply').disabled=!ready||readCode||readSVG;
       $('filename').textContent=draft?.name||'尚未选择文件';
+      paintCodeReport();
       if(ready){paintGraphic();paintList();updateSummary();}
     }
     graphic.addEventListener('click',e=>{
@@ -887,29 +1249,33 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';load(f);};
     $('search').oninput=e=>{filter=e.target.value;limit=90;paintList();};
     ['regions','groups'].forEach(k=>{cmd(k).onclick=()=>{mode=k;focusID=null;limit=90;paintList();highlight(null);updateSummary();};});
-    cmd('auto').onclick=()=>{
-      // Re-enable automatic matching of explicitly cleared regions only on this command.
-      const old={...draft.mapping},kept=Object.fromEntries(Object.entries(old).filter(([,v])=>v));
-      const matched=reconcile(cloneTemplate(draft,kept),names).mapping;
-      const changed=draft.regions.filter(r=>(old[r.id]||null)!==(matched[r.id]||null));
-      if(changed.length){
-        history.push(changed.map(r=>[r.id,Object.hasOwn(old,r.id),old[r.id],draft.paintModes[r.id]]));
-        for(const r of changed)draft.mapping[r.id]=matched[r.id];
-        paintAll();
-      }
-      notify(changed.length?'已按区域或组合名称匹配 '+changed.length+' 个区域。':'没有发现新的同名区域或组合。');
+    $('code-file').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)loadCode(file);};
+    cmd('code-parse').onclick=()=>{
+      ++codeRequest;readCode=false;
+      try{replaceCode(window.EfpColorCode.parse($('code-text').value,'粘贴的颜色对照表'));}catch(e){showCodeError(e.message);cmd('apply').disabled=!draft||readSVG;}
     };
+    cmd('code-clear').onclick=()=>{++codeRequest;readCode=false;replaceCode(null);$('code-text').value='';};
+    cmd('code-more').onclick=()=>{reportLimit+=150;paintCodeReport();};
+    cmd('code-reset-manual').onclick=()=>{
+      if(!draft)return;const ids=Object.keys(draft.manualMapping);if(!ids.length)return;
+      rememberManual(ids);ids.forEach(dropManual);draft=reconcile(draft,names);paintAll();notify('已清除 '+ids.length+' 处手动覆盖，已按对照表重算。');
+    };
+    cmd('auto').onclick=()=>{if(draft){draft=reconcile(draft,names);paintAll();notify('已重新核对，保留手动覆盖。');}};
+    cmd('preview-original').onclick=()=>{previewOriginal=true;paintGraphic();updateSummary();};
+    cmd('preview-map').onclick=()=>{previewOriginal=false;paintGraphic();updateSummary();};
     cmd('undo').onclick=()=>{
       const prior=history.pop();if(!prior)return;
-      for(const [id,existed,before,mode] of prior){if(existed)draft.mapping[id]=before;else delete draft.mapping[id];if(mode)draft.paintModes[id]=mode;else delete draft.paintModes[id];}
-      paintAll();notify('已撤销上次分配。');
+      for(const [id,existed,before,mode] of prior){dropManual(id);if(existed)draft.manualMapping[id]=before;if(mode)draft.paintModes[id]=mode;}
+      draft=reconcile(draft,names);paintAll();notify('已撤销上次分配。');
     };
     cmd('apply').onclick=()=>{if(!draft)return;const result=fresh();onApply?.(result);dlg.close();};
     cmd('close').onclick=cmd('cancel').onclick=()=>dlg.close();
-    dlg.addEventListener('close',()=>{request++;dlg.remove();},{once:true});
-    paintAll();dlg.showModal();return dlg;
+    dlg.addEventListener('close',()=>{request++;codeRequest++;dlg.remove();},{once:true});
+    paintAll();dlg.showModal();
+    if(startAt==='color-code'){$('code-file').focus({preventScroll:true});$('code-panel').scrollIntoView({block:'nearest'});}
+    return dlg;
   }
-  window.EfpTemplate=Object.freeze({open,parse:build,render,reconcile,missing});
+  window.EfpTemplate=Object.freeze({open,parse:build,render,reconcile,missing,withColorCode,colorCoverage});
 })();
 
 </script><script>
@@ -1051,6 +1417,15 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       inputLabel:config.inputLabel || (config.log?'log₂('+config.unit+' + 1)':config.unit), scaleLabel:unit(config), scopeLabel:config.scopeLabel || (mode==='gene'?'当前基因色标':'全矩阵共用色标'),
       sharedScale:config.sharedScale ?? mode!=='gene',
       colors: values.map(v => config.color(v, max))
+    };
+  }
+
+  function sourceColorKey(template) {
+    const key = template?.colorCode;
+    if (!key || !Array.isArray(key.entries)) return undefined;
+    return {
+      filename:key.name,
+      samplesBySourceColor:Object.fromEntries(key.entries.map(({color,sample}) => [color,sample]))
     };
   }
 
@@ -1297,7 +1672,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     svg.append(svgNode('metadata', {}, JSON.stringify({
       gene:config.gene, template:config.templateName, matrix:config.matrixName, rawUnit:config.unit, colorUnit:unit(config),
       scaleScope:config.scope,transform:config.transform,normalization:config.mode,method:config.method, colorDomain:config.domain, colorAnchors:config.palette,
-      regions:tpl ? tpl.mapping : undefined,
+      regions:tpl ? tpl.mapping : undefined, sourceColorKey:sourceColorKey(tpl),
       samples:config.sampleNames.map((name,i) => ({
         name, [config.unit]:config.values[i], inputValue:config.inputValues[i],mappedValue:config.transformed[i]
       }))
@@ -1360,7 +1735,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem, templatePanel});
+  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem, templatePanel, sourceColorKey});
   window.drawPistilFigure = draw;
   window.markPistilSample = markSample;
   window.savePistilSVG = saveSVG;
@@ -2453,7 +2828,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       element(root,'metadata',{},JSON.stringify({
         matrix:first.matrixName,template:first.templateName,unit:first.unit,transform:unit,
         geneCount:ordered.length,columns,firstRow:startRow+1,lastRow:end,
-        samples:first.sampleNames,scope:first.scope,normalization:first.mode,method:first.method,inputTransform:first.transform,regions:first.template?.mapping,colors:first.palette,missingColor:first.missing,
+        samples:first.sampleNames,scope:first.scope,normalization:first.mode,method:first.method,inputTransform:first.transform,regions:first.template?.mapping,sourceColorKey:window.PistilExport.sourceColorKey(first.template),colors:first.palette,missingColor:first.missing,
         genes:members.map(({snap,index})=>({rowInMatrix:index+1,name:snap.gene,raw:snap.values,
           input:snap.inputValues,transformed:snap.transformed,colorDomain:snap.domain}))
       }));
@@ -3383,13 +3758,30 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     $('reset-template').hidden=isRice && !chosenTemplate;
     const missing=activeTemplate ? window.EfpTemplate.missing(activeTemplate,matrix.samples) : [];
     const linked=matrix.samples.length-missing.length;
-    $('mapping-status').textContent=resolved.kind==='grid'?'按样本显示色块，可换成你的 SVG':
-      (missing.length ? '已映射 '+linked+' / '+matrix.samples.length+' 个样本，点击按钮核对' : '已映射全部 '+matrix.samples.length+' 个样本');
-    $('mapping-status').title=missing.length?'未映射：'+missing.join('、'):'';
+    const key=activeTemplate?.colorCode;
+    const report=key ? window.EfpTemplate.colorCoverage(activeTemplate,matrix.samples) : null;
+    const detail=report ? '颜色表 '+key.name+' · 匹配 '+report.matchedRegions+' 个区域' : '';
+    $('mapping-status').textContent=detail ? detail+' · 已映射 '+linked+' / '+matrix.samples.length+' 个样本' :
+      resolved.kind==='grid' ? '按样本显示色块，可换成你的 SVG' :
+      (missing.length ? '已映射 '+linked+' / '+matrix.samples.length+' 个样本' : '已映射全部 '+matrix.samples.length+' 个样本');
+    $('mapping-status').title=[detail,missing.length?'未映射样本：'+missing.join('、'):''].filter(Boolean).join('。');
+    let notice='';
+    if(linked===0){
+      notice=key ? '尚无区域对应当前矩阵样本。请在「导入颜色对照表」核对样本名与 SVG 原色，或更换对应文件。'
+        : '尚未建立区域对应关系。请导入颜色对照表，或在「更换 SVG / 映射区域」中逐个指定样本。';
+      notice+=' 图中显示的是模板原色。';
+    }else if(missing.length){
+      notice='有 '+missing.length+' 个矩阵样本尚未映射。已分配区域按表达量着色，其余区域保留模板原色。';
+    }else if(report && !report.matchedRegions){
+      notice='颜色表与当前文件没有可用匹配。已分配的区域使用手动映射，可在「导入颜色对照表」中核对。';
+    }
+    $('mapping-notice').textContent=notice;
+    $('mapping-notice').hidden=!notice;
+    $('export-svg').disabled=$('batch-btn').disabled=linked===0;
   }
-  function editTemplate(starter){
+  function editTemplate(starter,startAt){
     window.EfpTemplate.open({
-      template:starter,sampleNames:matrix.samples,
+      template:starter,sampleNames:matrix.samples,startAt,
       onApply:next=>{chosenTemplate=next;save('template',next);refreshTemplate();picked=-1;render();}
     });
   }
@@ -3528,6 +3920,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     };
     $('import-btn').onclick=()=>{
       const candidates=new Set(matrix.samples);
+      if (chosenTemplate?.colorCode) for(const entry of chosenTemplate.colorCode.entries) candidates.add(entry.sample);
       if (chosenTemplate) for (const region of [...chosenTemplate.regions,...(chosenTemplate.groups||[])]) {
         if(region.sourceId) candidates.add(region.sourceId);
         if(region.label) candidates.add(region.label);
@@ -3536,6 +3929,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         onApply:next=>{useMatrix(next);save('matrix',next);}});
     };
     $('template-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate());
+    $('color-code-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate(),'color-code');
     $('reset-template').onclick=()=>{
       if(matrix.samples.length===6 && matrix.samples.every(name=>example.samples.includes(name))){
         chosenTemplate=null;save('template',null);refreshTemplate();picked=-1;render();
