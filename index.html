@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#143c32"><title>水稻雌蕊表达图谱 · eFP Studio</title>
+<meta name="theme-color" content="#143c32"><title>表达图谱 · eFP Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143c32'/%3E%3Cpath d='M7 25Q19 20 24 5M12 21Q6 20 8 13Q13 15 12 21M18 15Q19 9 26 9Q24 15 18 15' fill='none' stroke='%23d0e7bd' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#f5f6f1;--white:#fff;--ink:#1d302a;--forest:#214d3e;--deep:#183f34;--muted:#586c62;--line:#dce1d9;--green-bg:#eaf1e8;--palette:linear-gradient(to right,#0571b0,#92c5de,#f7f7f7,#f4a582,#ca0020);color-scheme:light;font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
@@ -13,6 +13,10 @@
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#647369;font-size:.78rem;padding:22px 0 30px}[hidden]{display:none!important}
 @media(max-width:900px){.frame{padding-inline:20px}.workspace{grid-template-columns:190px minmax(0,1fr);gap:14px}.control-row{gap:10px;padding-inline:15px}.figure-head,.scale-info{padding-inline:16px}.profile{width:18%}.overview{padding-block:20px}}
 @media(max-width:680px){.frame{padding-inline:13px}.header-inner{min-height:59px;gap:8px}.brand{font-size:1.07rem;gap:6px}.emblem{width:28px;height:28px;border-radius:7px}.emblem svg{width:22px;height:22px}.header-sub{display:none}.header-actions,.plot-tools{gap:5px}.header-actions .btn{padding:7px 8px;font-size:.76rem;gap:4px}.header-actions .btn svg{width:14px}.overview{padding:16px 0}.overview h1{font-size:28px}.taxon{font-size:.84rem}.workspace{display:flex;flex-direction:column;gap:11px}.sidebar,.results{width:100%}.sidebar{position:static;padding:11px}.search-box{margin:7px 0}.gene-button{width:auto;min-height:28px;padding:4px 7px;font-size:.83rem}.gene-button svg{display:none}#gene-list{display:flex;flex-wrap:wrap;gap:2px;max-height:100px;overflow:auto}.figure-head{padding:13px 13px 0}.plot-tools .btn{padding:6px 8px}.figure-head h2{font-size:28px}#figure-stage{margin:3px 3px 0}.scale-info{gap:12px;padding:6px 12px 10px}.scale-title{min-width:88px}.control-title{display:none}.control-row{font-size:.75rem;padding:8px;gap:8px}.control-row label{gap:4px}.control-row select{padding-right:18px;font-size:.76rem}.data-panel{margin-top:11px}.data-head{padding:10px 12px}.data-head span{font-size:.74rem}.fileline{gap:6px;font-size:.78rem}th,td{padding:6px 7px;font-size:.76rem}th:first-child,td:first-child{padding-left:12px}.profile,td:last-child{display:none}.table-scroll td:nth-child(3),.table-scroll th:nth-child(3){padding-right:12px}footer{align-items:flex-start;font-size:.72rem}.btn svg{width:14px}.scale-title b{font-size:.78rem}}
+
+.overview{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.template-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px 18px;max-width:47%}.template-info{min-width:0;display:grid;gap:2px;font-size:.85rem;color:var(--muted)}.template-info b{font-size:.97rem;color:var(--ink);overflow-wrap:anywhere}.template-info small{font-size:.78rem;overflow-wrap:anywhere}.template-actions,.resource-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.text-action{border:none;background:transparent;color:var(--forest);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}.scope-note{padding:0 24px 13px;background:#f9faf6;color:var(--muted);font-size:.82rem;line-height:1.5}.control-row{border-bottom:0}.resource-links{gap:16px}
+@media(max-width:840px){.overview{align-items:flex-start;flex-direction:column;gap:14px}.template-bar{max-width:100%;justify-content:flex-start}.scope-note{padding-inline:14px}}
+@media(max-width:680px){.template-bar{gap:10px}.template-info{font-size:.76rem}.template-info b{font-size:.84rem}.template-actions .btn{font-size:.78rem;padding:7px 10px}.scope-note{font-size:.76rem;padding:0 9px 9px}.resource-links{justify-content:flex-end;gap:5px}.resource-links a{text-align:right}}
 
 </style><style>
 .mi-dialog{box-sizing:border-box;width:min(668px,calc(100vw - 28px));max-width:none;max-height:min(90vh,860px);margin:auto;padding:0;border:1px solid #cdd8d0;border-radius:16px;color:#203c31;background:#fbfcfa;box-shadow:0 24px 96px #0c201f45;font:14px/1.5 "Inter","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow:auto}
@@ -59,6 +63,22 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;co
 .mi-apply{background:#24563f;color:#fff}.mi-apply:disabled{cursor:default;background:#d5dfd6;color:#718076}
 @media(max-width:500px){.mi-body{padding:14px 15px;gap:12px}.mi-head{padding:13px 15px!important}.mi-actions{padding:10px 15px}.mi-intro{flex-wrap:wrap;gap:4px}.mi-maps{grid-template-columns:repeat(2,minmax(0,1fr))}.mi-dialog h2{font-size:19px}}
 .mi-body,.mi-body>*,.mi-table-wrap{min-width:0}.mi-body{grid-template-columns:minmax(0,1fr)}.mi-table-wrap{max-width:100%}
+.mi-examples,.mi-options,.mi-axis-tools,.mi-pages{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mi-examples{font-size:12px;color:#627369}.mi-options{gap:12px 22px}
+.mi-dim,.mi-axis-help,.mi-filter-empty,.mi-page-info{font-size:12px;color:#607067}.mi-dim:empty{display:none}
+.mi-axis{border:1px solid #d6dfd7;border-radius:8px;background:#fff}.mi-axis+.mi-axis{margin-top:7px}
+.mi-axis summary{cursor:pointer;padding:8px 10px;font-size:13px;font-weight:650}
+.mi-selection-count{margin-left:6px;font-size:12px;font-weight:400;color:#53685b}
+.mi-axis-content{padding:0 10px 10px}.mi-axis-help{margin:2px 0 7px!important}
+.mi-axis-tools,.mi-pages{gap:6px;margin-bottom:5px}
+.mi-axis-search{min-width:0;width:145px;border:1px solid #c8d5c9;border-radius:5px;padding:4px 7px;background:white}
+.mi-axis-tools button,.mi-pages button,.mi-move{background:#eef3ed;border:0;border-radius:4px;padding:4px 7px;font-size:12px!important;color:#315241}
+.mi-axis button:disabled{opacity:.45;cursor:default}.mi-pages{justify-content:flex-end;margin:6px 0 0}
+.mi-axis-list{max-height:152px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.mi-axis-item{display:flex;align-items:center;gap:3px;border-bottom:1px solid #edf1ed;font-size:12px;min-height:26px}
+.mi-axis-item:last-child{border-bottom:0}.mi-axis-label{display:flex;align-items:center;gap:5px;min-width:0;flex:1}
+.mi-axis-label input{accent-color:#315c46}.mi-axis-name{overflow-wrap:anywhere}.mi-move{padding:2px 7px}
+.mi-axis-search:focus-visible,.mi-axis-item:focus-within{outline-color:#40735b}
 
 </style><style>
 dialog.efp-palette {
@@ -153,6 +173,38 @@ dialog.efp-palette {
 
 #plate-preview.long-proof svg{max-height:none}
 
+</style><style>
+.tm-dialog{box-sizing:border-box;margin:auto;width:min(920px,calc(100vw - 26px));max-width:none;max-height:min(90vh,850px);padding:0;overflow:auto;background:#fbfcfa;color:#263c30;border:1px solid #cbd8cd;border-radius:14px;box-shadow:0 20px 80px #19362e40;font:14px/1.45 "Inter","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.tm-dialog::backdrop{background:#0b211e80}.tm-dialog *{box-sizing:border-box}.tm-dialog [hidden]{display:none!important}
+.tm-dialog h2,.tm-dialog p{margin:0}.tm-head,.tm-filebar,.tm-mapbar,.tm-summary,.tm-actions{display:flex;align-items:center;gap:10px}
+.tm-head{padding:16px 22px;justify-content:space-between;border-bottom:1px solid #d4dfd4}.tm-head h2{font-size:21px;letter-spacing:-.035em}
+.tm-dialog button,.tm-dialog select,.tm-dialog input{font:inherit}.tm-dialog button,.tm-dialog select,.tm-filebar label{cursor:pointer}
+.tm-dialog button,.tm-dialog select,.tm-dialog input[type=search]{border:1px solid #cbd7cc;border-radius:6px;color:#254435;background:#fff;padding:6px 10px}
+.tm-dialog button:disabled{cursor:default;opacity:.45}.tm-dialog :is(button,input,select):focus-visible,.tm-filebar label:focus-within{outline:2px solid #548069;outline-offset:2px}
+.tm-dialog .tm-x{border:0;background:none;font-size:24px;line-height:1.1}.tm-filebar{padding:16px 22px 7px;min-width:0}
+.tm-filebar label{position:relative;display:inline-block;flex:none;border:1px solid #b7cabc;background:#edf3ed;border-radius:6px;padding:6px 13px;font-weight:600}
+.tm-filebar input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.tm-filebar span{overflow-wrap:anywhere;color:#516358}
+.tm-dialog .tm-alert{margin:8px 22px;padding:8px 12px;border-radius:5px;background:#faede6;color:#884628}
+.tm-editor{padding:7px 22px 14px}.tm-mapbar{flex-wrap:wrap}.tm-mapbar label{font-size:13px;font-weight:600}.tm-mapbar select{max-width:min(260px,70vw)}
+.tm-modes{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:#e6ede6}.tm-dialog .tm-modes button{border:0;background:transparent;font-size:12px;padding:5px 9px}
+.tm-dialog .tm-modes button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #1c332123;font-weight:600}
+.tm-dialog .tm-auto,.tm-summary button,.tm-dialog .tm-more{color:#286344;font-size:12px}.tm-dialog .tm-help,.tm-dialog .tm-fine{font-size:12px;color:#607165;margin:7px 0}
+.tm-panes{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(190px,1fr);gap:12px;margin-top:12px}
+.tm-graphic{position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;border:1px solid #d5dfd5;background:#fff;border-radius:7px;min-height:250px;max-height:360px}
+.tm-graphic .tm-drawing{display:block;width:100%;height:100%;max-height:350px;padding:10px}
+.tm-drawing [data-region]{cursor:crosshair}.tm-drawing text,.tm-drawing tspan{pointer-events:none}
+.tm-drawing .tm-hot[data-region],.tm-drawing .tm-hot[data-group] [data-region]{stroke:#c94615;stroke-width:2px;vector-effect:non-scaling-stroke}
+.tm-side{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #d5dfd5;border-radius:7px;background:#fff}
+.tm-find{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;border-bottom:1px solid #dce5dc;padding:8px;font-size:12px;color:#58695c}
+.tm-find input{width:100%;min-width:0;line-height:1.2;padding:6px 8px!important}.tm-list{max-height:270px;min-height:150px;overflow:auto}
+.tm-dialog .tm-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);width:100%;gap:1px 8px;white-space:normal;word-break:break-word;align-items:start;text-align:left;border:0;border-radius:0;border-bottom:1px solid #e9eee8;padding:6px 9px;font-size:12px}
+.tm-dialog .tm-item:hover,.tm-dialog .tm-item:focus{background:#eff4ed}.tm-item-name{min-width:0}.tm-item-value{color:#65806c;font-size:11px;max-width:95px;overflow:hidden;text-overflow:ellipsis}
+.tm-item small{font-size:10px;color:#708174}.tm-no-results,.tm-more{margin:8px!important;color:#627466;font-size:12px}.tm-summary{justify-content:space-between;margin-top:8px;font-size:12px;color:#506455}
+.tm-blank{margin:8px 22px 22px;padding:42px 16px;background:#f3f6f1;border:1px dashed #b9c9bc;border-radius:7px;text-align:center;color:#617264}
+.tm-drop{outline:2px solid #4d805c;outline-offset:-3px}.tm-actions{position:sticky;bottom:0;justify-content:flex-end;padding:11px 22px;background:#fbfcfa;border-top:1px solid #d4dfd4}
+.tm-actions span{margin-right:auto;font-size:12px;color:#4c6956}.tm-dialog .tm-primary{background:#285d44;color:#fff;border-color:#285d44;font-weight:600}
+@media(max-width:650px){.tm-head,.tm-filebar{padding-left:14px;padding-right:14px}.tm-editor{padding-left:14px;padding-right:14px}.tm-actions{padding:10px 14px}.tm-panes{grid-template-columns:1fr;gap:8px}.tm-graphic{height:185px;min-height:160px}.tm-list{min-height:65px;max-height:130px}.tm-find{flex-wrap:nowrap;white-space:nowrap}.tm-find input{flex:1}.tm-summary{gap:5px}.tm-blank{margin:7px 14px 15px}.tm-filebar span{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -170,9 +222,10 @@ dialog.efp-palette {
   <div class="header-actions"><button id="import-btn" class="btn light"><svg><use href="#upload"/></svg>更换矩阵</button><button id="batch-btn" class="btn dark"><svg><use href="#stack"/></svg>全部基因组图</button></div>
 </div></header>
 <main class="frame">
-<section class="overview"><div><p class="taxon"><i>Oryza sativa</i> L.</p><h1>水稻雌蕊表达图谱</h1>
-<div class="fileline"><svg><use href="#grid"/></svg><span id="source-label"></span><span class="sep"></span><span id="dataset-count"></span><span class="sep"></span><span id="dataset-unit"></span><button id="reset-demo" hidden>恢复示例</button></div>
-</div></section>
+<section class="overview"><div><p class="taxon" id="taxon"><i>Oryza sativa</i> L.</p><h1 id="workspace-title">水稻雌蕊表达图谱</h1>
+<div class="fileline"><svg><use href="#grid"/></svg><span id="source-label"></span><span class="sep"></span><span id="dataset-count"></span><span class="sep"></span><span id="dataset-unit"></span><button id="reset-demo" hidden>恢复示例矩阵</button></div>
+</div><div class="template-bar"><div class="template-info"><span>模式图</span><b id="template-name">水稻雌蕊</b><small id="mapping-status"></small></div>
+<div class="template-actions"><button type="button" id="template-btn" class="btn light">更换 SVG / 映射区域</button><button type="button" id="reset-template" class="text-action" hidden>使用水稻模板</button></div></div></section>
 <div class="workspace">
 <aside class="sidebar panel"><div class="sidebar-heading"><h2>基因目录</h2><span id="gene-count" class="counter"></span></div>
 <label class="search-box"><svg><use href="#search"/></svg><input id="gene-search" type="search" placeholder="搜索基因名称" aria-label="搜索基因名称" spellcheck="false" autocomplete="off"></label>
@@ -184,12 +237,16 @@ dialog.efp-palette {
  <div class="plot-tools"><button id="palette-btn" class="btn light"><span class="palette-preview" aria-hidden="true"></span>更改配色</button><button id="export-svg" class="btn icon-btn" title="导出当前基因" aria-label="导出当前基因"><svg><use href="#download"/></svg></button></div></div>
  <div id="figure-stage"></div>
  <div class="scale-info"><div class="scale-title"><b id="legend-title"></b><span id="legend-scope"></span></div><div class="ramp-group"><div class="scale-ramp"></div><div class="ticks" id="legend-ticks"></div></div><span id="na-key" hidden><i></i>未测</span></div>
- <div class="control-row"><span class="control-title"><svg><use href="#adjust"/></svg>显示设置</span><label>映射值<select id="transform"><option value="log">log₂(FPKM + 1)</option><option value="raw">原始 FPKM</option></select></label><label>色标范围<select id="scope"><option value="all">全部基因共用</option><option value="gene">当前基因</option></select></label></div>
+ <div class="control-row"><span class="control-title"><svg><use href="#adjust"/></svg>表达映射</span><label>数值变换<select id="transform"><option value="log">log₂(FPKM + 1)</option><option value="raw">原始 FPKM</option></select></label><label>标准化<select id="scope">
+  <optgroup label="表达量色标"><option value="all">全局共用色标</option><option value="gene">每个基因独立色标</option></optgroup>
+  <optgroup label="Min–max · 缩放到 0–1"><option value="minmax-global">全局 Min–max</option><option value="minmax-gene">按基因 Min–max</option><option value="minmax-sample">按样本 Min–max</option></optgroup>
+  <optgroup label="Z-score · 偏离均值的标准差数"><option value="zscore-global">全局 Z-score</option><option value="zscore-gene">按基因 Z-score</option><option value="zscore-sample">按样本 Z-score</option></optgroup>
+ </select></label></div><p id="normalization-note" class="scope-note"></p>
 </section>
 <section class="panel data-panel"><div class="data-head"><h2>样本表达值</h2><span id="peak"></span></div>
 <div class="table-scroll"><table id="value-table"><thead><tr><th scope="col">样本</th><th id="raw-header" scope="col">FPKM</th><th id="log-header" scope="col">log₂(FPKM + 1)</th><th class="profile" scope="col">色标位置</th></tr></thead><tbody></tbody></table></div></section>
 </section></div>
-<footer><span id="storage-status">矩阵在当前浏览器内处理</span></footer>
+<footer><span id="storage-status">矩阵在当前浏览器内处理</span><span class="resource-links"><a href="data:application/zip;base64,UEsDBBQAAAAIAG6ZgV1AnN+OEgMAAKgFAAAXAAAAcGlzdGlsLWZvdXItcmVnaW9ucy5zdmd1VM1u2zgQvvcpBtzLBqhtDSmJ5MLOYQ305KII0lNvjERL3JUlQ6Kj5sl675N1hpbbdIMFZJPz/30zJLfTcwNfT10/7UQb4/mvzWae5/Ws1sPYbGSWZRvyEDCHOrY7YbLTSUDrQ9PGnSgNS8/Bz38PX3dilQN9MjOAuhQwDp3fiXCiaDcGt+rck+86Xz+97EQ9ujn0zSqG2Hlx/w5gm7YQ6jfGD8NlhNE3YegnGI7gYAyVh3OYYujg+zcIXXeZ4uhiePYw+SqS53aTolPm2k/V/WMMzcm9h8f40vn38OnZjS/g+pp2F6rrRqrd1/7s6a+PUA0dl41ubHyc1vC59RDnAaaUBp5G11etn2BqOXLo/YLw6jmknIHNw9xT82IbeojJQnXX203CxOAaIOT9dBzG006kbeei/7MEvBNUbRz+pSb+oXSeK39TrJZp4FoWP3Vd6P0/Q+h3Yhwuff2bvnLnm5qLprLc6WtTBNQuutXkTmee2E15pL5S6br2RV0tcRR5drEFiv1oFegS9iaHUkKZQy4htyANHHIFsqSlSJKiM1GQJEFJOEhysSQhqDJJZOYAMh9UAaQ/FBknOuSUksJLhEKTsoCCAkoDpaIlT4vWoDM4mBI0ZbEZmAy+iM3/YsVMMVKUCAQOlU04kYrKjFeZkCIBQF5zvch0otmvkIkQUgopWS5BIcsGpL76MSkkTMwKCTfTwlInXhzPxLCw15UYFqmOhYL9iX/J/pJQch6UoImlNWDwF6/tplk2id51jnSo34wx6ZYp+sI7n4vUDKO5GQ8WwUiwORgWDAuYSTYdMCtAG9JaNloN1NoHSx3LEMgT6YofjE3rg+WwDCgbO5GWDgR92r5C/BNounb/AbrobkCVt16K29Qwy+mIXVeNgEiDJwA0hn1JeKiDNHmkLhJO7uueKSCbJA+RZy3ToPdIo04/JODIGYtEYM+kWEjEcliK/gJPj1Y4T37Bf3nT6EW34D/Ko/JPAip6EC3dzopeO1T8HJICidjICi1eX/txiHzn0QD3WJV319pp0Ft+f+/f/QBQSwMEFAAAAAgAbpmBXcl8C6FNAAAAawAAABEAAABnZW5lcy1pbi1yb3dzLnRzdnNPzUvlDC7JTM9NBFKVOamc/mWJRZVAsjQnlcslNTffwJDTgNOI04zTAsI14rQAcow4DSBcYyATDCFcE04/R5AkpxmEb8oJFrEAKgcAUEsDBBQAAAAIAG6ZgV2r4rA1TAAAAG0AAAATAAAAc2FtcGxlcy1pbi1yb3dzLnRzdgtOzC3ISeV0Sc3NNzCEUEYQyhhCmUAoU67gksz03EROA04LTiNOP0dOE6BIJVCrEacZEIOEuPzLEosqoVygOiC/FKjAAsgGKTLgAgBQSwECFAMUAAAACABumYFdQJzfjhIDAACoBQAAFwAAAAAAAAAAAAAApIEAAAAAcGlzdGlsLWZvdXItcmVnaW9ucy5zdmdQSwECFAMUAAAACABumYFdyXwLoU0AAABrAAAAEQAAAAAAAAAAAAAApIFHAwAAZ2VuZXMtaW4tcm93cy50c3ZQSwECFAMUAAAACABumYFdq+KwNUwAAABtAAAAEwAAAAAAAAAAAAAApIHDAwAAc2FtcGxlcy1pbi1yb3dzLnRzdlBLBQYAAAAAAwADAMUAAABABAAAAAA=" download="efp-custom-template-demo.zip">下载 SVG 与两种方向的示例矩阵</a><a href="" download="rice_pistil_efp_studio.html" id="offline-link">下载离线版</a></span></footer>
 </main>
 <dialog id="plate-dialog" aria-labelledby="plate-title">
 <div class="export-header"><div><h2 id="plate-title">全部基因组图</h2><p id="plate-description"></p></div><button type="button" id="plate-close" aria-label="关闭导出窗口" class="export-dismiss">×</button></div>
@@ -211,6 +268,726 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
 </script><script>
 (() => {
   'use strict';
+
+  const modes = new Map([
+    ['all', ['none', 'all', '全矩阵共用色标']],
+    ['gene', ['none', 'gene', '当前基因独立色标']],
+    ['minmax-global', ['minmax', 'all', '全矩阵 Min–max']],
+    ['minmax-gene', ['minmax', 'gene', '逐基因 Min–max']],
+    ['minmax-sample', ['minmax', 'sample', '逐样本 Min–max']],
+    ['zscore-global', ['zscore', 'all', '全矩阵 Z-score']],
+    ['zscore-gene', ['zscore', 'gene', '逐基因 Z-score']],
+    ['zscore-sample', ['zscore', 'sample', '逐样本 Z-score']]
+  ]);
+  const matrices = new WeakMap();
+
+  function newStats() {
+    return {min: Infinity, max: -Infinity, count: 0, mean: 0, m2: 0, sd: 0};
+  }
+
+  function updateBounds(stats, value) {
+    if (value < stats.min) stats.min = value;
+    if (value > stats.max) stats.max = value;
+  }
+
+  function minmax(stats, value) {
+    if (stats.max === stats.min) return 0;
+    return (value - stats.min) / (stats.max - stats.min);
+  }
+
+  // Welford on the group's [0,1] coordinates keeps both tiny and huge input
+  // magnitudes from under/overflowing the second moment. Z is affine-invariant.
+  function updateMoments(stats, value) {
+    const scaled = minmax(stats, value);
+    const delta = scaled - stats.mean;
+    stats.count++;
+    stats.mean += delta / stats.count;
+    stats.m2 += delta * (scaled - stats.mean);
+  }
+
+  function finishStats(stats) {
+    stats.sd = stats.count ? Math.sqrt(Math.max(0, stats.m2 / stats.count)) : 0;
+  }
+
+  function zscore(stats, value) {
+    return stats.sd > 0 ? (minmax(stats, value) - stats.mean) / stats.sd : 0;
+  }
+
+  function zExtent(stats) {
+    // Z increases monotonically with the input, so only two endpoints matter.
+    return stats.sd > 0 ? Math.max(stats.mean, 1 - stats.mean) / stats.sd : 0;
+  }
+
+  function collect(matrix, log) {
+    const rows = new Map();
+    const global = newStats();
+    const samples = Array.from(matrix.samples, newStats);
+    const names = matrix.geneOrder || Object.keys(matrix.genes);
+    for (const gene of names) {
+      const source = matrix.genes[gene];
+      const values = source.every(v => v === null || Number.isFinite(v)) ? source :
+        Array.from(source, v => Number.isFinite(v) ? v : null);
+      const inputValues = log ? Array.from(values, v => v === null ? null : Math.log1p(v) / Math.LN2) : values;
+      const stats = newStats();
+      rows.set(gene, {values, inputValues, stats});
+      for (let i = 0; i < inputValues.length; i++) {
+        const x = inputValues[i];
+        if (x === null) continue;
+        updateBounds(stats, x);
+        updateBounds(samples[i], x);
+        updateBounds(global, x);
+      }
+    }
+
+    let geneExtent = 0;
+    for (const {inputValues, stats} of rows.values()) {
+      for (let i = 0; i < inputValues.length; i++) {
+        const x = inputValues[i];
+        if (x === null) continue;
+        updateMoments(stats, x);
+        updateMoments(samples[i], x);
+        updateMoments(global, x);
+      }
+      finishStats(stats);
+      geneExtent = Math.max(geneExtent, zExtent(stats));
+    }
+    let sampleExtent = 0;
+    for (const stats of samples) {
+      finishStats(stats);
+      sampleExtent = Math.max(sampleExtent, zExtent(stats));
+    }
+    finishStats(global);
+    return {rows, samples, global, extents: {all: zExtent(global), gene: geneExtent, sample: sampleExtent}};
+  }
+
+  function fraction(value, min, max) {
+    if (!Number.isFinite(value)) return null;
+    return max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
+  }
+
+  function createEngine(data, mode, transform, unit) {
+    const [method, scope, scopeLabel] = modes.get(mode);
+    const log = transform === 'log';
+    const inputLabel = log ? `log₂(${unit} + 1)` : unit;
+    const scaleLabel = method === 'none' ? inputLabel : method === 'minmax' ? 'Min–max' : 'Z-score';
+    const sharedScale = mode !== 'gene';
+    const extent = data.extents[scope] || 1;
+    const common = {mode, method, scope, transform, log, inputLabel, scaleLabel, scopeLabel, sharedScale};
+    const recent = new Map();
+
+    function forGene(gene) {
+      if (recent.has(gene)) return recent.get(gene);
+      const row = data.rows.get(gene);
+      if (!row) throw new RangeError('矩阵中未找到基因「' + gene + '」。');
+      const {values, inputValues, stats} = row;
+      const basis = scope === 'gene' ? stats : data.global;
+      let transformed = inputValues;
+      let min = 0;
+      let max = basis.count ? basis.max : 0;
+      if (method !== 'none') {
+        const map = method === 'minmax' ? minmax : zscore;
+        transformed = Array.from(inputValues, (x, i) => x === null ? null :
+          map(scope === 'sample' ? data.samples[i] : basis, x));
+        min = method === 'zscore' ? -extent : 0;
+        max = method === 'zscore' ? extent : 1;
+      }
+      const config = {...common, values, inputValues, transformed, min, max, domain: [min, max]};
+      // Keep common interactive requests allocation-free without accumulating a
+      // second matrix of row configs during large batch exports.
+      if (recent.size >= 128) recent.delete(recent.keys().next().value);
+      recent.set(gene, config);
+      return config;
+    }
+    return {forGene};
+  }
+
+  function prepare(matrix, transform = 'log', mode = 'all') {
+    if (transform !== 'raw' && transform !== 'log') throw new RangeError('未知的数值转换。');
+    if (!modes.has(mode)) throw new RangeError('未知的归一化方法。');
+    let transforms = matrices.get(matrix);
+    if (!transforms) {
+      transforms = new Map();
+      matrices.set(matrix, transforms);
+    }
+    let data = transforms.get(transform);
+    if (!data) {
+      data = collect(matrix, transform === 'log');
+      transforms.set(transform, data);
+    }
+    if (mode !== data.activeMode) {
+      data.engine = createEngine(data, mode, transform, matrix.unit || 'FPKM');
+      data.activeMode = mode;
+    }
+    return data.engine;
+  }
+
+  window.EFPNormalization = Object.freeze({prepare, fraction});
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const NS='http://www.w3.org/2000/svg';
+  const XLINK='http://www.w3.org/1999/xlink';
+  const INK='http://www.inkscape.org/namespaces/inkscape';
+  const drawTags=new Set('path polygon polyline rect circle ellipse line'.split(' '));
+  const keep=new Set('svg g path polygon polyline rect circle ellipse line text tspan title desc defs linearGradient radialGradient stop clipPath mask pattern symbol use a'.split(' '));
+  const definition=new Set(['defs','linearGradient','radialGradient','clipPath','mask','pattern']);
+  const prop=new Set('fill stroke color fill-rule clip-rule fill-opacity stroke-opacity opacity stroke-width stroke-miterlimit stroke-linejoin stroke-linecap stroke-dasharray stroke-dashoffset vector-effect display visibility font-family font-size font-weight font-style text-anchor dominant-baseline alignment-baseline letter-spacing word-spacing text-decoration stop-color stop-opacity clip-path mask mask-type overflow paint-order'.split(' '));
+  const lengths=new Set('x y x1 y1 x2 y2 width height cx cy fx fy r rx ry fr offset dx dy textLength stroke-dashoffset stroke-width stroke-miterlimit stroke-opacity fill-opacity stop-opacity opacity font-size letter-spacing word-spacing'.split(' '));
+  const plainGeom=new Set('d points viewBox transform gradientTransform patternTransform patternUnits patternContentUnits maskUnits maskContentUnits gradientUnits spreadMethod clipPathUnits preserveAspectRatio lengthAdjust rotate'.split(' '));
+  const cached=new WeakMap(), recovered=new WeakMap();
+  const safeChars=/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g;
+  const number='[+-]?(?:\\d*\\.\\d+|\\d+\\.?\\d*)(?:[Ee][+-]?\\d+)?';
+  const scalar=new RegExp('^'+number+'(?:px|pt|mm|cm|in|pc|em|ex|%)?$','i');
+  const numArray=new RegExp('^\\s*'+number+'(?:[\\s,]+'+number+')*\\s*$');
+  const transform=/^(?:(?:matrix|translate|scale|rotate|skewX|skewY)\s*\([\s,0-9.eE+\-]+\)[\s,]*)+$/;
+  const fragment=/^url\(\s*['"]?#([^\s()"']+)['"]?\s*\)(?:\s+(.+))?$/i;
+  let nextRender=0;
+  const xml=new XMLSerializer();
+  function elt(tag){return document.createElementNS(NS,tag);}
+  function srcName(node){return node.getAttribute('data-origin-name')||node.getAttributeNS(INK,'label')||node.getAttribute('aria-label')||
+    Array.from(node.children).find(c=>c.localName==='title')?.textContent?.trim()||node.getAttribute('id')||'';}
+  function rulesIn(documentNode){
+    const rules=[];let dropped=false;
+    for(const style of documentNode.getElementsByTagNameNS(NS,'style')){
+      const str=style.textContent.replace(/\/\*[\s\S]*?\*\//g,'');
+      if(str.includes('@'))dropped=true;
+      for(const m of str.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
+        for(const s of m[1].split(',')){
+          const selector=s.trim();
+          if(selector.length>150||!/^[-\w\u0080-\uFFFF#.>*\s]+$/u.test(selector)){dropped=true;continue;}
+          const idCount=(selector.match(/#/g)||[]).length, classes=(selector.match(/\./g)||[]).length;
+          const tagCount=(selector.match(/(?:^|[\s>])\s*[\w-]+/g)||[]).length;
+          const declarations=readDeclarations(m[2]);
+          if(declarations.length)rules.push({selector,declarations,specificity:idCount*10000+classes*100+tagCount});
+          if(rules.length>1800)throw Error('此 SVG 的样式规则过多。请将样式转换为对象属性后重新导入。');
+        }
+      }
+    }
+    return {rules,dropped};
+  }
+  function readDeclarations(text){
+    return text.split(';').flatMap(part=>{
+      const colon=part.indexOf(':');if(colon<0)return [];
+      const name=part.slice(0,colon).trim().toLowerCase();
+      if(!prop.has(name))return [];
+      const input=part.slice(colon+1).trim(),important=/!\s*important\s*$/i.test(input);
+      return [{name,value:input.replace(/\s*!\s*important\s*$/i,''),important}];
+    });
+  }
+  function properties(node,rules){
+    const final=new Map();
+    const set=(decl,spec)=>{
+      const rank=spec+(decl.important?1e8:0);
+      if(!final.has(decl.name)||rank>=final.get(decl.name).rank)final.set(decl.name,{value:decl.value,rank});
+    };
+    for(const a of node.attributes)if(!a.namespaceURI&&prop.has(a.name))set({name:a.name,value:a.value},-1);
+    for(const rule of rules){try{if(node.matches(rule.selector))rule.declarations.forEach(d=>set(d,rule.specificity));}catch{/* unsupported CSS selector */}}
+    readDeclarations(node.getAttribute('style')||'').forEach(d=>set(d,1e7));
+    return final;
+  }
+  function viewbox(s){
+    if(!s||!numArray.test(s))return null;
+    const v=s.trim().split(/[\s,]+/).map(Number);
+    return v.length===4&&v.every(Number.isFinite)&&v[2]>0&&v[3]>0?v:null;
+  }
+  function physical(value){
+    const m=/^([+.\dEe-]+)\s*(px|pt|mm|cm|in|pc)?$/i.exec((value||'').trim());
+    if(!m)return 0;
+    const p=Number(m[1])*({px:1,pt:96/72,mm:96/25.4,cm:96/2.54,in:96,pc:16}[(m[2]||'px').toLowerCase()]);
+    return Number.isFinite(p)&&p>0?p:0;
+  }
+  function solidColor(v){
+    if(/^(none|currentcolor|inherit|transparent)$/i.test(v))return true;
+    if(!/^(#[\da-f]{3,8}|[a-z]{1,32}|(?:rgb|hsl)a?\([\d\s.,%+\-/a-z]+\))$/i.test(v))return false;
+    return CSS.supports('color',v);
+  }
+  function ordinary(key,v){
+    if(lengths.has(key))return v.trim().split(/[\s,]+/).every(n=>scalar.test(n));
+    if(key==='d')return /^[MmLlHhVvCcSsQqTtAaZz\s,0-9eE+.-]*$/.test(v);
+    if(key==='points'||key==='rotate')return /^[0-9Ee.,+\-\s]+$/.test(v);
+    if(key==='viewBox')return Boolean(viewbox(v));
+    if(key==='transform'||key==='gradientTransform'||key==='patternTransform')return transform.test(v);
+    if(key==='stroke-dasharray')return v==='none'||v.trim().split(/[\s,]+/).every(n=>scalar.test(n));
+    if(key==='font-family')return /^[\p{L}\p{M}\p{N} "'_,.-]+$/u.test(v)&&v.length<400;
+    return v.length<140&&/^[\w\s.-]+$/.test(v);
+  }
+  function effective(n,key,fallback){
+    for(let p=n;p;p=p.parentElement){if(p.hasAttribute(key))return p.getAttribute(key);}
+    return fallback;
+  }
+  function build(markup,name){
+    if(typeof markup!=='string'||!markup.trim())throw Error('SVG 文件为空。');
+    if(markup.length>12*1024*1024)throw Error('请使用小于 12 MB 的矢量 SVG。');
+    // Strip only a simple, recognised public SVG prolog. Never hand a DTD to the parser.
+    markup=markup.replace(/<!DOCTYPE\s+svg\s+PUBLIC\s+(['"])-\/\/W3C\/\/DTD SVG [^"'<>\[\]]{1,28}\/\/EN\1\s+(['"])https?:\/\/www\.w3\.org\/[^"'< >\[\]]+\.dtd\2\s*>/i,'')
+      .replace(/<!DOCTYPE\s+svg\s*>/i,'');
+    if(/<!\s*(DOCTYPE|ENTITY)\b/i.test(markup))throw Error('请将文件另存为不含文档类型或实体声明的 SVG。');
+    const doc=new DOMParser().parseFromString(markup,'image/svg+xml'),source=doc.documentElement;
+    if(!source||source.namespaceURI!==NS||source.localName!=='svg'||doc.getElementsByTagName('parsererror').length)throw Error('无法读取 SVG，请确认文件是有效的 SVG 矢量图。');
+    const nodes=Array.from(source.querySelectorAll('*'));
+    if(nodes.length>50000)throw Error('SVG 超过 50,000 个对象，请先简化图形。');
+    const {rules,dropped}=rulesIn(doc);
+    const original=new Map(), globalIds=new Map(), notes=new Set();
+    let idSequence=0,built=0;
+    for(const n of [source,...nodes]){
+      const i=n.getAttribute('id');if(i&&!original.has(i)){original.set(i,n);globalIds.set(i,'n'+(++idSequence));}
+      if(n.localName==='image')notes.add('位图图像已略过');
+      if(n.hasAttribute('filter')||['marker-start','marker-mid','marker-end'].some(k=>n.hasAttribute(k)))notes.add('滤镜或线端标记已略过');
+    }
+    if(dropped)notes.add('仅保留静态图形样式');
+    const getId=(id,ctx)=>{
+      for(let j=ctx.length-1;j>=0;j--)if(ctx[j].has(id))return ctx[j].get(id);
+      return null;
+    };
+    function assign(n,k,v,ctx){
+      v=v.trim();
+      if(!v)return;
+      if(k==='fill'||k==='stroke'||k==='clip-path'||k==='mask'||k==='color'||k==='stop-color'){
+        const loc=fragment.exec(v);
+        if(loc){
+          const ref=getId(loc[1],ctx),target=original.get(loc[1]);
+          const allowed=k==='clip-path'?target?.localName==='clipPath':k==='mask'?target?.localName==='mask':['linearGradient','radialGradient','pattern'].includes(target?.localName);
+          if(ref&&allowed){n.setAttribute(k,'url(#'+ref+')');return;}
+          if(k==='fill'||k==='stroke'){n.setAttribute(k,loc[2]&&solidColor(loc[2])?loc[2]:'none');}
+          return;
+        }
+        if(k==='clip-path'||k==='mask'){if(v==='none')n.setAttribute(k,'none');return;}
+        if(solidColor(v))n.setAttribute(k,v);
+        return;
+      }
+      if(ordinary(k,v))n.setAttribute(k,v);
+    }
+    function copyAttributes(src,out,ctx,skip=new Set()){
+      const srcId=src.getAttribute('id'), sourceId=src.getAttribute('data-origin-id')||srcId;
+      if(srcId&&getId(srcId,ctx))out.setAttribute('id',getId(srcId,ctx));
+      if(sourceId)out.setAttribute('data-origin-id',sourceId);
+      const n=srcName(src);if(n)out.setAttribute('data-origin-name',n.slice(0,700));
+      const space=src.getAttributeNS('http://www.w3.org/XML/1998/namespace','space');
+      if(space==='preserve'||space==='default')out.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space',space);
+      for(const a of src.attributes){
+        if(!a.namespaceURI&&!skip.has(a.name)&&(plainGeom.has(a.name)||lengths.has(a.name)))assign(out,a.name,a.value,ctx);
+      }
+      for(const [k,p] of properties(src,rules))if(!skip.has(k))assign(out,k,p.value,ctx);
+    }
+    function clean(src,ctx,ancestry,depth,asInstance=false){
+      if(depth>160||++built>65000)throw Error('SVG 的嵌套或引用过多，请先简化图形。');
+      if(src.namespaceURI!==NS)return null;
+      const t=src.localName;
+      if(!keep.has(t)){if(['filter','marker','switch','foreignObject','textPath','meshgradient','hatch','flowRoot'].includes(t))notes.add('部分特殊绘图效果已略过');return null;}
+      if(t==='symbol'&&!asInstance)return null;
+      if(t==='use'){
+        const h=src.getAttribute('href')||src.getAttributeNS(XLINK,'href')||'';
+        const target=h.startsWith('#')?original.get(h.slice(1)):null;
+        if(!target||ancestry.has(target)||!keep.has(target.localName)){notes.add('不可用的引用已略过');return null;}
+        const g=elt('g');copyAttributes(src,g,ctx,new Set(['x','y','width','height']));
+        if(!g.hasAttribute('data-origin-name'))g.setAttribute('data-origin-name',srcName(target));
+        const local=new Map();
+        for(const member of [target,...target.querySelectorAll('[id]')]){
+          const i=member.getAttribute('id');if(i)local.set(i,'n'+(++idSequence));
+        }
+        const next=new Set(ancestry);next.add(target);
+        const child=clean(target,[...ctx,local],next,depth+1,true);
+        if(!child)return null;
+        if(child.localName==='svg'){
+          for(const key of ['x','y','width','height']){if(src.hasAttribute(key))assign(child,key,src.getAttribute(key),ctx);}
+          g.append(child);
+        } else if(src.hasAttribute('x')||src.hasAttribute('y')){
+          // A nested viewport preserves percentage/unit use offsets as well as numeric shifts.
+          const px=src.getAttribute('x')||'0',py=src.getAttribute('y')||'0';
+          const wrapper=elt('svg');assign(wrapper,'x',px,ctx);assign(wrapper,'y',py,ctx);
+          wrapper.setAttribute('width','100%');wrapper.setAttribute('height','100%');wrapper.setAttribute('overflow','visible');
+          g.append(wrapper);wrapper.append(child);
+        } else g.append(child);
+        return g;
+      }
+      const out=elt(t==='a'?'g':t==='symbol'?'svg':t);
+      copyAttributes(src,out,ctx);
+      if((t==='linearGradient'||t==='radialGradient'||t==='pattern')){
+        const href=src.getAttribute('href')||src.getAttributeNS(XLINK,'href')||'';
+        const target=href.startsWith('#')&&original.get(href.slice(1));
+        if(target&&(t==='pattern'?target.localName==='pattern':['linearGradient','radialGradient'].includes(target.localName))){
+          const id=getId(href.slice(1),ctx);if(id)out.setAttribute('href','#'+id);
+        }
+      }
+      if(t==='title'||t==='desc'){out.textContent=src.textContent;return out;}
+      for(const child of src.childNodes){
+        if(child.nodeType===1){const safe=clean(child,ctx,ancestry,depth+1);if(safe)out.append(safe);}
+        else if(child.nodeType===3&&(t==='text'||t==='tspan'))out.append(document.createTextNode(child.textContent));
+      }
+      return out;
+    }
+    const root=clean(source,[globalIds],new Set(),0);
+    const retainedIds=new Set([root,...root.querySelectorAll('[id]')].map(n=>n.id).filter(Boolean));
+    for(const node of [root,...root.querySelectorAll('*')]){
+      for(const a of ['fill','stroke','clip-path','mask','href']){
+        const raw=node.getAttribute(a),m=raw&&(/^url\(#([^\)]+)\)$/.exec(raw)||(/^#(.+)$/.exec(a==='href'?raw:'')));
+        if(m&&!retainedIds.has(m[1]))node.removeAttribute(a);
+      }
+    }
+    let vb=viewbox(root.getAttribute('viewBox'));
+    if(!vb){
+      const w=physical(source.getAttribute('width')),h=physical(source.getAttribute('height'));
+      if(w&&h)vb=[0,0,w,h];
+      else {
+        const ghost=document.createElement('div');ghost.style.cssText='position:fixed;left:-100000px;top:0;visibility:hidden;pointer-events:none';
+        // IDs and URL references are isolated from the surrounding page during measurement.
+        const shadow=ghost.attachShadow({mode:'closed'});document.body.append(ghost);shadow.append(root);
+        try{const box=root.getBBox();if(box.width>0&&box.height>0)vb=[box.x,box.y,box.width,box.height];}finally{root.remove();ghost.remove();}
+      }
+    }
+    if(!vb)throw Error('SVG 缺少可用的画布尺寸或 viewBox。');
+    root.setAttribute('viewBox',vb.join(' '));root.setAttribute('width',vb[2]);root.setAttribute('height',vb[3]);
+    const regs=[],groups=[];
+    function scan(node,family,hidden){
+      const t=node.localName;if(definition.has(t))return;
+      const invisible=hidden||node.getAttribute('display')==='none'||node.getAttribute('visibility')==='hidden'||(node.hasAttribute('opacity')&&Number(node.getAttribute('opacity'))===0);
+      if(invisible)return;
+      let chain=family;
+      if(t==='g'||(t==='svg'&&node!==root)){
+        const gr={id:'g'+(groups.length+1),label:node.getAttribute('data-origin-name')||'',sourceId:node.getAttribute('data-origin-id')||'',ids:[]};
+        groups.push(gr);node.setAttribute('data-group',gr.id);chain=[...family,gr];
+      }
+      if(drawTags.has(t)){
+        const d=node.getAttribute('d')||'';
+        const geometry=t!=='path'||(/[LlHhVvCcSsQqTtAa]/.test(d)||(d.match(/[+-]?(?:\d*\.\d+|\d+\.?\d*)(?:[Ee][+-]?\d+)?/g)||[]).length>=4);
+        const hasFill=t!=='line'&&effective(node,'fill','black')!=='none';
+        const hasStroke=effective(node,'stroke','none')!=='none';
+        if(geometry&&(hasFill||hasStroke)){
+          const id='r'+(regs.length+1), sourceId=node.getAttribute('data-origin-id')||'';
+          const reg={id,sourceId,label:node.getAttribute('data-origin-name')||sourceId||'区域 '+(regs.length+1),
+            type:t,group:chain.length?chain[chain.length-1].id:null,paint:hasFill?'fill':'stroke'};
+          regs.push(reg);node.setAttribute('data-region',id);for(const g of chain)g.ids.push(id);
+        }
+      }
+      for(const child of node.children)scan(child,chain,invisible);
+    }
+    scan(root,[],false);
+    if(!regs.length)throw Error('没有找到可填色的矢量区域。请上传包含路径、多边形、直线或基本形状的 SVG。');
+    const useful=groups.filter(g=>g.ids.length);
+    useful.forEach((g,i)=>{if(!g.label)g.label='组合 '+(i+1);});
+    const tpl={name:String(name||'template.svg').replace(safeChars,''),svg:xml.serializeToString(root),
+      viewBox:vb,regions:regs,groups:useful,mapping:{},warnings:Array.from(notes)};
+    cached.set(tpl,root);
+    return tpl;
+  }
+  const norm=value=>String(value).normalize('NFKC').trim().toLocaleLowerCase('en-US');
+  function reconcile(template,sampleNames){
+    if(!template)return null;
+    const options=new Set(sampleNames),lookup=new Map();
+    sampleNames.forEach(s=>{const k=norm(s);lookup.set(k,lookup.has(k)?null:s);});
+    const match=value=>options.has(value)?value:lookup.get(norm(value));
+    const ids=new Set(template.regions.map(r=>r.id)), mapping={};
+    for(const [id,s] of Object.entries(template.mapping||{}))if(ids.has(id)&&(s===null||options.has(s)))mapping[id]=s;
+    // Nested groups take precedence over the enclosing group; an explicit shape ID wins.
+    for(const group of Array.from(template.groups||[]).reverse()){
+      const sample=match(group.sourceId)||match(group.label);
+      if(sample)for(const id of group.ids)if(!Object.hasOwn(mapping,id))mapping[id]=sample;
+    }
+    for(const reg of template.regions){
+      const sample=match(reg.sourceId)||match(reg.label);
+      if(sample&&!Object.hasOwn(template.mapping||{},reg.id))mapping[reg.id]=sample;
+      else if(sample&&!options.has(template.mapping?.[reg.id])&&template.mapping?.[reg.id]!==null)mapping[reg.id]=sample;
+    }
+    return cloneTemplate(template,mapping);
+  }
+  function cloneTemplate(tpl,mapping){
+    const result={...tpl,mapping,paintModes:{...(tpl.paintModes||{})}};
+    if(cached.has(tpl))cached.set(result,cached.get(tpl));
+    return result;
+  }
+  function missing(tpl,names){const used=new Set(Object.values(tpl?.mapping||{}));return names.filter(n=>!used.has(n));}
+  function render(tpl,config={},opts={}){
+    if(!tpl)throw Error('请选择 SVG 模板。');
+    let stored=cached.get(tpl);
+    if(!stored){
+      // Never insert persisted markup into a live document without rebuilding the allowlisted tree.
+      let rebuilt=recovered.get(tpl);
+      if(!rebuilt){rebuilt=build(tpl.svg,tpl.name);recovered.set(tpl,rebuilt);}
+      stored=cached.get(rebuilt);cached.set(tpl,stored);
+    }
+    const root=stored.cloneNode(true);
+    const prefix='efpt'+(++nextRender)+'_'+String(opts.prefix||'').replace(/[^\w-]/g,'').slice(0,70)+'_';
+    const regionLookup=new Map(tpl.regions.map(r=>[r.id,r]));
+    const index=new Map((config.sampleNames||[]).map((n,i)=>[n,i]));
+    const local=/^url\(#([^\s()]+)\)$/;
+    for(const node of [root,...root.querySelectorAll('*')]){
+      if(node.id)node.id=prefix+node.id;
+      for(const key of ['fill','stroke','clip-path','mask','href']){
+        const value=node.getAttribute(key);if(!value)continue;
+        const target=key==='href'?(/^#(.+)$/.exec(value)):local.exec(value);
+        if(target)node.setAttribute(key,key==='href'?'#'+prefix+target[1]:'url(#'+prefix+target[1]+')');
+      }
+      const id=node.getAttribute('data-region'),r=regionLookup.get(id),sample=tpl.mapping?.[id];
+      if(!r||!sample||!index.has(sample))continue;
+      const i=index.get(sample),raw=config.values?.[i],mapped=config.transformed?.[i];
+      node.setAttribute('data-sample',sample);node.setAttribute('data-sample-index',i);
+      node.setAttribute('data-raw',Number.isFinite(raw)?raw:'NA');node.setAttribute('data-mapped',Number.isFinite(mapped)?mapped:'NA');
+      const color=config.colors?.[i]??(typeof config.color==='function'?config.color(mapped,config.max):undefined);
+      const param=tpl.paintModes?.[id];
+      const paint=node.localName==='line'?'stroke':(param==='stroke'||param==='fill'?param:r.paint==='stroke'?'stroke':'fill');
+      if(color&&solidColor(color)){
+        node.setAttribute(paint,color);
+        if(paint==='stroke'&&Number(effective(node,'stroke-width','1'))===0)node.setAttribute('stroke-width',1);
+      }
+    }
+    return root;
+  }
+  function open({template=null,sampleNames=[],onApply}={}){
+    const old=document.querySelector('dialog.tm-dialog');if(old){old.close();old.remove();}
+    const names=Array.from(sampleNames), pickerColors=names.map((_,i)=>'hsl('+Math.round((i*137.5+128)%360)+' 48% 64%)');
+    const dlg=document.createElement('dialog');dlg.className='tm-dialog';dlg.setAttribute('aria-labelledby','tm-title');
+    dlg.innerHTML=`<div class="tm-head"><h2 id="tm-title">SVG 模板与区域映射</h2><button type="button" data-cmd="close" aria-label="关闭" class="tm-x">×</button></div>
+      <div class="tm-filebar"><label>选择 SVG<input type="file" accept=".svg,image/svg+xml" data-el="file"></label><span data-el="filename">尚未选择文件</span></div>
+      <p class="tm-alert" data-el="error" role="alert" hidden></p>
+      <section class="tm-editor" data-el="editor" hidden>
+        <div class="tm-mapbar"><label>分配到样本 <select data-el="sample"></select></label><label>着色 <select data-el="paint"><option value="auto">自动</option><option value="fill">填充</option><option value="stroke">描边</option></select></label><div class="tm-modes" role="group" aria-label="选择范围"><button type="button" data-cmd="regions" aria-pressed="true">单个区域</button><button type="button" data-cmd="groups" aria-pressed="false">组合</button></div><button type="button" data-cmd="auto" class="tm-auto">按名称匹配</button></div>
+        <p class="tm-help">选择样本后，点击图形或右侧列表即可分配。一个样本可以对应多个区域。未分配的图形保留原色。</p>
+        <div class="tm-panes"><div class="tm-graphic" data-el="graphic" aria-label="模板区域预览"></div>
+          <section class="tm-side"><label class="tm-find">查找区域或组合<input data-el="search" type="search" placeholder="名称或原始 SVG ID"></label><div class="tm-list" data-el="list" aria-label="区域分配列表"></div></section></div>
+        <div class="tm-summary"><span data-el="summary"></span><button type="button" data-cmd="undo" disabled>撤销上次分配</button></div>
+        <p class="tm-fine" data-el="notes" hidden></p>
+      </section><div class="tm-blank" data-el="blank">选择包含可编辑路径或形状的 SVG 文件。</div>
+      <div class="tm-actions"><span role="status" data-el="status"></span><button type="button" data-cmd="cancel">取消</button><button type="button" data-cmd="apply" class="tm-primary" disabled>应用模板</button></div>`;
+    document.body.append(dlg);
+    const $=k=>dlg.querySelector('[data-el="'+k+'"]'),cmd=k=>dlg.querySelector('[data-cmd="'+k+'"]');
+    const sampleSelect=$('sample'), graphic=$('graphic'), list=$('list'), error=$('error');
+    for(const s of names)sampleSelect.add(new Option(s,s));sampleSelect.add(new Option('取消区域映射',''));
+    let draft=template?reconcile(template,names):null, mode='regions', filter='', limit=90, request=0, focusID=null;
+    const history=[];
+    function notify(text){$('status').textContent=text;}
+    function invalidateError(msg){error.hidden=!msg;error.textContent=msg||'';}
+    function fresh(){
+      return draft?cloneTemplate(draft,{...draft.mapping}):null;
+    }
+    function stage(tpl){
+      history.length=0;focusID=null;limit=90;filter='';$('search').value='';mode='regions';
+      draft=reconcile(tpl,names);sampleSelect.value=names[0]||'';
+      paintAll();invalidateError(null);
+      const mapped=draft.regions.filter(r=>draft.mapping[r.id]).length;
+      notify(mapped?'已匹配 '+mapped+' 个区域。':'可以先保存模板，之后再分配样本。');
+    }
+    async function load(file){
+      if(!file)return;
+      const serial=++request;invalidateError(null);notify('正在读取 SVG…');cmd('apply').disabled=true;
+      try{
+        if(file.size>12*1024*1024)throw Error('请使用小于 12 MB 的矢量 SVG。');
+        const str=await file.text();if(serial!==request||!dlg.isConnected)return;
+        stage(build(str,file.name));
+      }catch(e){if(serial===request){invalidateError(e.message);notify('');}}
+      finally{if(serial===request&&dlg.isConnected)cmd('apply').disabled=!draft;}
+    }
+    function activeMembers(item){
+      return mode==='groups'?item.ids:[item.id];
+    }
+    function assignedLabel(ids){
+      const distinct=new Set(ids.map(id=>draft.mapping[id]||''));
+      if(distinct.size>1)return '多种分配';
+      return distinct.values().next().value||'未分配';
+    }
+    function assign(item){
+      if(!draft||!item)return;
+      const ids=activeMembers(item),sample=sampleSelect.value||null,paint=$('paint').value;
+      const changes=ids.filter(id=>sample!==draft.mapping[id]||(sample&&paint!==(draft.paintModes[id]||'auto')));
+      if(!changes.length){notify(item.label+' 已是当前分配。');return;}
+      history.push(changes.map(id=>[id,Object.hasOwn(draft.mapping,id),draft.mapping[id],draft.paintModes[id]]));
+      if(history.length>40)history.shift();
+      const repaint=changes.some(id=>draft.paintModes[id]||paint!=='auto');
+      changes.forEach(id=>{draft.mapping[id]=sample;if(sample&&paint!=='auto')draft.paintModes[id]=paint;else delete draft.paintModes[id];});focusID=item.id;
+      if(repaint)paintGraphic();else updateAssigned(changes);paintList();updateSummary();notify((sample?'已分配给 '+sample:'已取消分配')+' · '+item.label);
+    }
+    function items(){
+      return mode==='groups'?draft.groups:draft.regions;
+    }
+    function itemForShape(shape){
+      const id=shape?.getAttribute('data-region');
+      if(!id)return null;
+      if(mode==='groups'){
+        const owner=shape.closest('[data-group]');
+        const g=draft.groups.find(g=>g.id===owner?.getAttribute('data-group'));
+        return g||null;
+      }
+      return draft.regions.find(r=>r.id===id);
+    }
+    function highlight(id){
+      graphic.querySelectorAll('.tm-hot').forEach(n=>n.classList.remove('tm-hot'));
+      if(!id)return;
+      const key=mode==='groups'?'data-group':'data-region';
+      const n=graphic.querySelector('['+key+'="'+CSS.escape(id)+'"]');
+      if(n)n.classList.add('tm-hot');
+    }
+    function paintList(){
+      list.replaceChildren();if(!draft)return;
+      const groupMode=mode==='groups',query=filter.toLocaleLowerCase();
+      const all=items().filter(i=>!query||(i.label+' '+i.sourceId+' '+assignedLabel(activeMembers(i))).toLocaleLowerCase().includes(query));
+      const fragment=document.createDocumentFragment();
+      for(const item of all.slice(0,limit)){
+        const btn=document.createElement('button');btn.type='button';btn.className='tm-item';btn.dataset.key=item.id;
+        const label=document.createElement('span'), assigned=document.createElement('span');
+        label.className='tm-item-name';label.textContent=item.label;label.title=item.sourceId||item.label;
+        assigned.className='tm-item-value';assigned.textContent=assignedLabel(activeMembers(item));assigned.title=assigned.textContent;
+        btn.append(label,assigned);if(groupMode){const count=document.createElement('small');count.textContent=item.ids.length+' 个区域';btn.append(count);}
+        btn.onclick=()=>assign(item);btn.onmouseenter=()=>highlight(item.id);btn.onmouseleave=()=>highlight(focusID);
+        btn.onfocus=()=>highlight(item.id);btn.onblur=()=>highlight(focusID);
+        fragment.append(btn);
+      }
+      if(!all.length){
+        const line=document.createElement('p');line.className='tm-no-results';line.textContent=groupMode?'没有匹配的组合。':'没有匹配的区域。';fragment.append(line);
+      }else if(all.length>limit){
+        const more=document.createElement('button');more.className='tm-more';more.type='button';more.textContent='显示更多（共 '+all.length+' 项）';
+        more.onclick=()=>{limit+=150;paintList();};fragment.append(more);
+      }
+      list.append(fragment);
+    }
+    function updateSummary(){
+      if(!draft)return;
+      const used=draft.regions.filter(r=>draft.mapping[r.id]&&names.includes(draft.mapping[r.id]));
+      $('summary').textContent='已映射 '+used.length+' / '+draft.regions.length+' 个区域 · 使用 '+(names.length-missing(draft,names).length)+' / '+names.length+' 个样本';
+      cmd('undo').disabled=!history.length;
+      $('notes').textContent=(draft.warnings||[]).join('。');$('notes').hidden=!$('notes').textContent;
+      cmd('groups').disabled=!draft.groups.length;
+      cmd('regions').setAttribute('aria-pressed',mode==='regions');cmd('groups').setAttribute('aria-pressed',mode==='groups');
+      cmd('auto').disabled=!names.length;
+    }
+    function previewConfig(){return {sampleNames:names,values:names.map(()=>0),transformed:names.map(()=>0),colors:pickerColors};}
+    function paintGraphic(){
+      graphic.replaceChildren();if(!draft)return;
+      const drawing=render(draft,previewConfig(),{prefix:'map'});
+      drawing.setAttribute('class','tm-drawing');drawing.removeAttribute('width');drawing.removeAttribute('height');
+      drawing.setAttribute('preserveAspectRatio','xMidYMid meet');graphic.append(drawing);highlight(focusID);
+    }
+    function updateAssigned(ids){
+      // Restoring an unassigned shape may restore a referenced gradient or inherited paint.
+      if(ids.some(id=>!draft.mapping[id])){paintGraphic();return;}
+      const selected=new Set(ids),lookup=new Map(draft.regions.filter(r=>selected.has(r.id)).map(r=>[r.id,r]));
+      graphic.querySelectorAll('[data-region]').forEach(n=>{
+        const id=n.getAttribute('data-region'),r=lookup.get(id);if(!r)return;
+        const s=draft.mapping[id],ix=names.indexOf(s);if(ix>=0){n.setAttribute(r.paint,pickerColors[ix]);n.setAttribute('data-sample',s);}
+      });
+      highlight(focusID);
+    }
+    function paintAll(){
+      const ready=Boolean(draft);$('editor').hidden=!ready;$('blank').hidden=ready;cmd('apply').disabled=!ready;
+      $('filename').textContent=draft?.name||'尚未选择文件';
+      if(ready){paintGraphic();paintList();updateSummary();}
+    }
+    graphic.addEventListener('click',e=>{
+      const target=e.target.closest('[data-region]');if(!target)return;
+      const item=itemForShape(target);
+      if(item)assign(item);else if(mode==='groups')notify('此区域属于独立图形，可切换到“单个区域”。');
+    });
+    graphic.addEventListener('pointerover',e=>{const item=itemForShape(e.target.closest('[data-region]'));highlight(item?.id||null);});
+    graphic.addEventListener('pointerleave',()=>highlight(focusID));
+    [$('blank'),graphic].forEach(drop=>{
+      drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('tm-drop');});
+      drop.addEventListener('dragleave',()=>drop.classList.remove('tm-drop'));
+      drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('tm-drop');load(e.dataTransfer.files[0]);});
+    });
+    $('file').onchange=e=>{const f=e.target.files[0];e.target.value='';load(f);};
+    $('search').oninput=e=>{filter=e.target.value;limit=90;paintList();};
+    ['regions','groups'].forEach(k=>{cmd(k).onclick=()=>{mode=k;focusID=null;limit=90;paintList();highlight(null);updateSummary();};});
+    cmd('auto').onclick=()=>{
+      // Re-enable automatic matching of explicitly cleared regions only on this command.
+      const old={...draft.mapping},kept=Object.fromEntries(Object.entries(old).filter(([,v])=>v));
+      const matched=reconcile(cloneTemplate(draft,kept),names).mapping;
+      const changed=draft.regions.filter(r=>(old[r.id]||null)!==(matched[r.id]||null));
+      if(changed.length){
+        history.push(changed.map(r=>[r.id,Object.hasOwn(old,r.id),old[r.id],draft.paintModes[r.id]]));
+        for(const r of changed)draft.mapping[r.id]=matched[r.id];
+        paintAll();
+      }
+      notify(changed.length?'已按区域或组合名称匹配 '+changed.length+' 个区域。':'没有发现新的同名区域或组合。');
+    };
+    cmd('undo').onclick=()=>{
+      const prior=history.pop();if(!prior)return;
+      for(const [id,existed,before,mode] of prior){if(existed)draft.mapping[id]=before;else delete draft.mapping[id];if(mode)draft.paintModes[id]=mode;else delete draft.paintModes[id];}
+      paintAll();notify('已撤销上次分配。');
+    };
+    cmd('apply').onclick=()=>{if(!draft)return;const result=fresh();onApply?.(result);dlg.close();};
+    cmd('close').onclick=cmd('cancel').onclick=()=>dlg.close();
+    dlg.addEventListener('close',()=>{request++;dlg.remove();},{once:true});
+    paintAll();dlg.showModal();return dlg;
+  }
+  window.EfpTemplate=Object.freeze({open,parse:build,render,reconcile,missing});
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const ns = 'http://www.w3.org/2000/svg';
+  const original = window.EFP_EXAMPLE;
+  let rice = null;
+
+  function add(parent, tag, attrs, text) {
+    const n = document.createElementNS(ns,tag);
+    for (const [key,value] of Object.entries(attrs)) n.setAttribute(key,value);
+    if (text!==undefined) n.textContent=text;
+    if (parent) parent.append(n);
+    return n;
+  }
+
+  function fromDrawing(svg,name) {
+    return window.EfpTemplate.parse(new XMLSerializer().serializeToString(svg),name);
+  }
+
+  function riceTemplate() {
+    if (rice) return rice;
+    const svg=add(null,'svg',{viewBox:'0 0 880 225'});
+    const shapes=original.shapes;
+    const first=shapes[0].center, span=shapes[shapes.length-1].center-first;
+    shapes.forEach((shape,i)=>{
+      const cx=66+(shape.center-first)/span*748;
+      const name=original.samples[i];
+      add(svg,shape.tag,{
+        id:name,transform:'translate('+(cx-shape.center*1.72)+' '+(182-149*1.72)+') scale(1.72)',
+        [shape.tag==='path'?'d':'points']:shape.geom,fill:'#eaede9',stroke:'#293831',
+        'stroke-width':0.77,'stroke-linejoin':'round','stroke-linecap':'round'
+      });
+      add(svg,'text',{x:cx,y:212,'text-anchor':'middle','font-size':15,fill:'#516258'},name);
+    });
+    rice=fromDrawing(svg,'水稻雌蕊.svg');
+    return rice;
+  }
+
+  function sampleGrid(names) {
+    const columns=Math.min(names.length,Math.max(3,Math.min(12,Math.ceil(Math.sqrt(names.length*2.5)))));
+    const gap=10;
+    const w=115,h=73;
+    const rows=Math.ceil(names.length/columns);
+    const svg=add(null,'svg',{viewBox:'0 0 '+(columns*w+gap)+' '+(rows*h+gap)});
+    names.forEach((name,index)=>{
+      const x=gap+(index%columns)*w,y=gap+Math.floor(index/columns)*h;
+      const rect=add(svg,'rect',{id:'sample-'+index,x,y,width:w-gap,height:42,rx:4,fill:'#eff2ed',stroke:'#738177','stroke-width':1});
+      add(rect,'title',{},name);
+      const chars=Array.from(name);
+      const display=chars.length<=14?name:chars.slice(0,12).join('')+'…';
+      add(svg,'text',{x:x+(w-gap)/2,y:y+58,'text-anchor':'middle','font-size':12,fill:'#31483c'},display);
+    });
+    const t=fromDrawing(svg,'样本色块.svg');
+    for (const region of t.regions) {
+      const id=/^sample-(\d+)$/.exec(region.sourceId);
+      if (id) t.mapping[region.id]=names[Number(id[1])];
+    }
+    return t;
+  }
+
+  function resolve(custom,names) {
+    if (custom) return {kind:'custom',template:window.EfpTemplate.reconcile(custom,names)};
+    if (names.length===original.samples.length && names.every((name,i)=>name===original.samples[i])) {
+      return {kind:'rice',template:null};
+    }
+    if (names.length===original.samples.length && names.every(name=>original.samples.includes(name))) {
+      return {kind:'rice',template:window.EfpTemplate.reconcile(riceTemplate(),names)};
+    }
+    return {kind:'grid',template:sampleGrid(names)};
+  }
+  window.EfpStudioTemplate=Object.freeze({riceTemplate,resolve});
+})();
+
+</script><script>
+(() => {
+  'use strict';
   const namespace = 'http://www.w3.org/2000/svg';
   const width = 880;
   const height = 232;
@@ -220,6 +997,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   const ink = '#293831';
   let current = null;
   let interactiveGroups = [];
+  let idCounter = 0;
 
   function svgNode(tag, attributes = {}, label) {
     const n = document.createElementNS(namespace, tag);
@@ -247,7 +1025,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   }
 
   function unit(config) {
-    return config.log ? `log₂(${config.unit} + 1)` : config.unit;
+    return config.scaleLabel || (config.log ? `log₂(${config.unit} + 1)` : config.unit);
   }
 
   function xmlText(value) {
@@ -258,14 +1036,20 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   function exportSnapshot(config) {
     const raw = Array.from(config.values, v => Number.isFinite(v) ? v : null);
     const values = Array.from(config.transformed, v => Number.isFinite(v) ? v : null);
-    const max = Number.isFinite(config.max) && config.max > 0 ? config.max : 0;
+    const max = Number.isFinite(config.max) ? config.max : 0;
+    const min = Number.isFinite(config.min) ? config.min : 0;
+    const mode = config.mode || (config.scope === 'gene' ? 'gene' : 'all');
+    const inputs = Array.from(config.inputValues || (config.log ? raw.map(v => v === null ? null : Math.log1p(v)/Math.LN2) : raw),v=>Number.isFinite(v) ? v : null);
     const missing = config.color(null, max);
     const palette = Array.from(config.palette);
     return {
       gene: xmlText(config.gene), matrixName: xmlText(config.matrixName || ''), 
-      templateName: xmlText(config.templateName || 'Pistil-1.svg'), unit: config.unit || 'FPKM',
+      template:config.template || null, templateName: xmlText(config.template?.name || config.templateName || 'Pistil-1.svg'), unit: config.unit || 'FPKM',
       log: Boolean(config.log), scope: config.scope, sampleNames: Array.from(config.sampleNames, n => xmlText(n)),
-      shapes: config.shapes, max, palette, missing, values: raw, transformed: values,
+      shapes: config.shapes || [], max, min, domain:[min,max], palette, missing, values: raw, transformed: values, inputValues:inputs,
+      transform:config.transform || (config.log?'log':'raw'), mode, method:config.method || 'none',
+      inputLabel:config.inputLabel || (config.log?'log₂('+config.unit+' + 1)':config.unit), scaleLabel:unit(config), scopeLabel:config.scopeLabel || (mode==='gene'?'当前基因色标':'全矩阵共用色标'),
+      sharedScale:config.sharedScale ?? mode!=='gene',
       colors: values.map(v => config.color(v, max))
     };
   }
@@ -295,7 +1079,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   }
 
   function filename(config) {
-    const scaleName = config.scope === 'gene' ? 'gene' : 'global';
+    const scaleName = config.mode === 'all' || !config.mode ? (config.scope === 'gene' ? 'gene' : 'global') : config.mode;
     return `${portableStem(config.gene)}_${config.log ? 'log2' : ''}${config.unit}_${scaleName}.svg`;
   }
 
@@ -309,6 +1093,8 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       .pistil-label-field, .pistil-key-focus { opacity:0; }
       .pistil-interactive:is(:hover,:focus-visible,[data-selected="true"]) .pistil-label-field { opacity:1; }
       .pistil-interactive:is(:hover,:focus-visible,[data-selected="true"]) .pistil-sample-label { fill:#245641; font-weight:700; }
+      .template-region:focus-visible,.template-region[data-selected="true"] { outline:2px solid #267753; outline-offset:2px; }
+      .template-scene { display:block; width:100%; height:auto; max-height:65vh; }
       .pistil-interactive:focus-visible .pistil-key-focus { opacity:1; }
       .pistil-tooltip { box-sizing:border-box; position:absolute; z-index:4; pointer-events:none;
         width:max-content; max-width:min(230px, 95%); padding:10px 13px 11px; text-align:left;
@@ -340,7 +1126,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       group.setAttribute('tabindex', '0');
       group.setAttribute('role', 'button');
       group.setAttribute('aria-pressed', 'false');
-      group.setAttribute('aria-label', `${sampleName}，${config.gene}，${config.unit} ${raw ?? 'NA'}，log₂(${config.unit} + 1) ${transformedLabel(Number.isFinite(raw) ? (Math.log1p(raw) / Math.LN2) : NaN)}`);
+      group.setAttribute('aria-label', `${sampleName}，${config.gene}，${config.unit} ${raw ?? 'NA'}，${unit(config)} ${transformedLabel(mapped)}`);
       group.append(svgNode('rect', {
         x:x-51, y:7, width:102, height:217, rx:4,
         fill:'transparent', 'pointer-events':'all', 'aria-hidden':'true'
@@ -371,7 +1157,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     const details = [
       ['strong', `${config.gene} · ${config.sampleNames[i]}`],
       ['span', `${config.unit}　${Number.isFinite(raw) ? String(raw) : 'NA'}`],
-      ['span', `log₂(${config.unit} + 1)　${transformedLabel(Number.isFinite(raw) ? (Math.log1p(raw) / Math.LN2) : NaN)}`]
+      ['span', `${unit(config)}　${transformedLabel(config.transformed[i])}`]
     ];
     tip.replaceChildren(...details.map(([tag, label]) => {
       const e = document.createElement(tag);
@@ -394,14 +1180,14 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
 
   function markSample(i) {
     interactiveGroups.forEach((group, n) => {
-      const selected = n === i;
+      const selected = Number(group.dataset.sampleIndex ?? n) === i;
       group.setAttribute('data-selected', selected);
       group.setAttribute('aria-pressed', selected);
     });
   }
 
   function wireSample(group, i, host, tooltip, config) {
-    const outline = group.querySelector('.pistil-specimen-outline');
+    const outline = group.querySelector('.pistil-specimen-outline') || group;
     const show = event => setTooltip(host, tooltip, outline, i, config, event);
     const hide = () => { tooltip.hidden = true; };
     const choose = () => {
@@ -425,8 +1211,8 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         return;
       }
       if (e.key === 'Escape') { hide(); return; }
-      const last = interactiveGroups.length - 1;
-      const next = {ArrowLeft: Math.max(0,i-1), ArrowRight: Math.min(last,i+1), Home:0, End:last}[e.key];
+      const last = interactiveGroups.length - 1, at = interactiveGroups.indexOf(group);
+      const next = {ArrowLeft: Math.max(0,at-1), ArrowRight: Math.min(last,at+1), Home:0, End:last}[e.key];
       if (next !== undefined) {
         e.preventDefault();
         interactiveGroups[next].focus();
@@ -449,6 +1235,24 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     tooltip.setAttribute('role', 'tooltip');
     tooltip.hidden = true;
     host.replaceChildren(chart, tooltip);
+    if (current.template) {
+      const scene = window.EfpTemplate.render(current.template,current,{prefix:'screen-'+(++idCounter)});
+      scene.setAttribute('class','template-scene');
+      scene.removeAttribute('width'); scene.removeAttribute('height');
+      scene.setAttribute('role','group');
+      scene.setAttribute('aria-label',current.gene+' · '+current.templateName);
+      host.replaceChildren(scene,tooltip);
+      const positions = new Map(current.sampleNames.map((name,i)=>[name,i]));
+      interactiveGroups = Array.from(scene.querySelectorAll('[data-sample]')).filter(n=>positions.has(n.getAttribute('data-sample')));
+      interactiveGroups.forEach(group=>{
+        const name=group.getAttribute('data-sample'),i=positions.get(name);
+        group.dataset.sampleIndex=i;group.classList.add('pistil-interactive','template-region');
+        group.setAttribute('role','button'); group.setAttribute('tabindex','0'); group.setAttribute('aria-pressed','false');
+        group.setAttribute('aria-label',name+' · '+current.gene+' · '+unit(current)+' '+transformedLabel(current.transformed[i]));
+        wireSample(group,i,host,tooltip,config);
+      });
+      return;
+    }
     const shapes = config.shapes;
     interactiveGroups = shapes.map((shape,i) => {
       const x = specimenPosition(shape, shapes);
@@ -459,47 +1263,85 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     });
   }
 
+  function templatePanel(config,x,y,w,h,prefix) {
+    const scope=prefix+'-'+(++idCounter);
+    const scene=window.EfpTemplate.render(config.template,config,{prefix:scope});
+    const [vx,vy,vw,vh]=config.template.viewBox;
+    const factor=Math.min(w/vw,h/vh);
+    const tx=x+(w-factor*vw)/2-vx*factor,ty=y+(h-factor*vh)/2-vy*factor;
+    const container=svgNode('g',{'data-custom-template':config.templateName,transform:`translate(${tx} ${ty}) scale(${factor})`});
+    // The normalized template's outer svg has no painted geometry of its own.
+    const content=svgNode('g');
+    for (const a of scene.attributes) {
+      if (!['width','height','x','y','viewBox','preserveAspectRatio','xmlns','version','role','aria-label'].includes(a.name)) content.setAttributeNS(a.namespaceURI,a.name,a.value);
+    }
+    while(scene.firstChild)content.append(scene.firstChild);
+    const clipId='efp-viewport-'+scope;
+    const defs=svgNode('defs'),clip=svgNode('clipPath',{id:clipId});
+    clip.append(svgNode('rect',{x:vx,y:vy,width:vw,height:vh}));defs.append(clip);
+    const clipped=svgNode('g',{'clip-path':'url(#'+clipId+')'});clipped.append(content);
+    container.append(defs,clipped);
+    return container;
+  }
+
   function serialize(config) {
     const shapes = config.shapes;
-    const scopeName = config.scope === 'gene' ? '当前基因色标' : '全矩阵共用色标';
-    const svg = svgNode('svg', {version:'1.1',width:'180mm',height:'72mm',viewBox:'0 0 880 352','font-family':textFont});
-    svg.append(svgNode('title', {}, `${config.gene} · 水稻雌蕊 ${config.unit} 表达图`));
-    svg.append(svgNode('desc', {}, `原始值单位为 ${config.unit}。填色使用 ${unit(config)}，${scopeName}。灰色表示未测值。样本从左至右为 ${config.sampleNames.join('、')}。`));
+    const scopeName = config.scopeLabel;
+    const tpl = config.template;
+    const insetH = tpl ? Math.max(130,Math.min(760,808*tpl.viewBox[3]/tpl.viewBox[2])) : 0;
+    const chartBottom = tpl ? Math.ceil(67+insetH) : 266;
+    const figureHeight = chartBottom + 86;
+    const svg = svgNode('svg', {version:'1.1',width:'180mm',height:(180*figureHeight/880)+'mm',viewBox:'0 0 880 '+figureHeight,'font-family':textFont});
+    svg.append(svgNode('title', {}, `${config.gene} · ${config.templateName} · ${unit(config)}`));
+    svg.append(svgNode('desc', {}, `原始单位 ${config.unit}。填色使用 ${unit(config)}，${scopeName}。灰色表示未测值。样本为 ${config.sampleNames.join('、')}。`));
     svg.append(svgNode('metadata', {}, JSON.stringify({
       gene:config.gene, template:config.templateName, matrix:config.matrixName, rawUnit:config.unit, colorUnit:unit(config),
-      scaleScope:config.scope, colorDomain:[0,config.max], colorAnchors:config.palette,
+      scaleScope:config.scope,transform:config.transform,normalization:config.mode,method:config.method, colorDomain:config.domain, colorAnchors:config.palette,
+      regions:tpl ? tpl.mapping : undefined,
       samples:config.sampleNames.map((name,i) => ({
-        name, [config.unit]:config.values[i], mappedValue:config.transformed[i]
+        name, [config.unit]:config.values[i], inputValue:config.inputValues[i],mappedValue:config.transformed[i]
       }))
     })));
-    svg.append(svgNode('rect', {x:0,y:0,width:880,height:352,fill:'#ffffff'}));
-    svg.append(svgNode('text', {x:36,y:39,'font-size':26,'font-weight':700,fill:ink}, config.gene));
-    svg.append(svgNode('text', {x:844,y:38,'font-size':15,'text-anchor':'end',fill:'#55665b'},'水稻雌蕊 · Oryza sativa'));
-    const plot = svgNode('g', {id:'specimens',transform:'translate(0 37)'});
-    shapes.forEach((shape,i) => {
-      plot.append(makeSpecimen(shape, specimenPosition(shape, shapes), config.sampleNames[i], config.values[i], config.transformed[i], config, false));
-    });
-    svg.append(plot);
-    svg.append(svgNode('line', {x1:36,x2:844,y1:266,y2:266,stroke:'#ced7cc','stroke-width':1}));
-    svg.append(svgNode('text', {x:36,y:298,'font-size':15,'font-weight':600,fill:ink},unit(config)));
-    svg.append(svgNode('text', {x:36,y:322,'font-size':13,fill:'#55665b'},scopeName));
+    svg.append(svgNode('rect', {x:0,y:0,width:880,height:figureHeight,fill:'#ffffff'}));
+    const geneHeading = svgNode('text', {x:36,y:39,'font-size':26,'font-weight':700,fill:ink}, config.gene);
+    // Keep very long IDs fully visible and preserve the exact string in metadata.
+    const ruler = document.createElement('canvas').getContext('2d');
+    ruler.font='bold 26px '+textFont;
+    if(ruler.measureText(config.gene).width>(tpl?805:640)){geneHeading.setAttribute('textLength',tpl?805:640);geneHeading.setAttribute('lengthAdjust','spacingAndGlyphs');}
+    svg.append(geneHeading);
+    if(tpl){
+      const fitted=templatePanel(config,36,52,808,insetH,'single-'+(++idCounter));
+      svg.append(fitted);
+    }else{
+      svg.append(svgNode('text', {x:844,y:38,'font-size':15,'text-anchor':'end',fill:'#55665b'},'水稻雌蕊 · Oryza sativa'));
+      const plot = svgNode('g', {id:'specimens',transform:'translate(0 37)'});
+      shapes.forEach((shape,i) => {
+        plot.append(makeSpecimen(shape, specimenPosition(shape, shapes), config.sampleNames[i], config.values[i], config.transformed[i], config, false));
+      });
+      svg.append(plot);
+    }
+    const legend = svgNode('g',{transform:`translate(0 ${chartBottom-266})`});
+    svg.append(legend);
+    legend.append(svgNode('line', {x1:36,x2:844,y1:266,y2:266,stroke:'#ced7cc','stroke-width':1}));
+    legend.append(svgNode('text', {x:36,y:298,'font-size':15,'font-weight':600,fill:ink},unit(config)));
+    legend.append(svgNode('text', {x:36,y:322,'font-size':13,fill:'#55665b'},scopeName+(config.method!=='none'?' · '+config.inputLabel:'')));
     const defs = svgNode('defs');
     const ramp = svgNode('linearGradient', {id:'fpkm-color-scale',x1:'0%',y1:'0%',x2:'100%',y2:'0%'});
     config.palette.forEach((hex, i) => {
-      ramp.append(svgNode('stop', {offset:i/(config.palette.length - 1),'stop-color':config.max === 0 ? config.palette[0] : hex}));
+      ramp.append(svgNode('stop', {offset:i/(config.palette.length - 1),'stop-color':config.max === config.min ? config.palette[0] : hex}));
     });
     defs.append(ramp);
-    svg.append(defs);
-    svg.append(svgNode('rect', {x:294,y:291,width:532,height:10,fill:'url(#fpkm-color-scale)',stroke:'#98a497','stroke-width':0.65}));
-    const ticks = config.max > 0 ? [0,0.25,0.5,0.75,1] : [0];
+    legend.append(defs);
+    legend.append(svgNode('rect', {x:294,y:291,width:532,height:10,fill:'url(#fpkm-color-scale)',stroke:'#98a497','stroke-width':0.65}));
+    const ticks = config.max > config.min ? [0,0.25,0.5,0.75,1] : [0];
     ticks.forEach(t => {
       const x = 294 + t*532;
-      svg.append(svgNode('line', {x1:x,y1:301,x2:x,y2:306,stroke:'#647468','stroke-width':0.85}));
-      svg.append(svgNode('text', {x,y:324,'text-anchor':'middle','font-size':13,fill:ink},legendTick(t*config.max)));
+      legend.append(svgNode('line', {x1:x,y1:301,x2:x,y2:306,stroke:'#647468','stroke-width':0.85}));
+      legend.append(svgNode('text', {x,y:324,'text-anchor':'middle','font-size':13,fill:ink},legendTick((1-t)*config.min+t*config.max)));
     });
     if (config.values.some(value => value === null)) {
-      svg.append(svgNode('rect', {x:187,y:287,width:12,height:12,rx:1,fill:config.missing,stroke:'#98a497','stroke-width':0.65}));
-      svg.append(svgNode('text', {x:205,y:298,'font-size':13,fill:ink}, 'NA'));
+      legend.append(svgNode('rect', {x:187,y:287,width:12,height:12,rx:1,fill:config.missing,stroke:'#98a497','stroke-width':0.65}));
+      legend.append(svgNode('text', {x:205,y:298,'font-size':13,fill:ink}, 'NA'));
     }
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
   }
@@ -518,7 +1360,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem});
+  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem, templatePanel});
   window.drawPistilFigure = draw;
   window.markPistilSample = markSample;
   window.savePistilSVG = saveSVG;
@@ -716,7 +1558,6 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
 </script><script>
 (() => {
   'use strict';
-  const slots = Array.from({ length: 6 }, (_, i) => 'Ov' + (i + 1));
   const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
   const missingPattern = /^(?:NA|N\/A)$/i;
   const dialogId = 'matrix-import-dialog';
@@ -790,94 +1631,108 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
 
   function readMatrix(text) {
     const rows = readRows(text);
-    if (rows.length < 2) throw Error('至少需要一行表头和一行基因表达值。');
-    const header = rows[0].fields, names = header.slice(1);
-    if (names.length < 6) throw Error('矩阵只有 ' + names.length + ' 个样本列；雌蕊图需要 6 个样本列。');
-    const nameSet = new Set();
-    for (const [i, name] of names.entries()) {
-      if (!name) throw Error('第 ' + (i + 2) + ' 列缺少表头。请为样本列填写名称。');
-      if (nameSet.has(name)) throw Error('列名「' + name + '」重复。请使用唯一的列名。');
-      nameSet.add(name);
-    }
+    if (rows.length < 2) throw Error('至少需要一行表头和一行数据。');
+    const header = rows[0].fields, columns = header.slice(1);
+    if (!columns.length) throw Error('至少需要一个数值列。');
+    const colNames = new Set();
+    columns.forEach((name, i) => {
+      if (!name) throw Error('第 ' + (i+2) + ' 列缺少名称。');
+      if (colNames.has(name)) throw Error('列名「' + name + '」重复。请为每列使用唯一名称。');
+      colNames.add(name);
+    });
     const body = rows.slice(1);
-    const seen = new Set();
+    const rowNames = new Set();
     for (const row of body) {
-      if (row.fields.length !== header.length) {
+      if (row.fields.length !== header.length)
         throw Error('第 ' + row.line + ' 行有 ' + row.fields.length + ' 列，表头有 ' + header.length + ' 列。');
-      }
-      const gene = row.fields[0];
-      if (!gene) throw Error('第 ' + row.line + ' 行缺少基因名称。');
-      if (seen.has(gene)) throw Error('第 ' + row.line + ' 行的基因「' + gene + '」重复。');
-      seen.add(gene);
+      const name = row.fields[0];
+      if (!name) throw Error('第 ' + row.line + ' 行缺少名称。');
+      if (rowNames.has(name)) throw Error('第 ' + row.line + ' 行的名称「' + name + '」重复。');
+      rowNames.add(name);
     }
-    return { names, body };
+    return { corner:header[0], columns, rowNames:Array.from(rowNames), body };
   }
 
-  function defaultMapping(names, current) {
-    const lower = names.map(n => n.toLowerCase());
-    const chosen = slots.map(s => lower.indexOf(s.toLowerCase()));
-    const used = new Set(chosen.filter(i => i !== -1));
-    if (Array.isArray(current)) {
-      slots.forEach((_, i) => {
-        if (chosen[i] !== -1 || current[i] == null) return;
-        const match = names.indexOf(String(current[i]));
-        if (match !== -1 && !used.has(match)) {
-          chosen[i] = match;
-          used.add(match);
-        }
-      });
-    }
-    if (names.length === 6) {
-      const rest = names.map((_, i) => i).filter(i => !used.has(i));
-      for (let i = 0; i < chosen.length; i++) if (chosen[i] === -1) chosen[i] = rest.shift();
-    }
-    return chosen;
+  const columnKey = name => String(name).toLowerCase().replace(/[\s_.-]+/g,'');
+  const isAnnotation = name => /^(?:description|annotation|annotations|genedescription|geneannotation|genename|genesymbol|biotype|genebiotype|chromosome|chrom|chr|strand|sampledescription|note|notes|注释|描述|基因描述|基因注释|备注|染色体)$/i.test(columnKey(name));
+  function detectDirection(parsed, knownSampleNames, knownGeneNames) {
+    const corner = columnKey(parsed.corner);
+    if (/^(?:gene|genes|geneid|geneids|genename|genesymbol|基因|基因id|基因名称|基因编号|转录本|transcriptid)$/.test(corner))
+      return {mode:'genes',reason:'首列表头标为基因'};
+    if (/^(?:sample|samples|sampleid|samplename|sampleidentifier|tissue|stage|样本|样品|样本名称|样本编号|样本id|组织|时期)$/.test(corner))
+      return {mode:'samples',reason:'首列表头标为样本'};
+    const known = new Set(knownSampleNames.map(n => String(n).trim().toLowerCase()).filter(Boolean));
+    const count = names => names.reduce((acc,n) => acc+Number(known.has(n.toLowerCase())),0);
+    const inRows = count(parsed.rowNames), inColumns = count(parsed.columns);
+    if (inRows !== inColumns)
+      return {mode:inRows>inColumns?'samples':'genes',reason:'识别到 ' + Math.max(inRows,inColumns) + ' 个已知样本名'};
+    const knownGenes=new Set(knownGeneNames.map(n=>String(n).trim().toLowerCase()));
+    const geneEvidence=names=>names.reduce((acc,n)=>acc+Number(knownGenes.has(n.toLowerCase()) || /^(?:LOC_Os\d{2}g\d{4,}|Os\d{2}g\d{5,}|AT[1-5CM]G\d{5}|ENS[A-Z]*G\d{6,})(?:\.\d+)?$/i.test(n)),0);
+    const rowGenes=geneEvidence(parsed.rowNames), colGenes=geneEvidence(parsed.columns);
+    if (rowGenes!==colGenes)
+      return {mode:rowGenes>colGenes?'genes':'samples',reason:'识别到 '+Math.max(rowGenes,colGenes)+' 个基因名或基因编号'};
+    return {mode:'genes',reason:'方向不明确，默认按基因在行读取；可手动切换'};
   }
 
-  function mappedData(matrix, chosen) {
-    if (chosen.some(i => !Number.isInteger(i) || i < 0 || i >= matrix.names.length)) {
-      throw Error('请为六个雌蕊位置各选一列。');
-    }
-    if (new Set(chosen).size !== 6) throw Error('每个样本列只能对应一个雌蕊位置。');
+  function axis(names) {
+    return {names, order:names.map((_,i)=>i),
+      selected:new Set(names.map((n,i)=>isAnnotation(n)?-1:i).filter(i=>i!==-1)), query:'',page:0};
+  }
+  function selectedOrder(axis) {
+    return axis.order.filter(i=>axis.selected.has(i));
+  }
+
+  function mappedData(matrix, mode, sampleAxis, geneAxis) {
+    const sampleIndices=selectedOrder(sampleAxis), geneIndices=selectedOrder(geneAxis);
+    if (!sampleIndices.length) throw Error('请至少选择一个样本。');
+    if (!geneIndices.length) throw Error('至少需要一个基因。请检查基因列选择及矩阵方向。');
     const genes = Object.create(null);
     let missing = 0;
-    for (const row of matrix.body) {
-      const fields = row.fields;
-      genes[fields[0]] = chosen.map(i => {
-        const s = fields[i + 1];
+    for (const geneIndex of geneIndices) {
+      const gene = geneAxis.names[geneIndex];
+      genes[gene] = sampleIndices.map(sampleIndex => {
+        const rowIndex=mode==='genes'?geneIndex:sampleIndex;
+        const colIndex=mode==='genes'?sampleIndex:geneIndex;
+        const row=matrix.body[rowIndex], s=row.fields[colIndex+1];
         if (!s || missingPattern.test(s)) { missing++; return null; }
         const n = Number(s);
-        if (!numberPattern.test(s) || !Number.isFinite(n) || n < 0) {
-          throw Error('第 ' + row.line + ' 行 · ' + fields[0] + ' · ' + matrix.names[i] +
-            ' 中的「' + s + '」无效。请输入非负有限数值，或填写 NA 表示缺失。');
-        }
+        if (!numberPattern.test(s) || !Number.isFinite(n) || n < 0)
+          throw Error('第 '+row.line+' 行 · '+matrix.columns[colIndex]+' 列中的「'+s+'」无效。请输入非负有限数值或 NA；若为注释，可取消勾选该列。');
         return n;
       });
     }
-    return { genes, geneOrder: matrix.body.map(r => r.fields[0]), samples: chosen.map(i => matrix.names[i]), missing };
+    return {genes, geneOrder:geneIndices.map(i=>geneAxis.names[i]),
+      samples:sampleIndices.map(i=>sampleAxis.names[i]), missing};
   }
 
-  function exampleText(example) {
-    if (typeof example === 'string') return example;
-    if (typeof example?.tsv === 'string') return example.tsv;
-    const {samples, genes} = example || {};
-    if (!Array.isArray(samples) || !genes) return '';
+  function exampleText(example, direction) {
+    if (!example?.samples || !example?.genes) {
+      const text=typeof example==='string'?example:example?.tsv;
+      if (typeof text!=='string') return '';
+      if (direction!=='samples') return text;
+      const grid=readMatrix(text);
+      const sampleAxis=axis(grid.columns),geneAxis=axis(grid.rowNames);
+      example=mappedData(grid,'genes',sampleAxis,geneAxis);
+    }
+    const {samples,genes}=example;
     const escape = value => {
       const s = value == null ? 'NA' : String(value);
       return /[\t\n\r"]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
-    const entries = genes instanceof Map ? Array.from(genes.entries()) : (Array.isArray(example.geneOrder) ? example.geneOrder.map(gene => [gene, genes[gene]]) : Object.entries(genes));
-    return [['gene', ...samples], ...entries.map(([gene, expr]) => [gene, ...expr])]
-      .map(row => row.map(escape).join('\t')).join('\r\n') + '\r\n';
+    const geneOrder = example.geneOrder || (genes instanceof Map ? Array.from(genes.keys()) : Object.keys(genes));
+    const values = name => genes instanceof Map ? genes.get(name) : genes[name];
+    const records=direction==='samples' ? [['sample', ...geneOrder],
+      ...samples.map((s,i) => [s,...geneOrder.map(g => values(g)[i])])] :
+      [['gene', ...samples], ...geneOrder.map(g => [g,...values(g)])];
+    return records.map(row=>row.map(escape).join('\t')).join('\r\n')+'\r\n';
   }
-  function saveExample() {
-    const text = exampleText(window.EFP_EXAMPLE);
+  function saveExample(direction) {
+    const text = exampleText(window.EFP_EXAMPLE, direction);
     if (!text) return;
-    const blob = new Blob(['\uFEFF', text], {type:'text/tab-separated-values;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(new Blob(['\uFEFF', text], {type:'text/tab-separated-values;charset=utf-8'}));
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'pistil_expression_example.tsv';
+    anchor.download = direction==='samples'?'pistil_samples_in_rows.tsv':'pistil_genes_in_rows.tsv';
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
   }
@@ -889,7 +1744,14 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     return e;
   }
 
-  window.openMatrixImport = function openMatrixImport({ sampleNames = [], unit: initialUnit = 'FPKM', onApply } = {}) {
+  function axisMarkup(id,title,sample) {
+    return `<details id="${id}" class="mi-axis"><summary>${title} <span class="mi-selection-count"></span></summary>
+      <div class="mi-axis-content"><p class="mi-axis-help">${sample?'默认沿用矩阵顺序。取消勾选可跳过样本或注释列；箭头可调整顺序。':'取消勾选描述、批次等注释列，仅保留基因表达列。'}</p>
+      <div class="mi-axis-tools"><input aria-label="筛选${title}" class="mi-axis-search" type="search" placeholder="筛选名称"><button type="button" class="mi-all">全选匹配项</button><button type="button" class="mi-clear">取消匹配项</button></div>
+      <div class="mi-axis-list"></div><div class="mi-pages"><button class="mi-prev" type="button">上一页</button><span class="mi-page-info"></span><button class="mi-next" type="button">下一页</button></div></div></details>`;
+  }
+
+  window.openMatrixImport = function openMatrixImport({ sampleNames = [], unit: initialUnit = 'FPKM', geneNames = [], onApply } = {}) {
     if (activeDialog?.isConnected) { activeDialog.focus(); return; }
     if (typeof onApply !== 'function') return;
     const focusTarget = document.activeElement;
@@ -900,87 +1762,155 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     dialog.innerHTML = `
       <header class="mi-head"><h2 id="mi-title">导入表达矩阵</h2><button type="button" class="mi-close" aria-label="关闭">×</button></header>
       <div class="mi-body">
-        <div class="mi-intro"><p>第一列为基因名称，随后为样本列。空单元格或 NA 表示缺失。</p><button class="mi-link mi-example" type="button">下载示例</button></div>
+        <div class="mi-intro"><p>首行和首列填写名称，数值区填写表达量。空单元格或 NA 表示缺失。</p></div>
+        <div class="mi-examples"><span>下载示例</span><button type="button" class="mi-link mi-example" data-direction="genes">基因在行</button><button type="button" class="mi-link mi-example" data-direction="samples">样本在行</button></div>
         <div class="mi-tabs" role="group" aria-label="导入方式">
           <button type="button" data-mode="file" aria-pressed="true">选择文件</button>
           <button type="button" data-mode="paste" aria-pressed="false">粘贴矩阵</button>
         </div>
         <div class="mi-file-panel"><label class="mi-file-label">本地文件 <small>TSV、TXT 或 CSV</small><input class="mi-file" type="file" accept=".tsv,.txt,.csv,text/csv,text/plain,text/tab-separated-values"></label></div>
         <div class="mi-paste-panel" hidden><label class="mi-paste-label">含表头的矩阵<textarea class="mi-paste" rows="4" wrap="off" spellcheck="false" placeholder="在此粘贴从 Excel 或文本文件复制的表格"></textarea></label></div>
-        <label class="mi-unit-label">输入数值单位<select class="mi-unit"><option>FPKM</option><option>TPM</option></select></label>
-        <section class="mi-map-panel" hidden><div class="mi-map-heading"><h3>样本列对应关系</h3><span>雌蕊从左到右排列</span></div><div class="mi-maps"></div></section>
+        <div class="mi-options"><label class="mi-unit-label">矩阵方向<select id="mi-orientation"><option value="auto">自动识别</option><option value="genes">基因在行</option><option value="samples">样本在行</option></select></label>
+        <label class="mi-unit-label">表达单位<select class="mi-unit"><option>FPKM</option><option>TPM</option></select></label></div>
+        <p id="mi-orientation-hint" class="mi-dim"></p>
+        <section id="mi-axis-panel" hidden>${axisMarkup('mi-samples','选择样本',true)}${axisMarkup('mi-genes','选择基因列',false)}</section>
         <div class="mi-status" aria-live="polite"></div>
-        <section class="mi-preview" hidden><h3>数据预览</h3><div class="mi-table-wrap"><table><thead></thead><tbody></tbody></table></div></section>
+        <section class="mi-preview" hidden><div class="mi-map-heading"><h3>表达矩阵预览</h3><span id="mi-preview-count"></span></div><div class="mi-table-wrap"><table id="mi-preview-table"><thead></thead><tbody></tbody></table></div></section>
       </div>
       <footer class="mi-actions"><button type="button" class="mi-cancel">取消</button><button type="button" class="mi-apply" disabled>应用矩阵</button></footer>
     `;
     const $ = q => dialog.querySelector(q);
-    const state = {mode:'file', file:null, paste:null, seq:0, parsed:null, mapped:null, source:''};
-    let pasteTimer = 0;
-    const unit = $('.mi-unit'), preview = $('.mi-preview'), status = $('.mi-status');
-    unit.value = initialUnit === 'TPM' ? 'TPM' : 'FPKM';
-    const mapPanel = $('.mi-map-panel'), maps = $('.mi-maps'), apply = $('.mi-apply');
-    const exampleButton = $('.mi-example');
-    exampleButton.hidden = !window.EFP_EXAMPLE;
-    exampleButton.addEventListener('click',saveExample);
-
-    function showStatus(text, error=false) {
-      status.textContent = text;
+    const state = {mode:'file',file:null,paste:null,seq:0,parsed:null,mapped:null,source:'',
+      direction:'genes',samples:null,genes:null};
+    let pasteTimer=0;
+    const unit=$('.mi-unit'), preview=$('.mi-preview'), status=$('.mi-status'), apply=$('.mi-apply');
+    unit.value=initialUnit==='TPM'?'TPM':'FPKM';
+    const orientation=$('#mi-orientation'), axisPanel=$('#mi-axis-panel'), sampleBox=$('#mi-samples'), geneBox=$('#mi-genes');
+    const examples=$('.mi-examples');
+    examples.hidden=!window.EFP_EXAMPLE;
+    for (const button of examples.querySelectorAll('button')) button.onclick=()=>saveExample(button.dataset.direction);
+    function showStatus(message, error=false) {
+      status.textContent=message;
       status.classList.toggle('mi-error',error);
     }
     function clearData(info='') {
-      state.parsed = null; state.mapped = null;
-      mapPanel.hidden = true; preview.hidden = true; apply.disabled = true;
-      maps.replaceChildren();
+      state.parsed=null;state.mapped=null;
+      axisPanel.hidden=true; preview.hidden=true; apply.disabled=true;
+      $('#mi-orientation-hint').textContent='';
       showStatus(info);
+    }
+    const pageSize=32;
+    // Keep even a transposed whole-transcriptome header cheap to display.
+    function renderAxis(box, a, role) {
+      const sample=role==='sample';
+      const kind=sample?'样本':'基因列';
+      const panel=box.querySelector('.mi-axis-content');
+      const list=box.querySelector('.mi-axis-list'); list.replaceChildren();
+      const search=box.querySelector('.mi-axis-search');
+      const redraw=()=>{ renderAxis(box,a,role); renderPreview(); };
+      const selected=()=>{ box.querySelector('.mi-selection-count').textContent=a.selected.size+' / '+a.names.length; };
+      selected();
+      const matching=a.query ? a.order.filter(i=>a.names[i].toLowerCase().includes(a.query.toLowerCase())) : a.order;
+      const pages=Math.max(1,Math.ceil(matching.length/pageSize));
+      a.page=Math.min(a.page,pages-1);
+      panel.querySelector('.mi-prev').disabled=a.page===0;
+      panel.querySelector('.mi-next').disabled=a.page>=pages-1;
+      panel.querySelector('.mi-page-info').textContent=(a.page+1)+' / '+pages;
+      panel.querySelector('.mi-pages').hidden=pages<=1;
+      const indices=matching.slice(a.page*pageSize,(a.page+1)*pageSize);
+      const pos=sample?new Map(a.order.map((i,n)=>[i,n])):null;
+      const frag=document.createDocumentFragment();
+      for (const i of indices) {
+        const li=node('div','mi-axis-item');
+        const label=node('label','mi-axis-label');
+        const check=node('input');check.type='checkbox';check.checked=a.selected.has(i);
+        check.dataset.index=i;
+        check.onchange=()=>{
+          if (check.checked) a.selected.add(i);else a.selected.delete(i);
+          selected();renderPreview();
+        };
+        const name=node('span','mi-axis-name',a.names[i]);
+        name.title=a.names[i];label.append(check,name);li.append(label);
+        if (sample) {
+          const position=pos.get(i);
+          for (const delta of [-1,1]) {
+            const b=node('button','mi-move',delta===-1?'↑':'↓');b.type='button';
+            b.dataset.delta=delta;b.dataset.index=i;
+            b.setAttribute('aria-label', (delta===-1?'上移 ':'下移 ')+a.names[i]);
+            const next=position+delta;
+            b.disabled=next<0||next>=a.order.length||Boolean(a.query);
+            b.onclick=()=>{
+              [a.order[position],a.order[next]]=[a.order[next],a.order[position]];
+              a.page=Math.floor(next/pageSize);redraw();
+              const button=list.querySelector('[data-delta="'+delta+'"][data-index="'+i+'"]');
+              (button?.disabled?list.querySelector('input[data-index="'+i+'"]'):button)?.focus({preventScroll:true});
+            };
+            li.append(b);
+          }
+        }
+        frag.append(li);
+      }
+      if (!indices.length)frag.append(node('p','mi-filter-empty','没有匹配的'+kind+'。'));
+      list.append(frag);
+      search.value=a.query;
+      search.oninput=()=>{a.query=search.value.trim();a.page=0;renderAxis(box,a,role);};
+      panel.querySelector('.mi-all').onclick=()=>{
+        matching.forEach(i=>a.selected.add(i));redraw();
+      };
+      panel.querySelector('.mi-clear').onclick=()=>{
+        matching.forEach(i=>a.selected.delete(i));redraw();
+      };
+      panel.querySelector('.mi-prev').onclick=()=>{a.page--;renderAxis(box,a,role);};
+      panel.querySelector('.mi-next').onclick=()=>{a.page++;renderAxis(box,a,role);};
     }
     function renderPreview() {
       let result;
-      state.mapped = null; preview.hidden = true; apply.disabled = true;
-      try {
-        const indices = Array.from(maps.querySelectorAll('select'), e => Number(e.value));
-        result = mappedData(state.parsed,indices);
-      } catch (err) { showStatus(err.message,true); return; }
-      const head = $('thead'); const body = $('tbody');
-      const header = node('tr');
-      for (const name of ['基因', ...result.samples]) {
-        const th = node('th', '', name); th.scope='col'; header.append(th);
+      state.mapped=null;preview.hidden=true;apply.disabled=true;
+      try {result=mappedData(state.parsed,state.direction,state.samples,state.genes);}
+      catch(err){showStatus(err.message,true);return;}
+      const header=node('tr'); const display=result.samples.slice(0,8);
+      for (const name of ['基因',...display]) {
+        const th=node('th','',name);th.scope='col';header.append(th);
       }
-      head.replaceChildren(header);
-      const frag = document.createDocumentFragment();
-      for (const row of state.parsed.body.slice(0,3)) {
-        const gene = row.fields[0], tr = node('tr');
-        tr.append(node('th','',gene));
-        for (const val of result.genes[gene]) tr.append(node('td','',val === null ? 'NA' : String(val)));
+      $('#mi-preview-table thead').replaceChildren(header);
+      const frag=document.createDocumentFragment();
+      for (const name of result.geneOrder.slice(0,3)) {
+        const tr=node('tr');tr.append(node('th','',name));
+        for (const val of result.genes[name].slice(0,display.length))
+          tr.append(node('td','',val===null?'NA':String(val)));
         frag.append(tr);
       }
-      body.replaceChildren(frag);
-      const count = state.parsed.body.length;
-      showStatus(count + ' 个基因 · 已匹配 6 列 · ' + result.missing + ' 个缺失值');
-      preview.hidden = false; apply.disabled = false; state.mapped = result;
+      $('#mi-preview-table tbody').replaceChildren(frag);
+      $('#mi-preview-count').textContent='显示前 '+Math.min(3,result.geneOrder.length)+' 个基因、'+display.length+' 个样本';
+      showStatus(result.geneOrder.length+' 个基因 · '+result.samples.length+' 个样本 · '+result.missing+' 个缺失值');
+      state.mapped=result;preview.hidden=false;apply.disabled=false;
     }
-    function load(source, text) {
+    function orient() {
+      if (!state.parsed)return;
+      const suggested=detectDirection(state.parsed, Array.isArray(sampleNames)?sampleNames:[],
+        Array.isArray(geneNames)&&geneNames.length?geneNames:Object.keys(window.EFP_EXAMPLE?.genes||{}));
+      const auto=orientation.value==='auto';
+      state.direction=auto?suggested.mode:orientation.value;
+      const genesOnRows=state.direction==='genes';
+      $('#mi-orientation-hint').textContent=auto ?
+        '自动判定：'+(genesOnRows?'基因在行':'样本在行')+'。'+suggested.reason+'。' :
+        (genesOnRows?'基因在行，样本在列。':'样本在行，基因在列。');
+      state.samples=axis(genesOnRows?state.parsed.columns:state.parsed.rowNames);
+      if (!genesOnRows) state.samples.selected=new Set(state.samples.order);
+      state.genes=axis(genesOnRows?state.parsed.rowNames:state.parsed.columns);
+      if (genesOnRows) state.genes.selected=new Set(state.genes.order);
+      sampleBox.open=state.samples.names.length<9;
+      geneBox.open=false;geneBox.hidden=genesOnRows;
+      renderAxis(sampleBox,state.samples,'sample');
+      if(!genesOnRows)renderAxis(geneBox,state.genes,'gene');
+      axisPanel.hidden=false;renderPreview();
+    }
+    orientation.onchange=orient;
+    function load(source,text) {
       clearData();
-      if (!text.trim()) {
-        if (state.mode === 'file') showStatus('所选文件为空。',true);
-        return;
-      }
-      try { state.parsed = readMatrix(text); }
-      catch (err) { showStatus(err.message,true); return; }
-      state.source = source;
-      const chosen = defaultMapping(state.parsed.names,sampleNames);
-      for (const [i, slot] of slots.entries()) {
-        const label = node('label','mi-map',slot);
-        const select = node('select');
-        select.setAttribute('aria-label', slot + ' 对应矩阵列');
-        select.add(new Option('选择样本列','-1'));
-        state.parsed.names.forEach((n,j) => select.add(new Option(n,String(j))));
-        select.value = String(chosen[i]);
-        select.addEventListener('change',renderPreview);
-        label.append(select); maps.append(label);
-      }
-      mapPanel.hidden = false;
-      renderPreview();
+      if (!text.trim()) {if (state.mode==='file')showStatus('所选文件为空。',true);return;}
+      try{state.parsed=readMatrix(text);}catch(err){showStatus(err.message,true);return;}
+      state.source=source;orient();
     }
     function restore() {
       const saved = state[state.mode];
@@ -1367,16 +2297,17 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     palette.forEach((c,i) => element(grad,'stop',{offset:i/(palette.length-1),'stop-color':c}));
   }
 
-  function drawRamp(parent, x, y, length, maximum, palette, gradientID, compact) {
+  function drawRamp(parent, x, y, length, domain, palette, gradientID, compact) {
     const height = compact ? 4 : 6;
-    const color = maximum > 0 ? 'url(#' + gradientID + ')' : palette[0];
+    const [minimum,maximum]=domain;
+    const color = maximum > minimum ? 'url(#' + gradientID + ')' : palette[0];
     element(parent,'rect',{x,y,width:length,height,fill:color,stroke:'#78867e','stroke-width':0.35});
-    const fractions = maximum <= 0 ? [0] : (compact || length < 140 ? [0,0.5,1] : [0,0.25,0.5,0.75,1]);
+    const fractions = maximum <= minimum ? [0] : (compact || length < 140 ? [0,0.5,1] : [0,0.25,0.5,0.75,1]);
     fractions.forEach(f => {
       const point = x + length*f;
       element(parent,'line',{x1:point,x2:point,y1:y+height,y2:y+height+2,stroke:secondary,'stroke-width':0.50});
       const anchor = f === 0 ? 'start' : f === 1 ? 'end' : 'middle';
-      label(parent,point,y+height+(compact ? 9.5 : 12),tick(maximum*f),compact ? 8.6 : 10,
+      label(parent,point,y+height+(compact ? 9.5 : 12),tick(minimum*(1-f)+maximum*f),compact ? 8.6 : 10,
         {'text-anchor':anchor,fill:secondary});
     });
   }
@@ -1391,13 +2322,15 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     return span > 0 ? 11 + (shape.center - shapes[0].center)/span * (cellWidth - 25) : cellWidth/2;
   }
 
-  function drawGene(parent, entry, layout, base, displaySamples, perGene, gradientID) {
+  function drawGene(parent, entry, layout, base, displaySamples, perGene, gradientID, insetH) {
     const {snap, geneLines, index} = entry;
     const g = element(parent,'g',{'data-gene':snap.gene,'data-gene-index':index,
       transform:'translate(' + (margin+layout*(cellWidth+columnGap)) + ' 0)'});
     element(g,'title',{},snap.gene);
     geneLines.forEach((line,i) => label(g,0,11.6 + geneLeading*i,line,geneFontSize,{'font-weight':600}));
-    snap.shapes.forEach((shape,i) => {
+    if (snap.template) {
+      g.append(window.PistilExport.templatePanel(snap,0,base-insetH,cellWidth-3,insetH,'gene-'+index));
+    } else snap.shapes.forEach((shape,i) => {
       const x = specimenX(shape,snap.shapes);
       const value = snap.values[i];
       const sample = element(g,'g',{'data-sample':snap.sampleNames[i], 'data-raw':value ?? 'NA',
@@ -1411,7 +2344,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       label(sample,x,base+13.2,displaySamples[i],sampleFontSize,{'text-anchor':'middle',fill:secondary});
     });
     if (perGene) {
-      drawRamp(g,0,base+20,cellWidth-5,snap.max,snap.palette,gradientID,true);
+      drawRamp(g,0,base+20,cellWidth-5,snap.domain,snap.palette,gradientID,true);
     }
   }
 
@@ -1432,21 +2365,22 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       return {snap,index,geneLines};
     });
     const first = entries[0].snap;
-    const perGene = first.scope === 'gene';
+    const perGene = !first.sharedScale;
     const hasMissing = entries.some(e => e.snap.values.some(v => v === null));
     const plottedColumns = Math.min(columns,entries.length);
     const width = 2*margin + plottedColumns*cellWidth + (plottedColumns-1)*columnGap;
     const innerWidth = width-2*margin;
-    const longSamples = first.sampleNames.some(name => textWidth(name,sampleFontSize) > 27);
+    const longSamples = !first.template && first.sampleNames.some(name => textWidth(name,sampleFontSize) > 27);
     const displaySamples = longSamples ? first.sampleNames.map((_,i) => String(i+1)) : first.sampleNames;
     const keyCols = Math.min(3,plottedColumns);
     const keyWidth = (innerWidth-(keyCols-1)*columnGap)/keyCols;
     const sampleKey = longSamples ? first.sampleNames.map((name,i) =>
       linesFor((i+1)+'  '+name,9.5,keyWidth-3)) : [];
-    const unit = first.log ? 'log₂(' + first.unit + ' + 1)' : first.unit;
+    const unit = first.scaleLabel;
+    const insetH = first.template ? Math.max(50,Math.min(325,(cellWidth-3)*first.template.viewBox[3]/first.template.viewBox[2])) : 0;
     const rowOffsets = [0];
     rows.forEach(row => {
-      row.base = (row.headingLines-1)*geneLeading + 91;
+      row.base = (row.headingLines-1)*geneLeading + (first.template ? 19+insetH : 91);
       row.height = row.base + (perGene ? 36 : 15);
       rowOffsets.push(rowOffsets[rowOffsets.length-1]+row.height+rowGap);
     });
@@ -1457,7 +2391,10 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       keyRowHeights[r] = Math.max(keyRowHeights[r] || 0,lines.length*12.2);
     });
     const keyHeight = sampleKey.length ? 12 + keyRowHeights.reduce((a,b) => a+b+3,0) : 0;
-    const footerHeight = (perGene ? 23 : (plottedColumns===1 ? 53 : 41)) + keyHeight;
+    const legendTitle = (first.method!=='none' ? first.scopeLabel+' · '+first.inputLabel : unit) + (perGene ? '  ·  Scale per gene' : '  ·  Shared scale');
+    const titleLines=linesFor(legendTitle,10.6,innerWidth-32);
+    const longLegend = titleLines.length>1 || (textWidth(legendTitle,10.6)+170>innerWidth);
+    const footerHeight = (perGene ? 23 : (plottedColumns===1 || longLegend ? 53 : 41)) + (titleLines.length-1)*13 + keyHeight;
     const shortHeader = 2;
     const continuationHeader = 16;
     const figureHeight = (from,to) => {
@@ -1468,17 +2405,17 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     function drawFooter(svg, top, gradientID) {
       const g = element(svg,'g',{id:'plate-legend',transform:'translate('+margin+' '+top+')'});
       element(g,'line',{x1:0,x2:innerWidth,y1:0,y2:0,stroke:'#c7cec9','stroke-width':0.55});
-      const unitLabel = unit + (perGene ? '  ·  Scale per gene' : '  ·  Shared scale');
-      label(g,0,17,unitLabel,10.6,{fill:black});
+      titleLines.forEach((line,i)=>label(g,0,17+13*i,line,10.6,{fill:black}));
+      const headEnd=17+13*(titleLines.length-1);
       if (perGene) {
         if (hasMissing) drawMissing(g,innerWidth-22,17,first.missing);
-      } else if (plottedColumns===1) {
-        drawRamp(g,0,26,innerWidth-(hasMissing ? 35 : 0),first.max,first.palette,gradientID,false);
-        if (hasMissing) drawMissing(g,innerWidth-24,31,first.missing);
+      } else if (plottedColumns===1 || longLegend) {
+        drawRamp(g,0,headEnd+9,innerWidth-(hasMissing ? 35 : 0),first.domain,first.palette,gradientID,false);
+        if (hasMissing) drawMissing(g,innerWidth-24,headEnd+14,first.missing);
       } else {
-        const rampX = Math.max(148,Math.ceil(textWidth(unitLabel,10.6))+18);
+        const rampX = Math.max(148,Math.ceil(textWidth(legendTitle,10.6))+18);
         const rampLength = Math.min(254,innerWidth-rampX-(hasMissing ? 39 : 0));
-        drawRamp(g,rampX,10.5,rampLength,first.max,first.palette,gradientID,false);
+        drawRamp(g,rampX,10.5,rampLength,first.domain,first.palette,gradientID,false);
         if (hasMissing) drawMissing(g,rampX+rampLength+14,17,first.missing);
       }
       if (sampleKey.length) {
@@ -1504,10 +2441,11 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       const firstIndex = startRow*columns;
       const lastIndex = Math.min(ordered.length,end*columns);
       const height = figureHeight(startRow,end);
+      const subject=first.template ? first.templateName : 'Rice pistil';
       const root = element(null,'svg',{version:'1.1',width:(width/unitsPerMM)+'mm',height:(height/unitsPerMM)+'mm',
-        viewBox:'0 0 '+width+' '+height,'font-family':font,role:'img','aria-label':'Rice pistil gene expression',
+        viewBox:'0 0 '+width+' '+height,'font-family':font,role:'img','aria-label':subject+' gene expression',
         'data-plate-rows':end-startRow,'data-start-row':startRow,'data-gene-count':lastIndex-firstIndex});
-      element(root,'title',{},'Rice pistil expression · '+first.matrixName);
+      element(root,'title',{},subject+' expression · '+first.matrixName);
       element(root,'desc',{},'Genes follow matrix row order. Read the panels from left to right, then top to bottom. '+
         (perGene ? 'Each panel has a separate scale.' : 'All panels share one scale.')+
         ' Raw units: '+first.unit+'. Colour mapping: '+unit+'.');
@@ -1515,9 +2453,9 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       element(root,'metadata',{},JSON.stringify({
         matrix:first.matrixName,template:first.templateName,unit:first.unit,transform:unit,
         geneCount:ordered.length,columns,firstRow:startRow+1,lastRow:end,
-        samples:first.sampleNames,scope:first.scope,colors:first.palette,missingColor:first.missing,
+        samples:first.sampleNames,scope:first.scope,normalization:first.mode,method:first.method,inputTransform:first.transform,regions:first.template?.mapping,colors:first.palette,missingColor:first.missing,
         genes:members.map(({snap,index})=>({rowInMatrix:index+1,name:snap.gene,raw:snap.values,
-          transformed:snap.transformed,colorDomain:[0,snap.max]}))
+          input:snap.inputValues,transformed:snap.transformed,colorDomain:snap.domain}))
       }));
       element(root,'rect',{width,height,fill:'#ffffff'});
       const gradientID='plate-ramp';
@@ -1531,7 +2469,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         const rowGroup=element(root,'g',{'data-plate-row':r,'data-y':top,'data-height':row.height,
           transform:'translate(0 '+top+')'});
         for (let c=0;c<columns && row.first+c<entries.length;c++) {
-          drawGene(rowGroup,entries[row.first+c],c,row.base,displaySamples,perGene,gradientID);
+          drawGene(rowGroup,entries[row.first+c],c,row.base,displaySamples,perGene,gradientID,insetH);
         }
         top += row.height+rowGap;
       }
@@ -1541,7 +2479,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
 
     const source = first.matrixName.replace(/\.[a-z0-9]{1,8}$/i,'');
     const filenameStem = window.PistilExport.portableStem(source || 'rice_pistil')+'_plate_'+
-      (first.log ? 'log2' : '')+first.unit+'_'+(perGene ? 'gene' : 'global');
+      (first.log ? 'log2' : '')+first.unit+'_'+(first.mode === 'all' ? 'global' : first.mode);
     return Object.freeze({svg,rows:rows.length,columns,geneCount:ordered.length,filenameStem,
       widthMM:width/unitsPerMM,heightMM:figureHeight(0,rows.length)/unitsPerMM});
   }
@@ -1604,13 +2542,18 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     }
   }
 
+  let colorContext=null;
   function rgb(value) {
     if (!value || value==='none' || value==='transparent') return null;
     let hex=value.replace(/^#/,'');
     if (/^[0-9a-f]{3}$/i.test(hex)) hex=hex.split('').map(c=>c+c).join('');
     if (/^[0-9a-f]{6}$/i.test(hex)) return [0,2,4].map(i=>num(parseInt(hex.slice(i,i+2),16)/255)).join(' ');
     if (/^rgb\(/i.test(value)) return numbers(value).slice(0,3).map(n=>num(n/255)).join(' ');
-    return /^white$/i.test(value)?'1 1 1':'0 0 0';
+    // Use the browser's own CSS color parser for named colors from imported SVGs.
+    if (!colorContext) colorContext=document.createElement('canvas').getContext('2d');
+    colorContext.fillStyle='#000000';colorContext.fillStyle=value;
+    const normalized=colorContext.fillStyle;
+    return normalized!==value && /^#[0-9a-f]{6}$/i.test(normalized) ? rgb(normalized) : '0 0 0';
   }
 
   function matrixFor(list) {
@@ -1621,6 +2564,8 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       switch(match[1]){
         case 'translate': m=[1,0,0,1,a,b];break;
         case 'scale': m=[a,0,0,numbers(match[2]).length>1?b:a,0,0];break;
+        case 'skewX': m=[1,0,Math.tan(a*Math.PI/180),1,0,0];break;
+        case 'skewY': m=[1,Math.tan(a*Math.PI/180),0,1,0,0];break;
         case 'matrix': m=[a,b,c,d,e,f];break;
         case 'rotate': {
           const rad=a*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
@@ -1629,6 +2574,33 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         default: throw Error('PDF 无法识别 SVG 变换 '+match[1]);
       }
       out.push(m.map(num).join(' ')+' cm');
+    }
+    return out;
+  }
+
+  // SVG endpoint arcs become ordinary cubic Bézier segments in PDF coordinates.
+  function arcCommands(x,y,rx,ry,angle,large,sweep,endX,endY) {
+    if(x===endX&&y===endY)return [];
+    rx=Math.abs(rx);ry=Math.abs(ry);
+    if(!rx||!ry)return [and(endX,endY)+' l'];
+    const phi=angle*Math.PI/180,co=Math.cos(phi),si=Math.sin(phi);
+    const dx=(x-endX)/2,dy=(y-endY)/2,px=co*dx+si*dy,py=-si*dx+co*dy;
+    const norm=(px/rx)**2+(py/ry)**2;
+    if(norm>1){const factor=Math.sqrt(norm);rx*=factor;ry*=factor;}
+    const k=(large===sweep?-1:1)*Math.sqrt(Math.max(0,(rx*ry)**2-(rx*py)**2-(ry*px)**2) / ((rx*py)**2+(ry*px)**2));
+    const cpx=k*rx*py/ry,cpy=-k*ry*px/rx;
+    const cx=(x+endX)/2+co*cpx-si*cpy,cy=(y+endY)/2+si*cpx+co*cpy;
+    const start=Math.atan2((py-cpy)/ry,(px-cpx)/rx),end=Math.atan2((-py-cpy)/ry,(-px-cpx)/rx);
+    let span=end-start;
+    if(sweep&&span<0)span+=2*Math.PI;
+    if(!sweep&&span>0)span-=2*Math.PI;
+    const count=Math.max(1,Math.ceil(Math.abs(span)/(Math.PI/2))),step=span/count;
+    const position=(ux,uy)=>[cx+co*rx*ux-si*ry*uy,cy+si*rx*ux+co*ry*uy];
+    const out=[];
+    for(let i=0;i<count;i++){
+      const a=start+i*step,b=a+step,ka=4/3*Math.tan(step/4);
+      const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+      out.push([...position(ca-ka*sa,sa+ka*ca),...position(cb+ka*sb,sb-ka*cb),...position(cb,sb)].map(num).join(' ')+' c');
     }
     return out;
   }
@@ -1642,7 +2614,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
       if(isCommand(tokens[i]))cmd=tokens[i++];
       const upper=cmd.toUpperCase(),relative=upper!==cmd;
       if(upper==='Z'){out.push('h');x=startX;y=startY;prev='Z';cmd='';continue;}
-      const count={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2}[upper];
+      const count={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2,A:7}[upper];
       if(!count||i+count>tokens.length||isCommand(tokens[i]))throw Error('PDF 路径不受支持：'+upper);
       const args=tokens.slice(i,i+count).map(Number);i+=count;
       const xx=k=>args[k]+(relative?x:0), yy=k=>args[k]+(relative?y:0);
@@ -1652,6 +2624,9 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         if(upper!=='H')endY=yy(upper==='V'?0:1);
         out.push(and(endX,endY)+(upper==='M'?' m':' l'));
         if(upper==='M'){startX=endX;startY=endY;cmd=relative?'l':'L';}
+      }else if(upper==='A'){
+        endX=xx(5);endY=yy(6);
+        out.push(...arcCommands(x,y,args[0],args[1],args[2],Boolean(args[3]),Boolean(args[4]),endX,endY));
       }else{
         endX=xx(count-2);endY=yy(count-1);
         if(upper==='C'||upper==='S'){
@@ -1839,14 +2814,18 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     const w=width/userUnit,h=height/userUnit;
     const commands=['q',[w/vw,0,0,-h/vh,-left*w/vw,h+top*h/vh].map(num).join(' ')+' cm'];
     const gradients=new Map(Array.from(svg.querySelectorAll('linearGradient'),g=>[g.id,g]));
-    const inherited=['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','font-size','font-weight','text-anchor'];
+    const clips=new Map(Array.from(svg.querySelectorAll('clipPath'),c=>[c.id,c]));
+    const inherited=['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','font-size','font-weight','text-anchor','stroke-dasharray','stroke-dashoffset'];
     function visit(node,parentStyle) {
       const tag=node.localName;
-      if(!['svg','g','text','path','polygon','polyline','line','rect'].includes(tag))return;
+      if(!['svg','g','text','path','polygon','polyline','line','rect','circle','ellipse'].includes(tag))return;
       const style={...parentStyle};
       for(const key of inherited)if(node.hasAttribute(key))style[key]=node.getAttribute(key);
       const n=key=>parseFloat(node.getAttribute(key))||0;
       const m=matrixFor(node.getAttribute('transform'));
+      const clipMatch=/^url\(\s*['"]?#([^'")\s]+)['"]?\s*\)$/.exec(node.getAttribute('clip-path') || '');
+      const clipRect=clipMatch && clips.get(clipMatch[1])?.firstElementChild;
+      if(clipRect)m.push(rectPath(...['x','y','width','height','rx','ry'].map(k=>parseFloat(clipRect.getAttribute(k))||0)),'W n');
       if(tag==='svg'||tag==='g'){
         if(m.length)commands.push('q',...m);
         for(const child of node.children)visit(child,style);
@@ -1860,6 +2839,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         commands.push(stroke+' RG',num(parseFloat(style['stroke-width']||1))+' w',
           ({round:1,square:2}[style['stroke-linecap']]||0)+' J',
           ({round:1,bevel:2}[style['stroke-linejoin']]||0)+' j');
+        if(style['stroke-dasharray']&&style['stroke-dasharray']!=='none')commands.push('['+numbers(style['stroke-dasharray']).map(num).join(' ')+'] '+num(parseFloat(style['stroke-dashoffset'])||0)+' d');
       }
       const even=style['fill-rule']==='evenodd'?'*':'';
       const paint=fill&&stroke?'B'+even:fill?'f'+even:stroke?'S':'n';
@@ -1874,6 +2854,9 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
           commands.push('q',path,'W n',[rw,0,0,rh,x,y].map(num).join(' ')+' cm','/'+name+' sh','Q');
           if(stroke)commands.push(path,'S');
         }else commands.push(path,paint);
+      }else if(tag==='circle'||tag==='ellipse'){
+        const cx=n('cx'),cy=n('cy'),rx=tag==='circle'?n('r'):n('rx'),ry=tag==='circle'?n('r'):n('ry');
+        if(rx>0&&ry>0)commands.push(rectPath(cx-rx,cy-ry,2*rx,2*ry,rx,ry),paint);
       }else if(tag==='line'){
         commands.push(and(n('x1'),n('y1'))+' m',and(n('x2'),n('y2'))+' l',paint);
       }else{
@@ -1910,6 +2893,54 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     return svg;
   }
 
+  // Advanced SVG features are delegated to the browser's native SVG-to-print
+  // renderer, preserving clipping, styled lettering, transparency and gradients.
+  function needsPrint(input) {
+    const pages=Array.isArray(input)?input:[input];
+    return pages.some(page=>{
+      const svg=getSVG(page), scene=svg.querySelector('[data-custom-template]');
+      if(!scene)return false;
+      for(const el of svg.querySelectorAll('[data-custom-template] *')){
+        const tag=el.localName;
+        if(['radialGradient','pattern','mask','image','use','tspan','marker','filter','style','symbol','svg'].includes(tag))return true;
+        if(tag==='linearGradient'&&(el.getAttribute('gradientUnits')==='userSpaceOnUse'||el.hasAttribute('gradientTransform')||el.hasAttribute('href')||el.hasAttribute('spreadMethod')))return true;
+        if(tag==='clipPath'&&(el.childElementCount!==1||el.firstElementChild.localName!=='rect'||el.firstElementChild.hasAttribute('transform')||el.getAttribute('clipPathUnits')==='objectBoundingBox'||el.hasAttribute('transform')))return true;
+        if(tag==='text'&&(el.hasAttribute('font-style')||el.hasAttribute('font-family')||el.hasAttribute('dy')||el.hasAttribute('dx')))return true;
+        if(el.hasAttribute('style')||el.hasAttribute('vector-effect')||el.hasAttribute('display')||el.hasAttribute('visibility')||el.hasAttribute('stroke-opacity')||el.hasAttribute('fill-opacity')||el.hasAttribute('opacity')||el.hasAttribute('stop-opacity')||el.hasAttribute('mask')||el.hasAttribute('filter'))return true;
+        if(tag!=='rect'&&/url\(/.test(el.getAttribute('fill')||''))return true;
+        if(/url\(/.test(el.getAttribute('stroke')||''))return true;
+        for(const attr of el.attributes){
+          if(['fill','stroke','stop-color'].includes(attr.name)&&/(rgba|hsla|#[0-9a-f]{4}(?![0-9a-f])|#[0-9a-f]{8}(?![0-9a-f]))/i.test(attr.value))return true;
+          if(['x','y','width','height','rx','ry','cx','cy','r','font-size','stroke-width'].includes(attr.name)&&/(%|[a-z]{2,})$/i.test(attr.value))return true;
+        }
+        // An arc may pack both one-digit flags and a coordinate into one token.
+        // The browser handles that form directly.
+        if(tag==='path' && /[aA][^a-zA-Z]*[ ,]([01][01])[-.0-9]/.test(el.getAttribute('d')||''))return true;
+      }
+      return false;
+    });
+  }
+
+  async function print(input) {
+    const svgs=(Array.isArray(input)?input:[input]).map(getSVG);
+    const frame=document.createElement('iframe');
+    frame.title='PDF 打印预览';
+    Object.assign(frame.style,{position:'fixed',left:'-10000px',top:'0',width:'1000px',height:'800px',border:'none'});
+    document.body.append(frame);
+    const doc=frame.contentDocument,win=frame.contentWindow;
+    doc.title=svgs[0].querySelector('title')?.textContent||'eFP';
+    const css=['html,body,section{margin:0;padding:0} section{break-after:page} section:last-child{break-after:auto} svg{display:block} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}'];
+    svgs.forEach((svg,i)=>{
+      const w=pt(svg.getAttribute('width')),h=pt(svg.getAttribute('height')),id='efppage'+i;
+      css.push('@page '+id+' { size: '+num(w)+'pt '+num(h)+'pt; margin: 0; }');
+      const page=doc.createElement('section');page.style.page=id;page.append(doc.importNode(svg,true));doc.body.append(page);
+    });
+    const style=doc.createElement('style');style.textContent=css.join('\n');doc.head.append(style);
+    win.addEventListener('afterprint',()=>setTimeout(()=>frame.remove(),1000),{once:true});
+    await doc.fonts.ready;await new Promise(resolve=>win.requestAnimationFrame(()=>win.requestAnimationFrame(resolve)));
+    win.focus();win.print();
+  }
+
   async function encode(input) {
     const pages=Array.isArray(input)?input:[input];
     if(!pages.length)throw Error('PDF 没有可导出的页面。');
@@ -1927,7 +2958,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     pdf.objects[catalog]='<< /Type /Catalog /Pages '+ref(tree)+' >>';
     return pdf.finish(catalog);
   }
-  window.EfpPDF=Object.freeze({encode});
+  window.EfpPDF=Object.freeze({encode,needsPrint,print});
 })();
 
 </script><script>
@@ -2165,11 +3196,11 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     el('columns-field').hidden = single;
     el('plate-columns').disabled = zip || !!view.controller;
     el('output-format').disabled = !!view.controller;
-    el('plate-layout-label').textContent = single ? '当前基因 · 6 个样本' : zip ?
+    el('plate-layout-label').textContent = single ? '当前基因 · '+view.sampleCount+' 个样本' : zip ?
       view.names.length.toLocaleString() + ' 张独立 SVG' : plate.rows.toLocaleString() + ' 行 × ' + Math.min(plate.columns,view.names.length) + ' 列';
     const mm = [mmWidth,mmHeight].map(formatNumber).join(' × ')+' mm';
     const px = [mmWidth,mmHeight].map(v=>Math.round(v*300/25.4).toLocaleString('zh-CN')).join(' × ')+' px';
-    el('plate-size-label').textContent = zip ? '180 × 72 mm / 张' : (format==='tif' ? mm+' · '+px : mm);
+    el('plate-size-label').textContent = zip ? '每个基因随模式图尺寸导出' : (format==='tif' ? mm+' · '+px : mm);
     const note = el('preview-note');
     let message = '';
     if (zip) message = 'ZIP 包含每个基因各自的矢量图。';
@@ -2223,7 +3254,13 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
         const stem = single ? session.singleFilename.replace(/\.svg$/i,'') : session.plate.filenameStem;
         let blob;
         if (format==='pdf') {
-          blob = await window.EfpPDF.encode(makePages(session));
+          const pages = makePages(session);
+          if (window.EfpPDF.needsPrint?.(pages)) {
+            await window.EfpPDF.print(pages);
+            if (!ctrl.signal.aborted) status('在打印窗口选择“另存为 PDF”即可保存。');
+            return;
+          }
+          blob = await window.EfpPDF.encode(pages);
         } else if (format==='tif') {
           blob = await window.EfpTIFF.encode(selectedSVG(session), {
             signal:ctrl.signal,
@@ -2297,7 +3334,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   const pageSize = 12;
   const fmt = value => Number.isFinite(value) ? String(Number(value.toPrecision(5))) : 'NA';
   const logValue = value => Number.isFinite(value) ? Math.log1p(value)/Math.LN2 : null;
-  let matrix, geneNames=[], filtered=[], current='', picked=-1, page=0, rawMax=0, palette=defaults.slice(), channels, db;
+  let matrix, geneNames=[], filtered=[], current='', picked=-1, page=0, chosenTemplate=null, activeTemplate=null, palette=defaults.slice(), channels, db;
 
   const storeName='workspace';
   function openStorage() {
@@ -2330,18 +3367,43 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     channels=palette.map(hex=>[1,3,5].map(pos=>parseInt(hex.slice(pos,pos+2),16)));
     document.documentElement.style.setProperty('--palette','linear-gradient(to right,'+palette.join(',')+')');
   }
-  function getColor(value,max){
+  function getColor(value,min,max){
     if(!Number.isFinite(value)) return missingColor;
-    const p=(max>0?Math.max(0,Math.min(1,value/max)):0)*(palette.length-1);
+    const p=window.EFPNormalization.fraction(value,min,max)*(palette.length-1);
     const k=Math.min(Math.floor(p),palette.length-2), f=p-k;
     return '#'+channels[k].map((c,i)=>Math.round(c+(channels[k+1][i]-c)*f).toString(16).padStart(2,'0')).join('');
+  }
+  function refreshTemplate(){
+    const resolved=window.EfpStudioTemplate.resolve(chosenTemplate,matrix.samples);
+    activeTemplate=resolved.template;
+    const isRice=resolved.kind==='rice';
+    $('taxon').hidden=!isRice;
+    $('workspace-title').textContent=isRice?'水稻雌蕊表达图谱':'基因表达图谱';
+    $('template-name').textContent=activeTemplate?.name || '水稻雌蕊.svg';
+    $('reset-template').hidden=isRice && !chosenTemplate;
+    const missing=activeTemplate ? window.EfpTemplate.missing(activeTemplate,matrix.samples) : [];
+    const linked=matrix.samples.length-missing.length;
+    $('mapping-status').textContent=resolved.kind==='grid'?'按样本显示色块，可换成你的 SVG':
+      (missing.length ? '已映射 '+linked+' / '+matrix.samples.length+' 个样本，点击按钮核对' : '已映射全部 '+matrix.samples.length+' 个样本');
+    $('mapping-status').title=missing.length?'未映射：'+missing.join('、'):'';
+  }
+  function editTemplate(starter){
+    window.EfpTemplate.open({
+      template:starter,sampleNames:matrix.samples,
+      onApply:next=>{chosenTemplate=next;save('template',next);refreshTemplate();picked=-1;render();}
+    });
+  }
+  function normalizationNote(c){
+    const target=c.scope==='sample'?'在每个样本内比较不同基因':c.scope==='gene'?'在每个基因内比较不同样本':'在整个矩阵中比较基因和样本';
+    if(c.method==='none') return c.mode==='gene'?'各基因以自身最大值为色标上限，适合看同一基因的样本差异。':'全部基因和样本共用一个色标，可直接对照不同基因的表达量。';
+    const method=c.method==='minmax'?'按最小值和最大值缩放到 0–1':'按均值和总体标准差计算 Z-score，中间色表示 0';
+    return target+'。'+method+'。缺失值不参与计算，组内数值相同时记为 0。';
   }
   function useMatrix(next){
     matrix=next;
     geneNames=next.geneOrder||Object.keys(next.genes);
     current=next===example?'EPFL10':geneNames[0];
-    rawMax=0;
-    for(const g of geneNames) for(const value of next.genes[g]) if(Number.isFinite(value)&&value>rawMax)rawMax=value;
+    refreshTemplate();
     picked=-1;page=0;$('gene-search').value='';
     $('source-label').textContent=matrix.source;$('source-label').title=matrix.source;
     $('dataset-count').textContent=geneNames.length.toLocaleString()+' 个基因 · '+matrix.samples.length+' 个样本';
@@ -2349,23 +3411,23 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     $('reset-demo').hidden=matrix===example;
     $('transform').options[0].textContent='log₂('+matrix.unit+' + 1)';
     $('transform').options[1].textContent='原始 '+matrix.unit;
-    $('raw-header').textContent=matrix.unit;$('log-header').textContent=$('transform').options[0].textContent;
+    $('raw-header').textContent=matrix.unit;
     filterGenes();render();
   }
   function configForGene(gene){
-    const scope=$('scope').value, log=$('transform').value==='log', values=matrix.genes[gene];
-    const transformed=log?values.map(logValue):values;
-    const sampleMax = values.reduce((a,b)=>Number.isFinite(b)?Math.max(a,b):a,0);
-    const rawLimit=scope==='all'?rawMax:sampleMax;
-    return {gene,values,sampleNames:matrix.samples,shapes:example.shapes,transformed,max:log?logValue(rawLimit):rawLimit,
-      log,scope,palette,format:fmt,color:getColor,selectSample,matrixName:matrix.source,unit:matrix.unit};
+    const engine=window.EFPNormalization.prepare(matrix,$('transform').value,$('scope').value);
+    const base=engine.forGene(gene);
+    return {...base,gene,sampleNames:matrix.samples,shapes:example.shapes,
+      template:activeTemplate,templateName:activeTemplate?.name||'Pistil-1.svg',unitLabel:base.scaleLabel,
+      palette,format:fmt,color:value=>getColor(value,base.min,base.max),
+      selectSample,matrixName:matrix.source,unit:matrix.unit};
   }
   function spark(values){
     const svgNS='http://www.w3.org/2000/svg', el=document.createElementNS(svgNS,'svg');
     el.setAttribute('viewBox','0 0 46 17');el.setAttribute('aria-hidden','true');
     const mapped=values.map(logValue), defined=mapped.filter(Number.isFinite);
     if(!defined.length)return el;
-    const lo=Math.min(...defined),hi=Math.max(...defined);
+    const lo=defined.reduce((a,v)=>Math.min(a,v),Infinity),hi=defined.reduce((a,v)=>Math.max(a,v),-Infinity);
     let group=[];
     function draw(){
       if(!group.length)return;
@@ -2374,7 +3436,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     mapped.forEach((v,i)=>{
       if(v===null){draw();return;}
       const y=hi===lo?8.5:15-(v-lo)/(hi-lo)*13;
-      group.push((1+i*8.8).toFixed(1)+','+y.toFixed(2));
+      group.push((1+i*44/Math.max(1,mapped.length-1)).toFixed(1)+','+y.toFixed(2));
     });
     draw();return el;
   }
@@ -2408,7 +3470,7 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     const c=configForGene(current);
     $('gene-title').textContent=current;
     const measured = c.values.filter(Number.isFinite);
-    const maxValue=measured.length?Math.max(...measured):null;
+    const maxValue=measured.length?measured.reduce((a,v)=>Math.max(a,v),-Infinity):null;
     let peak='全部样本未测';
     if(measured.length){
       const peaks=c.sampleNames.filter((_,i)=>c.values[i]===maxValue);
@@ -2416,26 +3478,30 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     }
     $('peak').textContent=peak;
     window.drawPistilFigure(c);
-    $('legend-title').textContent=c.log?'log₂('+c.unit+' + 1)':c.unit;
-    $('legend-scope').textContent=c.scope==='all'?'全矩阵色标':'当前基因色标';
+    $('legend-title').textContent=c.scaleLabel;
+    $('legend-scope').textContent=c.scopeLabel;
+    $('normalization-note').textContent=normalizationNote(c);
+    $('log-header').textContent=c.method==='none' ? c.inputLabel+'（映射）' : c.scaleLabel+'（映射）';
     const ramp=document.querySelector('.scale-ramp');
-    ramp.style.background=c.max>0?'var(--palette)':palette[0];
+    ramp.style.background=c.max>c.min?'var(--palette)':palette[0];
     $('legend-ticks').replaceChildren();
-    for(const fraction of c.max>0?[0,.25,.5,.75,1]:[0]){
-      const tick=document.createElement('span');tick.textContent=String(Number((fraction*c.max).toPrecision(4)));$('legend-ticks').append(tick);
+    for(const fraction of c.max>c.min?[0,.25,.5,.75,1]:[0]){
+      const tick=document.createElement('span');
+      tick.textContent=String(Number((c.min+fraction*(c.max-c.min)).toPrecision(4)));
+      $('legend-ticks').append(tick);
     }
     $('na-key').hidden=measured.length===c.values.length;
     const tbody=$('value-table').tBodies[0];tbody.replaceChildren();
     c.values.forEach((value,i)=>{
       const row=tbody.insertRow();row.dataset.sample=c.sampleNames[i];
-      const name=row.insertCell(), sw=document.createElement('i'), color=getColor(c.transformed[i],c.max);
+      const name=row.insertCell(), sw=document.createElement('i'), color=c.color(c.transformed[i]);
       sw.className='swatch';sw.style.background=color;name.append(sw,document.createTextNode(c.sampleNames[i]));
       row.insertCell().textContent=Number.isFinite(value)?String(value):'NA';
-      const tr=row.insertCell();tr.textContent=fmt(logValue(value));
-      if(Number.isFinite(value))tr.title=String(logValue(value));
+      const tr=row.insertCell();tr.textContent=fmt(c.transformed[i]);
+      if(Number.isFinite(value))tr.title=c.inputLabel+' = '+c.inputValues[i]+' · 映射值 = '+c.transformed[i];
       const cell=row.insertCell();const track=document.createElement('div');track.className='measure';
       if(Number.isFinite(value)){
-        const pct=c.max>0?100*(c.transformed[i]/c.max):0;
+        const pct=100*window.EFPNormalization.fraction(c.transformed[i],c.min,c.max);
         const bar=document.createElement('b');bar.style.width=pct+'%';bar.style.background=color;track.append(bar);track.title=fmt(pct)+'%';
         cell.append(track);
       }else{cell.textContent='—';}
@@ -2454,16 +3520,30 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
     $('next').onclick=()=>{if((page+1)*pageSize<filtered.length){page++;geneList();}};
     for(const id of ['transform','scope'])$(id).onchange=()=>{render();storeSettings();};
     $('palette-btn').onclick=()=>{
-      const max=configForGene(current).max;
+      const {min,max}=configForGene(current);
       window.openPaletteEditor({
-        palette,lowLabel:'0',centerLabel:fmt(max/2),highLabel:fmt(max),
+        palette,lowLabel:fmt(min),centerLabel:fmt(min+(max-min)/2),highLabel:fmt(max),
         onApply:colors=>{updatePalette(colors);render();storeSettings();}
       });
     };
-    $('import-btn').onclick=()=>window.openMatrixImport({sampleNames:matrix.samples,unit:matrix.unit,onApply:next=>{useMatrix(next);save('matrix',next);}});
+    $('import-btn').onclick=()=>{
+      const candidates=new Set(matrix.samples);
+      if (chosenTemplate) for (const region of [...chosenTemplate.regions,...(chosenTemplate.groups||[])]) {
+        if(region.sourceId) candidates.add(region.sourceId);
+        if(region.label) candidates.add(region.label);
+      }
+      window.openMatrixImport({sampleNames:[...candidates],geneNames,unit:matrix.unit,
+        onApply:next=>{useMatrix(next);save('matrix',next);}});
+    };
+    $('template-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate());
+    $('reset-template').onclick=()=>{
+      if(matrix.samples.length===6 && matrix.samples.every(name=>example.samples.includes(name))){
+        chosenTemplate=null;save('template',null);refreshTemplate();picked=-1;render();
+      }else editTemplate(window.EfpStudioTemplate.riceTemplate());
+    };
     $('reset-demo').onclick=()=>{useMatrix(example);save('matrix',null);};
     const openExport = single => window.openExpressionExport({
-      single, current, names:geneNames, configForGene, source:matrix.source
+      single, current, names:geneNames, configForGene, source:matrix.source, sampleCount:matrix.samples.length
     });
     $('export-svg').onclick=()=>openExport(true);
     $('batch-btn').onclick=()=>openExport(false);
@@ -2471,14 +3551,14 @@ window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"
   async function init(){
     let saved,options;
     try{
-      await openStorage();[saved,options]=await Promise.all([read('matrix'),read('options')]);
-      $('storage-status').textContent='数据与配色仅保存在当前浏览器';
+      await openStorage();[saved,options,chosenTemplate]=await Promise.all([read('matrix'),read('options'),read('template')]);
+      $('storage-status').textContent='数据、模式图与配色仅保存在当前浏览器';
     }catch{$('storage-status').textContent='数据与配色仅在本次页面中使用';}
     const custom=options?.palette;
     updatePalette(Array.isArray(custom)&&custom.length===5&&custom.every(v=>/^#[a-f0-9]{6}$/i.test(v))?custom:defaults);
     if(['raw','log'].includes(options?.transform))$('transform').value=options.transform;
-    if(['gene','all'].includes(options?.scope))$('scope').value=options.scope;
-    useMatrix(saved&&saved.genes&&saved.samples?.length===6?saved:example);
+    if(Array.from($('scope').options).some(o=>o.value===options?.scope))$('scope').value=options.scope;
+    useMatrix(saved&&saved.genes&&saved.samples?.length>0?saved:example);
     bind();
   }
   init();
