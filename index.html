@@ -1,0 +1,2488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143c32"><title>水稻雌蕊表达图谱 · eFP Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143c32'/%3E%3Cpath d='M7 25Q19 20 24 5M12 21Q6 20 8 13Q13 15 12 21M18 15Q19 9 26 9Q24 15 18 15' fill='none' stroke='%23d0e7bd' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f5f6f1;--white:#fff;--ink:#1d302a;--forest:#214d3e;--deep:#183f34;--muted:#586c62;--line:#dce1d9;--green-bg:#eaf1e8;--palette:linear-gradient(to right,#0571b0,#92c5de,#f7f7f7,#f4a582,#ca0020);color-scheme:light;font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p{margin:0}button,select,input,textarea{font:inherit}button,select{cursor:pointer}button,a,input,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #72a485;outline-offset:3px}button:disabled{opacity:.5;cursor:default}body:has(dialog[open]){overflow:hidden}.frame{width:min(1370px,100%);margin:auto;padding-inline:clamp(18px,4.7vw,72px)}.site-header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{min-height:72px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;font:650 1.35rem/1.2 Inter,Arial,sans-serif;letter-spacing:-.03em}.brand em{font:inherit}.emblem{border-radius:10px;display:grid;place-items:center;background:var(--deep);width:35px;height:35px;color:#daebc2}.emblem svg{width:28px;height:28px}.header-sub{font-size:.85rem;color:var(--muted);padding-left:17px;border-left:1px solid var(--line)}.header-actions,.plot-tools,.dialog-actions{display:flex;align-items:center;gap:10px}.header-actions{margin-left:auto}.btn{padding:9px 15px;border-radius:8px;border:1px solid transparent;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.35;font-weight:600;white-space:nowrap}.btn svg,.fileline svg,.search-box svg,.control-title svg,.emblem svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.btn svg,.fileline svg,.search-box svg,.control-title svg{width:17px;height:17px}.light,.icon-btn{border-color:#cbd5cb;background:#fff;color:var(--forest)}.light:hover,.icon-btn:hover{background:#eff4ee}.dark{background:var(--deep);color:#fff}.dark:hover{background:#2e5e4c}.icon-btn{padding:9px 11px}.overview{padding-block:30px 25px}.taxon{font:16px/1.1 Georgia,serif;color:#5b704e;letter-spacing:.01em;margin-bottom:7px}.overview h1{font-size:clamp(29px,3.2vw,45px);letter-spacing:-.055em;line-height:1.35;font-weight:700}.fileline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.85rem;color:#56675c;margin-top:10px}.fileline .sep{width:3px;height:3px;background:#98a59a;border-radius:50%}#source-label{font-family:ui-monospace,Consolas,monospace;max-width:min(290px,80vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#reset-demo,footer a{border:0;color:var(--forest);text-underline-offset:3px;text-decoration:underline;background:transparent;font-size:.82rem}
+.workspace{display:grid;grid-template-columns:clamp(195px,20vw,256px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #24382e03}.sidebar{padding:19px 13px 15px;position:sticky;top:16px}.sidebar-heading,.data-head,.figure-head,.scale-info,.control-row,.control-row label,.scale-title,.control-title{display:flex;align-items:center}.sidebar-heading,.data-head,.figure-head{justify-content:space-between;gap:12px}.sidebar-heading{padding:0 4px}.sidebar-heading h2,.data-head h2{font-size:1.05rem;font-weight:650}.counter{border:1px solid #d8e2d6;background:#edf3ea;color:#406746;border-radius:100px;font:600 .8rem/1.5 Arial,sans-serif;padding:1px 8px}.search-box{display:flex;align-items:center;margin:15px 2px 12px;background:#f6f8f4;border:1px solid #d9e0d7;border-radius:7px;padding-left:10px;color:#718373}.search-box input{width:100%;min-width:0;padding:8px 7px;background:transparent;border:0;color:var(--ink);font-size:.88rem}.gene-button{position:relative;display:flex;gap:6px;width:100%;align-items:center;justify-content:space-between;border:0;background:transparent;color:#3d5146;padding:8px 12px;font-size:.94rem;font-weight:570;border-radius:6px;min-height:36px;text-align:left}.gene-button>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.gene-button:hover{background:#f3f6f0}.gene-button[aria-pressed=true]{background:#e6f0e5;color:#1f563d;font-weight:750}.gene-button[aria-pressed=true]::before{position:absolute;left:0;content:"";width:3px;height:15px;border-radius:5px;background:#39734b}.gene-button svg{width:46px;height:17px;flex:none}.gene-button polyline{fill:none;stroke:#829885;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}.gene-button[aria-pressed=true] polyline{stroke:#326845}#no-results,#pager{padding:10px 3px;color:var(--muted);font-size:.82rem}#pager{display:flex;align-items:center;justify-content:space-between}#pager button{color:var(--forest);background:#fff;border:1px solid var(--line);padding:4px 6px;border-radius:5px}
+.results{min-width:0}.figure-panel{overflow:hidden}.figure-head{padding:20px 24px 0}.minor{font-size:.8rem;color:var(--muted);margin-bottom:2px}.figure-head h2{font:650 clamp(26px,3vw,40px)/1.18 Inter,Arial,sans-serif;overflow-wrap:anywhere;letter-spacing:-.04em}.plot-tools{flex:none}.plot-tools .btn{font-size:.84rem}.palette-preview{width:24px;height:10px;border-radius:4px;background:var(--palette);border:1px solid #23322b22}#figure-stage{position:relative;isolation:isolate;margin:4px 20px 3px;min-width:0}.scale-info{gap:20px;padding:9px 24px 16px}.scale-title{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:100px}.scale-title b{font-family:Inter,Arial,sans-serif;font-size:.87rem}.scale-title span,#na-key{font-size:.76rem;color:var(--muted)}.ramp-group{width:min(62%,420px);padding-block:5px}.scale-ramp{background:var(--palette);height:8px;border-radius:3px;border:1px solid #122b221f}.ticks{display:flex;justify-content:space-between;font:12px/1.4 ui-monospace,Consolas,monospace;color:#627067;margin-top:4px}#na-key{display:flex;align-items:center;gap:5px}#na-key i,.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid #273a2d36}#na-key i{background:#acb4b1}
+.control-row{background:#f9faf6;flex-wrap:wrap;gap:20px;padding:11px 24px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted)}.control-title{gap:7px;font-weight:600;color:#41574b}.control-row label{gap:8px}.control-row select{background-color:white;border:1px solid #cdd7ce;color:var(--ink);border-radius:6px;font-size:.83rem;padding:5px 24px 5px 8px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' stroke='%23546959' fill='none'/%3E%3C/svg%3E");background-position:right 7px center;background-repeat:no-repeat}.data-panel{margin-top:16px;overflow:hidden}.data-head{padding:14px 22px}.data-head span{color:#576b5f;font-size:.81rem}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 16px;white-space:nowrap}thead{background:#f4f7f2;color:#586b5c;font-size:.8rem}th{font-weight:550}th:first-child,td:first-child{text-align:left;padding-left:23px}th:last-child,td:last-child{padding-right:23px}.profile{text-align:left;width:24%}tbody tr{border-top:1px solid #e9eee8}tbody tr[data-picked=true]{background:#edf4e9}td{font:.85rem/1.4 ui-monospace,Consolas,monospace}td:first-child{font-family:inherit;font-weight:620}.swatch{vertical-align:middle;margin-right:8px}.measure{height:6px;border-radius:4px;background:#edf0ec;position:relative;overflow:hidden}.measure b{height:100%;display:block;border-radius:4px;box-shadow:inset 0 0 0 1px #183a2c2b}
+footer{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#647369;font-size:.78rem;padding:22px 0 30px}[hidden]{display:none!important}
+@media(max-width:900px){.frame{padding-inline:20px}.workspace{grid-template-columns:190px minmax(0,1fr);gap:14px}.control-row{gap:10px;padding-inline:15px}.figure-head,.scale-info{padding-inline:16px}.profile{width:18%}.overview{padding-block:20px}}
+@media(max-width:680px){.frame{padding-inline:13px}.header-inner{min-height:59px;gap:8px}.brand{font-size:1.07rem;gap:6px}.emblem{width:28px;height:28px;border-radius:7px}.emblem svg{width:22px;height:22px}.header-sub{display:none}.header-actions,.plot-tools{gap:5px}.header-actions .btn{padding:7px 8px;font-size:.76rem;gap:4px}.header-actions .btn svg{width:14px}.overview{padding:16px 0}.overview h1{font-size:28px}.taxon{font-size:.84rem}.workspace{display:flex;flex-direction:column;gap:11px}.sidebar,.results{width:100%}.sidebar{position:static;padding:11px}.search-box{margin:7px 0}.gene-button{width:auto;min-height:28px;padding:4px 7px;font-size:.83rem}.gene-button svg{display:none}#gene-list{display:flex;flex-wrap:wrap;gap:2px;max-height:100px;overflow:auto}.figure-head{padding:13px 13px 0}.plot-tools .btn{padding:6px 8px}.figure-head h2{font-size:28px}#figure-stage{margin:3px 3px 0}.scale-info{gap:12px;padding:6px 12px 10px}.scale-title{min-width:88px}.control-title{display:none}.control-row{font-size:.75rem;padding:8px;gap:8px}.control-row label{gap:4px}.control-row select{padding-right:18px;font-size:.76rem}.data-panel{margin-top:11px}.data-head{padding:10px 12px}.data-head span{font-size:.74rem}.fileline{gap:6px;font-size:.78rem}th,td{padding:6px 7px;font-size:.76rem}th:first-child,td:first-child{padding-left:12px}.profile,td:last-child{display:none}.table-scroll td:nth-child(3),.table-scroll th:nth-child(3){padding-right:12px}footer{align-items:flex-start;font-size:.72rem}.btn svg{width:14px}.scale-title b{font-size:.78rem}}
+
+</style><style>
+.mi-dialog{box-sizing:border-box;width:min(668px,calc(100vw - 28px));max-width:none;max-height:min(90vh,860px);margin:auto;padding:0;border:1px solid #cdd8d0;border-radius:16px;color:#203c31;background:#fbfcfa;box-shadow:0 24px 96px #0c201f45;font:14px/1.5 "Inter","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow:auto}
+.mi-dialog::backdrop{background:#0b211e80}
+.mi-dialog [hidden]{display:none!important}
+.mi-dialog *{box-sizing:border-box}
+.mi-dialog h2,.mi-dialog h3,.mi-dialog p{margin:0}
+.mi-dialog h2{font-size:22px;line-height:1.3;letter-spacing:-.04em}
+.mi-dialog h3{font-size:14px;font-weight:650;line-height:1.45}
+.mi-dialog .mi-head,.mi-dialog .mi-actions,.mi-intro,.mi-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mi-dialog .mi-head{padding:20px 24px 16px;border-bottom:1px solid #dae2da}
+.mi-dialog button,.mi-dialog select,.mi-dialog textarea,.mi-dialog input{font:inherit}
+.mi-dialog button,.mi-dialog select{cursor:pointer}
+.mi-close,.mi-link,.mi-tabs button,.mi-actions button{border:0;line-height:1.2}
+.mi-close{width:32px;height:32px;border-radius:50%;background:transparent;color:#50645a;font-size:23px!important}
+.mi-close:hover,.mi-link:hover{background:#edf2ec}
+.mi-body{display:grid;gap:14px;padding:20px 24px}
+.mi-intro{align-items:flex-start;color:#5d6b63;font-size:13px}
+.mi-link{flex:none;background:transparent;color:#286952;padding:4px 6px;font-weight:600!important;border-radius:4px;font-size:13px!important}
+.mi-tabs{display:flex;align-items:center;width:fit-content;gap:2px;background:#e9eee7;border-radius:7px;padding:3px}
+.mi-tabs button{background:transparent;color:#54645b;border-radius:5px;padding:6px 13px;font-size:13px}
+.mi-tabs button[aria-pressed="true"]{background:#fff;color:#183e30;box-shadow:0 1px 3px #102e1c1f}
+.mi-file-label,.mi-paste-label,.mi-unit-label,.mi-map{display:flex;flex-direction:column;align-items:start;gap:5px;font-size:13px;font-weight:650}
+.mi-file-label{display:block}.mi-file-label small{font-size:11px;color:#66776c;font-weight:400;margin-left:7px}
+.mi-file-label input{display:block;max-width:100%;margin-top:6px;font-size:13px;font-weight:400;color:#52655b}
+.mi-file-label input::file-selector-button{font:inherit;cursor:pointer;padding:6px 10px;border:1px solid #cad4cb;background:#fff;color:#244837;border-radius:5px;margin-right:8px}
+.mi-paste{width:100%;resize:vertical;border:1px solid #c4d0c5;border-radius:6px;color:#2b4035;padding:8px 10px;font-weight:400!important;min-height:68px;background:#fff}
+.mi-unit-label{flex-direction:row;align-items:center;gap:10px}
+.mi-dialog select{max-width:100%;border-radius:6px;border:1px solid #cad5cd;background:#fff;color:#223d31;padding:5px 7px;font-weight:400}
+.mi-dialog :is(button,select,input,textarea):focus-visible{outline:2px solid #35705b;outline-offset:2px}
+.mi-map-panel{border-top:1px solid #d9e0d8;padding-top:13px}
+.mi-map-heading{margin-bottom:8px}.mi-map-heading span{font-size:12px;color:#6c796e}
+.mi-maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.mi-map{font-size:12px;gap:2px}.mi-map select{width:100%;font-size:13px}
+.mi-status{font-size:13px;color:#4b6658;overflow-wrap:anywhere}.mi-status:empty{display:none}
+.mi-error{color:#964422}
+.mi-table-wrap{overflow-x:auto;margin-top:5px;border:1px solid #dbe2db;border-radius:6px}
+.mi-dialog table{width:100%;border-collapse:collapse;font-size:12px;color:#384b40;font-variant-numeric:tabular-nums}
+.mi-dialog th,.mi-dialog td{padding:4px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #e7ebe7}
+.mi-dialog th:first-child,.mi-dialog td:first-child{text-align:left}.mi-dialog thead{background:#edf2ec}
+.mi-actions{position:sticky;bottom:0;justify-content:flex-end!important;padding:12px 24px;background:#fbfcfa;border-top:1px solid #d9e0d8}
+.mi-actions button{font-weight:600;min-height:34px;border-radius:6px;padding:6px 15px}
+.mi-cancel{background:#eaf0e9;color:#395344}
+.mi-apply{background:#24563f;color:#fff}.mi-apply:disabled{cursor:default;background:#d5dfd6;color:#718076}
+@media(max-width:500px){.mi-body{padding:14px 15px;gap:12px}.mi-head{padding:13px 15px!important}.mi-actions{padding:10px 15px}.mi-intro{flex-wrap:wrap;gap:4px}.mi-maps{grid-template-columns:repeat(2,minmax(0,1fr))}.mi-dialog h2{font-size:19px}}
+.mi-body,.mi-body>*,.mi-table-wrap{min-width:0}.mi-body{grid-template-columns:minmax(0,1fr)}.mi-table-wrap{max-width:100%}
+
+</style><style>
+dialog.efp-palette {
+  box-sizing: border-box; position: fixed; inset: 0; margin: auto;
+  width: min(554px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 36px);
+  padding: 0; border: 1px solid #d3dcd2; border-radius: 18px; background: #fdfefb; color: #223b31;
+  box-shadow: 0 22px 80px #132d2b40; overflow-y: auto;
+  font: 14px/1.5 Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+.efp-palette::backdrop { background: rgb(20 39 33 / 38%); }
+.efp-palette *, .efp-palette *::before { box-sizing: border-box; }
+.efp-palette button { font: inherit; color: inherit; cursor: pointer; }
+.efp-palette button:disabled { opacity: .48; cursor: not-allowed; }
+.efp-palette button:focus-visible, .efp-palette input:focus-visible { outline: 2px solid #298465; outline-offset: 2px; }
+.efp-palette__head, .efp-palette__body, .efp-palette__footer { padding: 20px 24px; }
+.efp-palette__head, .efp-palette__row-heading, .efp-palette__footer { display: flex; align-items: center; }
+.efp-palette__head { justify-content: space-between; border-bottom: 1px solid #e2e7df; }
+.efp-palette h2 { color: #1a392c; margin: 0; font-size: 21px; letter-spacing: -.025em; font-weight: 650; }
+.efp-palette h3 { color: #263d32; margin: 0 0 9px; font-size: 13px; font-weight: 650; }
+.efp-palette svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.efp-palette__icon-action, .efp-palette__reverse { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 6px; }
+.efp-palette .efp-palette__icon-action { width: 32px; height: 32px; padding: 0; color: #4d6659; }
+.efp-palette__icon-action:hover, .efp-palette__reverse:hover { background: #eaf1e8; }
+.efp-palette__presets { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 21px; }
+.efp-palette__preset { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; background: #fff; border-radius: 7px; border: 1px solid #cfd9ce; }
+.efp-palette__preset:hover { background: #f1f6ef; }
+.efp-palette__preset[aria-pressed="true"] { background: #edf3eb; border-color: #5b8069; }
+.efp-palette__mini-gradient { display: inline-block; width: 31px; height: 10px; border: 1px solid #17362720; border-radius: 3px; }
+.efp-palette__row-heading { justify-content: space-between; margin-bottom: 8px; }
+.efp-palette__row-heading h3 { margin: 0; }
+.efp-palette .efp-palette__reverse { min-height: 28px; font-size: 12px; gap: 4px; padding: 2px 5px; color: #3a5a49; }
+.efp-palette__ramp { height: 22px; border: 1px solid #243d2b24; border-radius: 5px; }
+.efp-palette__ticks { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px; margin: 5px 0 22px; font-size: 12px; color: #526859; }
+.efp-palette__ticks span:nth-child(2) { text-align: center; }
+.efp-palette__ticks span:last-child { text-align: right; }
+.efp-palette__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.efp-palette__item { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.efp-palette__anchor-label { font: inherit; font-size: 11px; color: #5c6d61; }
+.efp-palette input.efp-palette__color { appearance: none; display: block; width: 100%; height: 32px; border: 1px solid #b6c4b6; padding: 2px; background: #fff; border-radius: 6px; cursor: pointer; }
+.efp-palette__color::-moz-color-swatch { border: 0; border-radius: 3px; }
+.efp-palette__color::-webkit-color-swatch-wrapper { padding: 0; }
+.efp-palette__color::-webkit-color-swatch { border: 0; border-radius: 3px; }
+.efp-palette input.efp-palette__hex { width: 100%; min-width: 0; height: 30px; background: #fff; color: #37463e; border: 1px solid #d2dbd0; border-radius: 4px; padding: 0 4px; font: 11px/1 "IBM Plex Mono", Consolas, monospace; text-align: center; }
+.efp-palette input.efp-palette__hex[aria-invalid="true"] { border-color: #ac4837; }
+.efp-palette__error { color: #9f4336; margin: 0; font-size: 12px; }
+.efp-palette__hint { margin: -2px 0 13px; font-size: 12px; color: #51665a; }
+.efp-palette__rgb { font: 11px/1.5 "IBM Plex Mono", Consolas, monospace; color: #51665a; }
+.efp-palette__restore { margin-right: auto; background: transparent; border: 0; color: #405a49; }
+.efp-palette__restore:hover:enabled { background: #edf3eb; }
+.efp-palette__error:empty { display: none; }
+.efp-palette__footer { border-top: 1px solid #e2e7df; justify-content: flex-end; gap: 8px; padding-block: 14px; }
+.efp-palette__footer button { min-height: 36px; padding: 6px 16px; border-radius: 7px; }
+.efp-palette__cancel { background: #fff; border: 1px solid #ccd7cc; }
+.efp-palette .efp-palette__apply { color: #fff; background: #245d48; border: 1px solid #245d48; }
+.efp-palette__apply:hover { background: #174d38; }
+@media (max-width: 470px) {
+  .efp-palette__head, .efp-palette__body, .efp-palette__footer { padding-inline: 14px; }
+  .efp-palette__grid { gap: 4px; }
+  .efp-palette__preset { gap: 4px; font-size: 12px; }
+  .efp-palette__mini-gradient { width: 22px; }
+  .efp-palette input.efp-palette__hex { font-size: 11px; padding: 0 2px; }
+}
+
+</style><style>
+#plate-dialog{width:min(1060px,94vw);max-width:none;max-height:92vh;max-height:92dvh;padding:0;overflow:auto;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 70px #18392c30}
+#plate-dialog::backdrop{background:#10291d66}
+.export-header,.export-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px}
+.export-header{border-bottom:1px solid var(--line)}
+.export-header h2{font-size:1.35rem;line-height:1.45}
+.export-header p,.export-info dt,#preview-note,#plate-status{color:var(--muted);font-size:.87rem}
+.export-header p{margin-top:3px;overflow-wrap:anywhere}
+.export-dismiss{color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:8px;font:24px/1 Arial;width:34px;height:34px;flex:none}
+.export-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(195px,235px);gap:0;align-items:stretch}
+.export-proof{min-width:0;background:#eef1eb;padding:18px;display:grid;align-items:center;justify-items:center}
+#plate-preview{width:100%;min-height:130px;max-height:58vh;overflow:auto;display:grid;justify-items:center}
+#plate-preview svg{display:block;width:100%;height:auto;max-height:56vh;background:white;box-shadow:0 1px 7px #11291c18}
+.export-settings{padding:22px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px;min-width:0}
+.export-settings label{display:block;font-size:.91rem;font-weight:650;margin-bottom:6px}
+.export-settings select{width:100%;height:38px;border:1px solid #cbd5cb;border-radius:7px;background-color:white;color:var(--ink);font-size:.9rem;padding:4px 28px 4px 9px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='m1 1 4 4 4-4' stroke='%23546959' fill='none'/%3E%3C/svg%3E");background-position:right 9px center;background-repeat:no-repeat}
+.export-info{border-top:1px solid var(--line);padding-top:14px;margin:0}
+.export-info dd{margin:3px 0 10px;font:600 .91rem/1.45 Inter,"Microsoft YaHei",sans-serif}
+#preview-note{line-height:1.55}
+.export-bottom{border-top:1px solid var(--line);min-height:66px}
+#plate-save{margin-left:auto}
+#plate-status{overflow-wrap:anywhere}
+#plate-status[data-error=true]{color:#9b362d}
+@media(max-width:680px){
+ #plate-dialog{width:96vw}.export-header,.export-bottom{padding:12px 14px}.export-layout{grid-template-columns:1fr}.export-proof{padding:9px}
+ #plate-preview{max-height:42dvh}#plate-preview svg{max-height:41dvh}.export-settings{padding:12px 14px;border-left:none;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .export-info{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;padding-top:5px;border:0;grid-column:1 / -1}.export-info dd{margin:0 7px 0 0}#preview-note{grid-column:1 / -1}.export-settings:has(#columns-field[hidden])>div:nth-child(2){grid-column:1 / -1}
+}
+
+#plate-preview.long-proof svg{max-height:none}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="leaf" viewBox="0 0 32 32"><path d="M6 27C13 23 20 14 24 4M12 22C7 22 6 19 6 15c4 1 7 3 6 7Zm5-7c-4 0-6-3-5-7 4 1 6 4 5 7Zm1 0c1-4 4-6 8-6-1 4-4 7-8 6Z"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v5h16v-5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.2 5.2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol>
+<symbol id="adjust" viewBox="0 0 24 24"><path d="M3 6h7m5 0h6M3 12h11m5 0h2M3 18h3m5 0h10"/><circle cx="12" cy="6" r="2.1"/><circle cx="16" cy="12" r="2.1"/><circle cx="8" cy="18" r="2.1"/></symbol>
+</svg>
+<header class="site-header"><div class="frame header-inner">
+  <div class="brand"><span class="emblem"><svg aria-hidden="true"><use href="#leaf"/></svg></span><span>eFP <em>Studio</em></span></div><span class="header-sub">植物表达图谱</span>
+  <div class="header-actions"><button id="import-btn" class="btn light"><svg><use href="#upload"/></svg>更换矩阵</button><button id="batch-btn" class="btn dark"><svg><use href="#stack"/></svg>全部基因组图</button></div>
+</div></header>
+<main class="frame">
+<section class="overview"><div><p class="taxon"><i>Oryza sativa</i> L.</p><h1>水稻雌蕊表达图谱</h1>
+<div class="fileline"><svg><use href="#grid"/></svg><span id="source-label"></span><span class="sep"></span><span id="dataset-count"></span><span class="sep"></span><span id="dataset-unit"></span><button id="reset-demo" hidden>恢复示例</button></div>
+</div></section>
+<div class="workspace">
+<aside class="sidebar panel"><div class="sidebar-heading"><h2>基因目录</h2><span id="gene-count" class="counter"></span></div>
+<label class="search-box"><svg><use href="#search"/></svg><input id="gene-search" type="search" placeholder="搜索基因名称" aria-label="搜索基因名称" spellcheck="false" autocomplete="off"></label>
+<div id="gene-list" aria-label="可选基因"></div><p id="no-results" hidden>没有匹配的基因</p>
+<div id="pager" hidden><button id="prev" aria-label="上一页">上一页</button><span id="page-num"></span><button id="next" aria-label="下一页">下一页</button></div></aside>
+<section class="results" aria-label="表达图与数值">
+<section class="panel figure-panel">
+ <div class="figure-head"><div><p class="minor">当前基因</p><h2 id="gene-title" aria-live="polite"></h2></div>
+ <div class="plot-tools"><button id="palette-btn" class="btn light"><span class="palette-preview" aria-hidden="true"></span>更改配色</button><button id="export-svg" class="btn icon-btn" title="导出当前基因" aria-label="导出当前基因"><svg><use href="#download"/></svg></button></div></div>
+ <div id="figure-stage"></div>
+ <div class="scale-info"><div class="scale-title"><b id="legend-title"></b><span id="legend-scope"></span></div><div class="ramp-group"><div class="scale-ramp"></div><div class="ticks" id="legend-ticks"></div></div><span id="na-key" hidden><i></i>未测</span></div>
+ <div class="control-row"><span class="control-title"><svg><use href="#adjust"/></svg>显示设置</span><label>映射值<select id="transform"><option value="log">log₂(FPKM + 1)</option><option value="raw">原始 FPKM</option></select></label><label>色标范围<select id="scope"><option value="all">全部基因共用</option><option value="gene">当前基因</option></select></label></div>
+</section>
+<section class="panel data-panel"><div class="data-head"><h2>样本表达值</h2><span id="peak"></span></div>
+<div class="table-scroll"><table id="value-table"><thead><tr><th scope="col">样本</th><th id="raw-header" scope="col">FPKM</th><th id="log-header" scope="col">log₂(FPKM + 1)</th><th class="profile" scope="col">色标位置</th></tr></thead><tbody></tbody></table></div></section>
+</section></div>
+<footer><span id="storage-status">矩阵在当前浏览器内处理</span></footer>
+</main>
+<dialog id="plate-dialog" aria-labelledby="plate-title">
+<div class="export-header"><div><h2 id="plate-title">全部基因组图</h2><p id="plate-description"></p></div><button type="button" id="plate-close" aria-label="关闭导出窗口" class="export-dismiss">×</button></div>
+<div class="export-layout">
+  <section class="export-proof" aria-label="图片预览"><div id="plate-preview"></div></section>
+  <div class="export-settings">
+    <div id="columns-field"><label for="plate-columns">每行基因数</label><select id="plate-columns"><option value="1">1 个</option><option value="2">2 个</option><option value="3">3 个</option><option value="4" selected>4 个</option><option value="5">5 个</option><option value="6">6 个</option></select></div>
+    <div><label for="output-format">文件格式</label><select id="output-format"><option value="svg">SVG · 可编辑矢量图</option><option value="pdf">PDF · 矢量图</option><option value="tif">TIFF / TIF · 300 dpi</option><option value="zip">ZIP · 每个基因单独 SVG</option></select></div>
+    <dl class="export-info"><dt>版面</dt><dd id="plate-layout-label"></dd><dt>成图尺寸</dt><dd id="plate-size-label"></dd></dl>
+    <p id="preview-note" hidden></p>
+  </div>
+</div>
+<div class="export-bottom"><span id="plate-status" role="status" aria-live="polite"></span><button id="plate-save" class="btn dark"><svg aria-hidden="true"><use href="#download"/></svg><span>下载组图</span></button></div>
+</dialog>
+<noscript>启用 JavaScript 后即可导入矩阵、切换基因和导出图片。</noscript>
+<script>
+window.EFP_EXAMPLE = {"samples":["Ov1","Ov2","Ov3","Ov4","Ov5","Ov6"],"genes":{"EPF1":[1.0,0.373712312,1.693490625,1.347233577,0.407065634,0.51524601],"EPF2":[0.264865774,0.028099079,0.188591078,0.26425451,0.04259024,0.059954007],"EPFL1":[3.706352248,1.844632387,1.819236788,3.324951585,3.182145935,3.819366416],"EPFL2":[2.276262069,1.189207115,0.757858283,0.777366405,2.422785474,1.301341855],"EPFL3":[23.10286713,0.649169294,1.420763739,2.0139111,1.565546833,1.515716567],"EPFL4":[0.25348987,0.125869444,0.142925311,0.180908655,0.130609644,0.079292781],"EPFL5":[9.210843842,2.560927954,1.00695555,1.51221856,5.13370359,4.458834546],"EPFL6":[4.510643708,2.525670902,1.914100614,3.271608234,4.228072162,2.975915028],"EPFL7":[0.145591698,0.002595089,0.004324253,0.006434305,0.008069342,0.01072162],"EPFL8":[43.91575393,5.869889452,4.778860541,5.842827378,14.52030649,11.28759846],"EPFL9":[24.4766351,0.454809197,0.641712949,0.886791389,0.013415085,0.016824025],"EPFL10":[176.0693527,3.506422885,4.993322196,8.495310432,12.81711804,14.92852786]},"shapes":[{"tag":"polygon","geom":"81.6,112.1 80.8,112.5 80.6,113.3 80.1,113.8 79.7,114.3 79.5,114.9 78.9,115.4 78.8,115.9 78.9,116.3   78.9,116.7 78.8,117 78.4,117.8 78.3,118.1 78.4,119.1 78.4,119.6 78.3,120.1 78.3,121.2 78,122.1 78.1,122.8 78.2,123.6   78.3,124.7 78.2,125.4 78.2,126.5 78.3,127.5 78.2,128.7 78.1,129.4 77.8,130.4 77.6,131.3 77.2,132.2 76.9,133.2 76.4,133.9   75.8,134.8 75.4,135.6 75.5,137.1 75.2,139 75.5,140.4 75.5,141.8 75.7,143 75.7,143.6 75.9,144.3 75.8,144.9 76,145.4 76.1,146.1   76.4,146.9 77.4,147.4 78,147.1 79.2,147.4 80.2,147.5 81.8,148.1 82.7,148 83.6,148.3 84.5,148.5 85.6,148.5 86.3,148.6 88,148.1   89.3,148.4 89.9,148.2 89.9,147.3 90.8,147 91.3,146 91.2,144.9 90.8,143.6 90.8,142.7 90.8,141.7 91.3,140.8 91,140.1 91,139   90.9,138 91.2,136.8 90.7,135.9 90.6,134.9 90.1,133.9 89.7,133.4 88.9,133.1 88.5,132.3 88.1,131.8 88.3,130.8 88.7,129.9   88.4,129.2 88.4,127.7 88.6,127 88.3,126.6 88.1,126.2 88.7,125.1 88.4,124.9 88.1,124.5 88,123.9 88.2,123.1 88.1,122.3   87.8,121.3 87.8,120.5 87.8,119.5 87.2,118.7 87.1,117.4 86.8,116.5 86.5,115.6 86,115.4 85.5,115 85,115 84.6,115.4 84.4,115.9   85,116.1 84.4,116.4 84.4,116.8 84.6,117.3 84.1,117.3 84.6,117.6 84.5,118.1 84.8,118.8 84.5,119.5 84.6,120 84.4,120.6   84.8,121.4 85.1,121.9 84.9,122.6 85.3,123.1 85.3,124.4 85.1,125.4 84.9,126.2 84.8,127 83.7,126.4 82.8,126.1 81.9,125.7   82.1,124.3 81.7,123.4 81.8,123 82,122 81.5,120.9 81.8,120 81.8,118.7 81.8,117.7 81.7,116.9 82.1,116.1 82.2,115.6 82.3,115   82.3,114.8 82.6,114 82.1,113.4 82.8,113.1 82.3,112.5 ","center":83.25,"sample":"Ov1"},{"tag":"path","geom":"M137.4,106.6l0.2-0.7l0.6-0.3l0.6-0.7l-0.3-0.9l-0.4-0.3l0.5-0.8l0.3-1.1l-0.4-0.8l0.3-1l-0.8-0.2l-0.6-0.4  l-0.6,0l-0.2,0.9l-0.1,0.5l-0.1,0.4l-0.8-0.1l-0.2,0.8l0.1,1l-0.6,0.7l0.1,0.3l-0.4,0.5l0.1,0.8l-0.5,0.7l-0.3,1.1l-0.5,0.6l-0.3,1  l0.6,0.6l-0.1,0.4l-1,0.9l0.2,0.9l0.4,0.6l0.2,1.1c0,0-0.4,0.9-0.4,1c-0.1,0.1,0.3,0.9,0.3,0.9l-0.2,0.9l0.1,0.9l-0.1,0.3l0,1.2  l-0.4,0.2l0.5,0.5l0.2,0.7l-0.4,1l0.2,1l0.2,0.4l0,1.4l0.1,0.9l-0.2,0.8l-0.6,0.3l-0.6,0.7l-0.3,0.6l-0.5,0.9l-0.4,0.6l0,0.9  l-0.4,1.3l-0.1,0.8l-0.4,1.4l-0.2,1.1l-0.2,1.2l-0.6,0.4l-0.1,1l-0.2,0.9l-0.6,1.2l0.1,0.7l-0.2,0.9l0,0.6l-0.2,0.9l-0.4,1.2  l0.1,0.6l0.3,0.8l-0.2,0.6l1.6,0l0.6,0.4l1,0.4l0.5,0.1l1,0l0.6,0.5l1.3,0.4l2.9,0.8l2.7-0.5c0.1,0.5,1.8-0.2,2-0.3  c0.8-0.3,1.4-1.1,1.9-0.3s0.4-0.2,1.1-0.2c0.8,0,1.8-0.3,1.8-0.3l-0.3-1.1l0.5-0.6l-0.1-1.7l0.1-1.2l0.2-1.2l-0.2-1.1l-0.1-1.1  l0.3-1.2l-0.3-0.7l0.3-1.8l-0.5-0.4l-0.4-1.5l0-1.6l-0.4-0.9l0.1-0.9l-0.6-0.7l-0.2-1l-0.1-1.2l-0.1-1.1l-0.1-1.3l0.6-1.3l0.3-1.1  l-0.1-1.1l0.3-0.8l-0.5-0.3l0.2-1l-0.1-1.2l-0.1-0.6l0.2-1.3l0.2-0.7l-0.2-0.5l0.1-1.2l0-0.8l0.4-0.9l-0.6-0.1l-0.1-0.9l-0.2-0.8  l0.2-0.7l0-1l-0.4-0.3l-0.4-0.9l0.2-0.9l-0.5-0.6l0.1-0.9l-0.6-1.1l-0.4-0.5l-0.6-0.8l-0.7,0.7l-0.6,0.4l-0.5-0.1l-0.1,0.5l-0.4,0.5  l0.7,0.7l-0.3,0.6l-0.2,0.5l0.1,1l0.7,0.4l-0.6,0.8l0.7,0.1l0.3,0.8l-0.2,0.9l-0.4,0.5l0.1,0.8l0.5,0.8l-0.3,1.1l0.1,1.1l0.2,1  l-0.4,0.6l-0.5,0.5l-0.2,0.7l-0.4,0.6l0.2,0.6l-0.5,0.5l-0.8,0.2l-0.8-0.4l-0.4-1l0.3-0.9l-0.1-0.7l0-0.8l0-1.1l-0.2-0.9l-0.3-0.7  l0.5-0.6l0.3-1l-0.5-0.7l-0.2-0.8l0.4-0.9l-0.5-0.8L137.4,106.6z","center":137.2,"sample":"Ov2"},{"tag":"polyline","geom":"197.2,115 196.4,115 195.7,114.5 196,114.1 196.1,112.9 195.7,112.3 195.1,111.5 195.1,110.9   195.6,110.1 195.1,109.4 195.1,108.9 194.6,108.2 195.2,107.4 194.6,106.5 194.6,105.7 194.2,104.6 194.2,103.5 194.2,102.4   194.6,101.2 194.2,100.4 193.6,99.4 193.6,98.2 193,97.4 192.4,95.6 191.4,94.5 191.4,93.5 190.8,93.2 190.8,92 190.2,91.5   190.2,90.6 189.2,90.6 188.5,90.6 187.4,90.6 187.4,91.4 186.8,92.1 186.3,93 186.6,93.9 187.9,94.2 188.4,94.5 188.6,95.4   187.5,95.2 187.4,95.7 187.8,96.4 188.4,97.4 188.4,98 188.3,98.9 188.1,99.5 187.6,100.5 188.5,100.2 188.6,100.8 188.5,101.7   188.8,102.5 189.2,102.8 189.2,104.1 189.8,105.5 190,106.1 190,108.1 189.8,109.8 190.1,110.8 190.1,112 190.1,113.4 190.1,114.1   189.9,115 190.1,115.7 190.2,116.7 190.5,117.7 190.9,119.3 191.2,120.7 191.4,121.9 191.8,123.3 191.3,124.4 191.3,125.5   190.9,126.5 190.8,127.4 190.4,128 189.9,128.9 189.1,130.3 188.8,131.5 188.6,132.5 188.2,133.7 188.1,134.5 188.2,136.1   188.2,136.9 188.6,138.4 188.7,139.8 188.9,140.9 189.1,142.3 189.6,144.3 190.4,146.2 191.1,147.2 191.8,147.9 193.1,148.2   195.9,147.9 198.1,148.2 199.1,147.9 200.7,147.7 202.6,147.5 204.4,146.9 206.4,146.5 207.8,145.8 209,145.4 209.6,143.9   209.6,143.2 209.1,141.3 208.9,139.7 208.9,138.9 208.5,137.7 208.3,136.6 207.9,135.5 208.3,134.7 207.9,133.4 207.6,132.5   207.8,131 207.3,129.8 206.8,128.6 206.5,127.7 206.1,126.9 205.4,126.4 205.2,125.2 205,124.4 204.4,124 204.4,123 204,121.9   204,120.4 204.1,119.4 204,117.5 204.2,116.2 204.1,114.5 204,113.3 203.9,112.2 203.5,112.1 203.4,111.2 203.4,110 203.6,109.2   203.4,108.2 202.9,108 202.6,107.2 202.9,106.4 202.5,105.6 202.1,104.9 202.4,104.2 202.8,103.4 202.4,103.2 201.8,103   202.1,102.4 201.9,101.8 201.1,101.4 201,100.7 201,99.7 200.2,99.3 200,98.5 200.1,97.5 199.7,96.9 199.3,96.3 199.2,95.6   198.6,94.7 198,94.7 197.4,94 197.4,92.9 196.6,92.2 195.2,91.2 194.8,91.7 193.9,91.2 193.4,91.7 193.6,92.5 193.3,93.5   194.3,93.7 194.4,94.4 194.3,95.5 194.3,96.4 194.8,97.1 194.4,97.7 194.4,98.7 195.2,98.9 195.9,99.6 196.3,99.9 197.1,100.8   196.8,101.7 197,102.9 197.1,103.6 197.3,104.7 198.5,104.7 198.8,105.6 198.9,107.2 199.4,108 199.6,109.2 199.6,111 199.4,112.2   199.6,113.3 198.8,114.1 197.5,114.8 ","center":197.95,"sample":"Ov3"},{"tag":"path","geom":"M245,114.4l0.9-0.3l0-0.8l0.5-0.7l0.4-0.8l0-0.7l1.1,0.1l0.4,0.6l0.4,0.5l-0.1,0.9l1.3-0.5l0.1-2.2l0.6-1.5  l0.8-1.4l-0.2-1.3l-0.1-1l1.2-0.7l-0.7-0.8L251,103l1.3-0.5l-1-0.7l0.1-1.3l1.1-0.5l-1-0.9l-0.2-0.7l0.1-1.1l1.3-0.2l-0.6-0.8l0-0.8  l-0.5-0.8l-0.3-1l0.6-1.2l0-0.9l0.7-1.1l0.5-1l-1.1,0l-0.8-1.4l-1.4-0.5l-0.3-1.5l0.4-0.7l-1.1-0.1l0.1-1.2l0.1-1.3l0.4-0.9l0.8,0.4  l1.1,0.2l1.2,0.5l0.4,0.4l-0.1,0.6l1.1,0.1l0.3,0.9l0.6,0.7l0.8,0l0.5,0.6l0.3,1.4l0.9,0.2l0,1.1l0.3,0.9l0.5,0.4l0,0.6l0.2,1.3  l0,0.9l-0.3,0.5l0.8,0.6l0.4,0.8l-0.1,1.5l-0.6,0.2l0.6,0.9l-0.4,1.1l-0.7,0.9l-0.7,0l0.9,0.7l-0.3,1.2l0,0.6l-0.9,0.2l-0.1,1  l-0.3,0.3l-0.3,1.4l-0.4,1l-0.4,1.2l0.2,0.6l0,1l-0.3,1.4l0.2,1.8l-0.4,1.3l-0.1,1.5l0,1.6l0.1,1.3l-0.4,1.5l-0.1,1.1l0.1,1  l-0.1,1.4l0.4,1.5l0.3,1l0.7,1.7l0.6,1l0.7,1.3l0.4,2.2l0.3,1.1l0.5,1.6l0.4,1.3l-0.1,1.6l-0.1,1.6l0,0.9l0.3,2.1l-0.1,1.8l-0.5,0.9  c0.5,2.6-8.3,2-8.3,2l-1-0.5l-1.4,1.1l-2.2-0.1l-2.2-0.1l-2.8-0.5l-0.9-1.9l-0.5-1.9l-0.6-2l-0.4-2.3l0.1-2.2l0.6-2.4l0.3-0.5  l0.3-1.7l0.5-0.8l0.4-1.7l0.2-0.9l0.1-1.4l0.1-1.3l-0.4-1.6l-0.2-1.5l0.1-1.4l-0.6-1.4l-0.1-0.9l-0.6-1.5l0.1-2.1l-0.3-1l-0.4-1.7  l0-0.7l0.1-1.1l-0.5-0.9l0.1-1.3l-0.7-1.3l0.5-0.8l0.1-1.4l-0.4-0.9l0.4-1l-1.1-1.1l-0.6-0.8l-0.5-1l-1.1-2l-0.9-1.2l-1-0.6l0.1-1.8  l-0.3-0.9l-0.7-0.5l-0.8-1.5l-1.5-1l0.1-1.4l-1.2-0.4l0.1-0.9l1.2-0.8l0.8,0l0.5,0.6l0.1,0.5l0.6,0l0.4-0.7l0.6,0.3l0.9-0.1l0.3,0.6  l-0.4,0.9l0.4,0.2l1.1-0.1l0.5,0.6l0.6-0.2l0.9,1v1.2l0.4-0.2l0.6,0.9l0.8,0.9l0.2,1.1l0.5,0.6l0.8,0.4l0.8,0l0,0.7l-0.3,1.7  l1.2,1.4l0,1.3l-0.2,1.8l-0.8,0.5l0.6,1.2l0.2,1l0.5,0.7l0.4,0.9l-0.2,1l1,0l0.5,1.3l-0.1,1.1l0.7,1.5l0.4,0.6l0.2,1.3L245,114.4z","center":243.85,"sample":"Ov4"},{"tag":"polygon","geom":"304.8,106.1 303.3,105.6 302.8,105.3 302.3,103.7 302.9,102.7 302.3,101.4 301.6,100.3 301.6,98.5   300.3,97.3 300.3,95.6 300.6,94.4 299.7,92.9 298.8,91.9 299.4,91.3 300,90.8 299.5,90.1 298.8,90.1 298.8,89.1 300.1,89.1   300.8,89.1 300.4,88.1 300.8,87.2 300.3,86.5 299.8,86.5 298.8,85 299.8,84.6 300.6,84.6 301.8,84.3 301.2,83.4 300.7,82.9   301.1,82 301.4,81.5 300.8,80.9 301.1,79.7 300.7,79.3 300.9,78.5 301.3,77.5 301.2,76.5 301.8,75.6 301.1,74.2 301.1,73.1   300.4,72.6 300.1,71.7 299.1,71 298.1,70.5 297.6,70.5 297.6,71.6 297.2,72 297.2,72.5 297.7,72.7 296.8,74 296.8,75 297.1,75.6   296.3,76.4 295.6,76.5 295.6,77.4 295.1,78.5 295.6,79.3 294.7,80.1 294,80.6 294,81.8 294,82.8 294.3,83.8 294,84.3 293.6,85.2   292.9,85.2 292.9,86.3 293.4,86.9 292.9,87.8 292.9,89 292.5,90 292.9,90.7 293.7,91.4 293.5,93.3 294.2,93.1 294.7,94.1   294.1,94.8 294.8,95.6 295.6,95.3 295.1,96 295.1,97.2 295.7,97.7 295.4,98.4 295.5,99.2 296.1,99.4 296.5,100.8 296.6,102.1   297.2,104 297.4,105 297.6,106.4 297.9,107.3 298,108.4 298.2,109.6 298.2,111.1 298.3,112.4 298.3,114.6 298.7,115.4 298.7,116.6   298.2,117.8 298.1,118.8 298.1,119.7 297.6,120.6 296.9,121.8 296.3,122.5 295.4,124 294.6,125.3 294.1,126.5 293.3,128.5   293.3,130 292.9,131.3 293.2,133.5 292.9,135.1 293.4,137.6 293.1,139.8 293.6,142.2 293.3,143.6 293.8,145.7 295,146.6   294.5,147.2 296.2,147.5 297.4,147.1 299.2,147 299.9,146.3 300.9,146.3 303.6,146.4 305.4,146.3 307.4,146 309.2,145.6   310.5,146.1 312.8,145.9 314,145 315.3,144.9 315.9,144.5 316.8,144 316.4,142 316.4,140.8 316.1,139.1 315.5,137.5 315.6,136   315.9,133.7 316,131.7 316.1,130.6 315.7,129.3 315.5,127.5 314.9,125.8 314.8,123.9 314,122.9 313.4,121 313.1,120 312.8,118.8   312.8,116.5 312.9,115.3 312.9,113.1 313.2,111.4 313.1,109.8 313.3,108.4 313.9,107.1 314,105.5 313.9,103.9 314.6,102.9   314.8,101 314.8,99.1 314.9,97.3 315.3,95.8 314.9,94.5 315.8,93.2 316.2,92.4 316.8,90.8 316,89.3 316.8,88.5 316,87.8 315.9,87.1   316.1,86 316,84.6 315.4,84 314.6,84 314.2,82.8 313.6,82 313.2,81.2 312.1,81 312,80.1 311.7,79.5 311.2,79.5 310.5,79.1 310,78.5   309,77.6 308.1,76.9 307.4,77 306.4,77 305.8,76.3 304.2,75.3 303.1,74.5 302.9,75.3 302.5,76.3 302.4,77.3 303.2,78.8 303.4,80.1   303.9,80.9 304.2,82.3 305.6,82.2 305.4,83.5 306.2,84.1 307.4,84.1 307.4,85.1 307.3,86.5 306.8,87.3 307.8,88.1 308.4,88.8   308.5,89.5 308.1,90.7 309.5,91.1 309,92.1 309.6,93.1 309.6,93.4 309.4,94 308.6,95.1 308.6,96 308.8,97.4 308.9,98.6 308.3,99.7   308.7,101.1 307.9,101.6 307.8,102.9 307.1,103.4 307.1,104.1 307.1,105.3 305.6,105.3 ","center":304.65,"sample":"Ov5"},{"tag":"polygon","geom":"374.2,104.6 373.5,103.6 372.7,102.4 372.7,100.4 372.7,97.7 372.1,95.1 372.1,93.1 371.7,90   370.7,88.5 370.7,87 371.4,85.8 372.1,84.7 371.7,83.5 371.2,82.7 372.4,82 372.4,80.9 371.5,80.2 371.8,78.4 371.8,76.7   370.7,75.3 371.4,74.1 370.1,72.8 370.1,71.4 368.9,70.1 367.8,70.8 367.8,67.8 367.8,66.5 366.7,65.2 366.7,64 365.2,61.8   364.4,61.8 362.7,60.9 363.3,59.8 362.3,58.9 362.3,57.3 360.7,56.5 360.1,55.1 359.2,54.2 357.7,53.6 356.8,53 355.3,53.4   355.3,55 354.3,54.7 353.4,55.7 353.4,56.3 354.2,57.2 353.4,58.7 353.4,59.9 354.2,60.7 354.5,62.3 353.9,63.7 354.2,64.6   354.3,65.6 355.2,66.4 354.8,68.4 355.8,69.3 356.2,70.7 356.9,72.2 357.7,72.5 357.9,74 359.4,74.1 359.8,76 360.3,77.7   361.6,78.8 362.5,80.4 363.4,80.5 364.4,81.5 364.4,83.1 365.2,85.2 365.7,86.7 366.3,87.6 366.3,89.1 366.2,91.3 366.1,93.6   366.1,96.1 365.8,98.7 365.9,100.3 365.9,102.5 365.8,104.6 365.8,106.7 366.1,107.5 366.1,109.4 366.2,111.1 366.2,112.5   366.2,114.8 365.8,118 365.3,119.7 364.5,120.8 363.8,122.6 362.8,124.3 362.8,125.7 362.2,127.8 362.2,129.1 362.1,130.8   362.2,132.9 362.4,135.2 362.1,137.1 362.4,138.9 362.7,141 362.2,143.5 361.9,145.2 361.6,146.4 361.6,147.7 362.7,147.7   365.2,148.1 367,147.7 368.8,147.4 371.5,147.4 373.2,147 375.9,146.9 378.3,147.3 380.2,146.9 381.6,147.2 383.4,147.2   385.2,146.8 386.3,146.6 387.2,145.7 387.2,144.8 386.8,144.3 385.8,142.7 385.3,141.2 385.2,139.1 385.5,137.6 385.9,135.7   385.8,133.3 385.8,131.2 385.3,129.6 384.8,128.1 384,125.9 383.2,124 381.9,121.7 381.2,120.3 380.9,119.1 380.2,118 380.2,116.3   380.2,114.9 380.2,113.7 380.2,112 380.4,110.2 380.3,108.8 380.8,107.1 381,105.4 380.9,104 381,101.7 381.2,100.5 381.2,98.2   381.4,95.7 381.2,93.9 381.7,90.9 380.8,89 381.2,87.5 381.3,86.6 382.2,85 383.2,83.3 384,81.7 384.6,81.1 384.4,79.9 383.9,79.2   384.4,77.8 385.2,77 385.3,75.4 385,74.7 385.3,73.3 384,73.7 384.2,72.7 384.7,71.2 385.1,70.4 385.5,69.2 384.7,69 383.8,69.1   384.2,67.5 384.8,66.3 384.9,65 384.1,65.5 383.2,66 383.1,65.2 382.1,63.7 382.7,62.5 382.1,61.2 381.9,59.7 381.2,58.6   380.3,58.8 379.3,58.2 379.5,56.8 378.1,55.5 378.2,54.7 376.3,54.1 373.8,53 372.5,53.9 372.9,55.4 373.9,56.2 372.5,56.7   373.2,57 373.7,57.7 372.7,58.6 371.6,58.5 370.8,59.6 370.7,60.7 370.7,61.7 370.7,63 372,63.2 373.1,63.6 371.5,64.4 370.8,65.4   371.1,66.4 371.8,67.2 371.2,68.4 372.1,69.3 373.4,71 373.1,72.6 372.2,73.3 373.6,74 373.2,75.3 372.8,76.9 373.6,77.2   374.6,78.7 373.3,79.8 374,80.6 374.5,81.9 373.9,83.4 375.3,85 375.7,85.9 375.1,87 376,88.6 376,89.5 375.8,92 375.4,94.3   375.5,96.1 375.8,97.3 375.8,99.8 376,101.7 375.9,102.6 375.1,103.5 ","center":370.3,"sample":"Ov6"}],"source":"pistil_exp.txt","unit":"FPKM"};
+
+</script><script>
+(() => {
+  'use strict';
+  const namespace = 'http://www.w3.org/2000/svg';
+  const width = 880;
+  const height = 232;
+  const scale = 1.72;
+  const sampleBaseline = 182;
+  const textFont = 'Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif';
+  const ink = '#293831';
+  let current = null;
+  let interactiveGroups = [];
+
+  function svgNode(tag, attributes = {}, label) {
+    const n = document.createElementNS(namespace, tag);
+    Object.entries(attributes).forEach(([key, value]) => n.setAttribute(key, String(value)));
+    if (label !== undefined) n.textContent = xmlText(label);
+    return n;
+  }
+
+  function specimenPosition(shape, shapes) {
+    // Preserve the original horizontal order/relative gaps while allowing room for sample labels.
+    const start = shapes[0].center;
+    const end = shapes[shapes.length - 1].center;
+    return end === start ? width / 2 : 66 + (shape.center - start) * (width - 132) / (end - start);
+  }
+
+  function transformedLabel(value) {
+    if (!Number.isFinite(value)) return 'NA';
+    if (value === 0) return '0';
+    return Number(value.toPrecision(5)).toString();
+  }
+
+  function legendTick(value) {
+    if (value === 0) return '0';
+    return Number(value.toPrecision(4)).toString();
+  }
+
+  function unit(config) {
+    return config.log ? `log₂(${config.unit} + 1)` : config.unit;
+  }
+
+  function xmlText(value) {
+    // XML 1.0 excludes control characters and unpaired UTF-16 surrogates.
+    return String(value).replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, '\uFFFD');
+  }
+
+  function exportSnapshot(config) {
+    const raw = Array.from(config.values, v => Number.isFinite(v) ? v : null);
+    const values = Array.from(config.transformed, v => Number.isFinite(v) ? v : null);
+    const max = Number.isFinite(config.max) && config.max > 0 ? config.max : 0;
+    const missing = config.color(null, max);
+    const palette = Array.from(config.palette);
+    return {
+      gene: xmlText(config.gene), matrixName: xmlText(config.matrixName || ''), 
+      templateName: xmlText(config.templateName || 'Pistil-1.svg'), unit: config.unit || 'FPKM',
+      log: Boolean(config.log), scope: config.scope, sampleNames: Array.from(config.sampleNames, n => xmlText(n)),
+      shapes: config.shapes, max, palette, missing, values: raw, transformed: values,
+      colors: values.map(v => config.color(v, max))
+    };
+  }
+
+  function utf8Length(char) {
+    const code = char.codePointAt(0);
+    if (code <= 0x7f) return 1;
+    if (code <= 0x7ff) return 2;
+    return code <= 0xffff ? 3 : 4;
+  }
+
+  function portableStem(value, maxBytes = 140) {
+    const cleaned = xmlText(value).normalize('NFC')
+      .replace(/[<>:"/\\|?*\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g, '_')
+      .trim().replace(/^[. ]+|[. ]+$/g, '');
+    let out = '';
+    let bytes = 0;
+    for (const char of cleaned) {
+      bytes += utf8Length(char);
+      if (bytes > maxBytes) break;
+      out += char;
+    }
+    out = out.replace(/[. ]+$/g, '');
+    if (!out) return 'gene';
+    if (/^(?:CON|PRN|AUX|NUL|COM[1-9¹²³]|LPT[1-9¹²³]|CONIN\$|CONOUT\$)(?:[. ]|$)/i.test(out)) return '_' + out;
+    return out;
+  }
+
+  function filename(config) {
+    const scaleName = config.scope === 'gene' ? 'gene' : 'global';
+    return `${portableStem(config.gene)}_${config.log ? 'log2' : ''}${config.unit}_${scaleName}.svg`;
+  }
+
+  function installStyle() {
+    if (document.getElementById('pistil-plot-style')) return;
+    const style = document.createElement('style');
+    style.id = 'pistil-plot-style';
+    style.textContent = `
+      .pistil-plate-svg { display:block; width:100%; height:auto; overflow:visible; }
+      .pistil-interactive { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
+      .pistil-label-field, .pistil-key-focus { opacity:0; }
+      .pistil-interactive:is(:hover,:focus-visible,[data-selected="true"]) .pistil-label-field { opacity:1; }
+      .pistil-interactive:is(:hover,:focus-visible,[data-selected="true"]) .pistil-sample-label { fill:#245641; font-weight:700; }
+      .pistil-interactive:focus-visible .pistil-key-focus { opacity:1; }
+      .pistil-tooltip { box-sizing:border-box; position:absolute; z-index:4; pointer-events:none;
+        width:max-content; max-width:min(230px, 95%); padding:10px 13px 11px; text-align:left;
+        font:12px/1.5 Arial, 'Microsoft YaHei', sans-serif; color:#edf2eb; background:#243e34;
+        border:1px solid #436052; border-radius:7px; box-shadow:0 4px 15px rgba(17,43,31,.13); }
+      @media(max-width:640px) {
+        .pistil-plate-svg .pistil-sample-label { font-size:22px; }
+        .pistil-plate-svg .pistil-key-focus, .pistil-plate-svg .pistil-label-field { transform:scaleX(1.3); transform-box:fill-box; transform-origin:center; }
+      }
+      .pistil-tooltip[hidden] { display:none; }
+      .pistil-tooltip strong { font-size:13px; display:block; color:#fff; margin-bottom:3px; }
+      .pistil-tooltip span { display:block; font-variant-numeric:tabular-nums; white-space:normal; }
+    `;
+    document.head.append(style);
+  }
+
+  function makeSpecimen(shape, x, sampleName, raw, mapped, config, interactive) {
+    const outline = svgNode(shape.tag, {
+      class: 'pistil-specimen-outline',
+      [shape.tag === 'path' ? 'd' : 'points']: shape.geom,
+      transform: `translate(${x - shape.center * scale} ${sampleBaseline - 149 * scale}) scale(${scale})`,
+      fill: interactive ? config.color(mapped, config.max) : config.colors[config.sampleNames.indexOf(sampleName)],
+      stroke: ink, 'stroke-width': 0.77, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+      ['data-' + config.unit.toLowerCase()]: Number.isFinite(raw) ? raw : 'NA'
+    });
+    const group = svgNode('g', {'data-sample': sampleName});
+    if (interactive) {
+      group.setAttribute('class', 'pistil-interactive');
+      group.setAttribute('tabindex', '0');
+      group.setAttribute('role', 'button');
+      group.setAttribute('aria-pressed', 'false');
+      group.setAttribute('aria-label', `${sampleName}，${config.gene}，${config.unit} ${raw ?? 'NA'}，log₂(${config.unit} + 1) ${transformedLabel(Number.isFinite(raw) ? (Math.log1p(raw) / Math.LN2) : NaN)}`);
+      group.append(svgNode('rect', {
+        x:x-51, y:7, width:102, height:217, rx:4,
+        fill:'transparent', 'pointer-events':'all', 'aria-hidden':'true'
+      }));
+    } else {
+      group.setAttribute('id', 'sample-' + (config.sampleNames.indexOf(sampleName) + 1));
+      group.append(svgNode('title', {}, `${sampleName} · ${config.gene} · ${raw ?? 'NA'} ${config.unit}`));
+    }
+    group.append(outline);
+    if (interactive) {
+      group.append(svgNode('rect', {
+        class:'pistil-label-field', x:x-25, y:196, width:50, height:25, rx:12.5, fill:'#e8eee8', 'aria-hidden':'true'
+      }));
+      group.append(svgNode('rect', {
+        class:'pistil-key-focus', x:x-26, y:195, width:52, height:27, rx:13.5,
+        fill:'none', stroke:'#386950', 'stroke-width':1.4, 'aria-hidden':'true'
+      }));
+    }
+    group.append(svgNode('text', {
+      class:'pistil-sample-label',x, y:213.5, 'font-family':textFont, 'font-size':14,
+      'font-weight':600, 'text-anchor':'middle', fill:'#53635a'
+    }, sampleName));
+    return group;
+  }
+
+  function setTooltip(host, tip, anchor, i, config, pointer) {
+    const raw = config.values[i];
+    const details = [
+      ['strong', `${config.gene} · ${config.sampleNames[i]}`],
+      ['span', `${config.unit}　${Number.isFinite(raw) ? String(raw) : 'NA'}`],
+      ['span', `log₂(${config.unit} + 1)　${transformedLabel(Number.isFinite(raw) ? (Math.log1p(raw) / Math.LN2) : NaN)}`]
+    ];
+    tip.replaceChildren(...details.map(([tag, label]) => {
+      const e = document.createElement(tag);
+      e.textContent = label;
+      return e;
+    }));
+    tip.hidden = false;
+    const hostBox = host.getBoundingClientRect();
+    const shapeBox = anchor.getBoundingClientRect();
+    const px = (pointer ? pointer.clientX : (shapeBox.left + shapeBox.right) / 2) - hostBox.left;
+    const py = (pointer ? pointer.clientY : shapeBox.top + 8) - hostBox.top;
+    const tipWidth = tip.offsetWidth;
+    const tipHeight = tip.offsetHeight;
+    const left = Math.max(3, Math.min(host.clientWidth - tipWidth - 3, px + 12));
+    const top = py - tipHeight - 12 >= 3 ? py - tipHeight - 12 :
+      Math.min(Math.max(3, host.clientHeight - tipHeight - 3), Math.max(3, py + 12));
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+
+  function markSample(i) {
+    interactiveGroups.forEach((group, n) => {
+      const selected = n === i;
+      group.setAttribute('data-selected', selected);
+      group.setAttribute('aria-pressed', selected);
+    });
+  }
+
+  function wireSample(group, i, host, tooltip, config) {
+    const outline = group.querySelector('.pistil-specimen-outline');
+    const show = event => setTooltip(host, tooltip, outline, i, config, event);
+    const hide = () => { tooltip.hidden = true; };
+    const choose = () => {
+      markSample(i);
+      if (config.selectSample) config.selectSample(i);
+    };
+    group.addEventListener('pointerenter', e => show(e));
+    group.addEventListener('pointermove', e => show(e));
+    group.addEventListener('pointerleave', hide);
+    group.addEventListener('focus', () => show(null));
+    group.addEventListener('blur', hide);
+    group.addEventListener('click', e => {
+      choose();
+      show(e.detail ? e : null);
+    });
+    group.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        choose();
+        show(null);
+        return;
+      }
+      if (e.key === 'Escape') { hide(); return; }
+      const last = interactiveGroups.length - 1;
+      const next = {ArrowLeft: Math.max(0,i-1), ArrowRight: Math.min(last,i+1), Home:0, End:last}[e.key];
+      if (next !== undefined) {
+        e.preventDefault();
+        interactiveGroups[next].focus();
+      }
+    });
+  }
+
+  function draw(config) {
+    current = exportSnapshot(config);
+    const host = document.getElementById('figure-stage');
+    installStyle();
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const chart = svgNode('svg', {
+      class:'pistil-plate-svg', viewBox:`0 0 ${width} ${height}`, role:'group',
+      'aria-label': `${config.gene} 水稻雌蕊 ${config.unit} 表达图`,
+      preserveAspectRatio:'xMidYMid meet'
+    });
+    const tooltip = document.createElement('div');
+    tooltip.className = 'pistil-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.hidden = true;
+    host.replaceChildren(chart, tooltip);
+    const shapes = config.shapes;
+    interactiveGroups = shapes.map((shape,i) => {
+      const x = specimenPosition(shape, shapes);
+      const group = makeSpecimen(shape, x, config.sampleNames[i], config.values[i], config.transformed[i], config, true);
+      chart.append(group);
+      wireSample(group, i, host, tooltip, config);
+      return group;
+    });
+  }
+
+  function serialize(config) {
+    const shapes = config.shapes;
+    const scopeName = config.scope === 'gene' ? '当前基因色标' : '全矩阵共用色标';
+    const svg = svgNode('svg', {version:'1.1',width:'180mm',height:'72mm',viewBox:'0 0 880 352','font-family':textFont});
+    svg.append(svgNode('title', {}, `${config.gene} · 水稻雌蕊 ${config.unit} 表达图`));
+    svg.append(svgNode('desc', {}, `原始值单位为 ${config.unit}。填色使用 ${unit(config)}，${scopeName}。灰色表示未测值。样本从左至右为 ${config.sampleNames.join('、')}。`));
+    svg.append(svgNode('metadata', {}, JSON.stringify({
+      gene:config.gene, template:config.templateName, matrix:config.matrixName, rawUnit:config.unit, colorUnit:unit(config),
+      scaleScope:config.scope, colorDomain:[0,config.max], colorAnchors:config.palette,
+      samples:config.sampleNames.map((name,i) => ({
+        name, [config.unit]:config.values[i], mappedValue:config.transformed[i]
+      }))
+    })));
+    svg.append(svgNode('rect', {x:0,y:0,width:880,height:352,fill:'#ffffff'}));
+    svg.append(svgNode('text', {x:36,y:39,'font-size':26,'font-weight':700,fill:ink}, config.gene));
+    svg.append(svgNode('text', {x:844,y:38,'font-size':15,'text-anchor':'end',fill:'#55665b'},'水稻雌蕊 · Oryza sativa'));
+    const plot = svgNode('g', {id:'specimens',transform:'translate(0 37)'});
+    shapes.forEach((shape,i) => {
+      plot.append(makeSpecimen(shape, specimenPosition(shape, shapes), config.sampleNames[i], config.values[i], config.transformed[i], config, false));
+    });
+    svg.append(plot);
+    svg.append(svgNode('line', {x1:36,x2:844,y1:266,y2:266,stroke:'#ced7cc','stroke-width':1}));
+    svg.append(svgNode('text', {x:36,y:298,'font-size':15,'font-weight':600,fill:ink},unit(config)));
+    svg.append(svgNode('text', {x:36,y:322,'font-size':13,fill:'#55665b'},scopeName));
+    const defs = svgNode('defs');
+    const ramp = svgNode('linearGradient', {id:'fpkm-color-scale',x1:'0%',y1:'0%',x2:'100%',y2:'0%'});
+    config.palette.forEach((hex, i) => {
+      ramp.append(svgNode('stop', {offset:i/(config.palette.length - 1),'stop-color':config.max === 0 ? config.palette[0] : hex}));
+    });
+    defs.append(ramp);
+    svg.append(defs);
+    svg.append(svgNode('rect', {x:294,y:291,width:532,height:10,fill:'url(#fpkm-color-scale)',stroke:'#98a497','stroke-width':0.65}));
+    const ticks = config.max > 0 ? [0,0.25,0.5,0.75,1] : [0];
+    ticks.forEach(t => {
+      const x = 294 + t*532;
+      svg.append(svgNode('line', {x1:x,y1:301,x2:x,y2:306,stroke:'#647468','stroke-width':0.85}));
+      svg.append(svgNode('text', {x,y:324,'text-anchor':'middle','font-size':13,fill:ink},legendTick(t*config.max)));
+    });
+    if (config.values.some(value => value === null)) {
+      svg.append(svgNode('rect', {x:187,y:287,width:12,height:12,rx:1,fill:config.missing,stroke:'#98a497','stroke-width':0.65}));
+      svg.append(svgNode('text', {x:205,y:298,'font-size':13,fill:ink}, 'NA'));
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+  }
+
+  function saveSVG() {
+    if (!current) return;
+    const config = current;
+    const blob = new Blob([serialize(config)], {type:'image/svg+xml;charset=utf-8'});
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.href = url;
+    link.download = filename(config);
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  window.PistilExport = Object.freeze({snapshot:exportSnapshot, serialize, filename, portableStem});
+  window.drawPistilFigure = draw;
+  window.markPistilSample = markSample;
+  window.savePistilSVG = saveSVG;
+})();
+
+</script><script>
+(() => {
+  'use strict';
+
+  const utf8 = new TextEncoder();
+  const utf8Flag = 0x0800;
+  const max32 = 0xffffffff;
+  const year1980Day1 = 33;
+  const crcTable = Uint32Array.from({length:256}, (_, byte) => {
+    let value = byte;
+    for (let bit=0; bit<8; bit++) {
+      value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
+    }
+    return value >>> 0;
+  });
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let i=0; i<bytes.length; i++) {
+      crc = (crc >>> 8) ^ crcTable[(crc ^ bytes[i]) & 255];
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function record(signature, size) {
+    const data = new DataView(new ArrayBuffer(size));
+    data.setUint32(0, signature, true);
+    return data;
+  }
+
+  function writeHeader(view, start, item) {
+    view.setUint16(start, 20, true);
+    view.setUint16(start+2, utf8Flag, true);
+    view.setUint16(start+4, item.method, true);
+    view.setUint16(start+8, year1980Day1, true);
+    view.setUint32(start+10, item.crc, true);
+    view.setUint32(start+14, item.payload.length, true);
+    view.setUint32(start+18, item.rawSize, true);
+    view.setUint16(start+22, item.name.length, true);
+  }
+
+  function localHeader(item) {
+    const v = record(0x04034b50, 30+item.name.length);
+    writeHeader(v,4,item);
+    new Uint8Array(v.buffer).set(item.name,30);
+    return v.buffer;
+  }
+
+  function directoryEntry(item, offset) {
+    const wideOffset = offset >= max32;
+    const extraBytes = wideOffset ? 12 : 0;
+    const v = record(0x02014b50, 46+item.name.length+extraBytes);
+    v.setUint16(4,20,true);
+    writeHeader(v,6,item);
+    v.setUint32(42,Math.min(offset,max32),true);
+    new Uint8Array(v.buffer).set(item.name,46);
+    if (wideOffset) {
+      const extraStart = 46 + item.name.length;
+      v.setUint16(6,45,true);
+      v.setUint16(30,extraBytes,true);
+      v.setUint16(extraStart,1,true);
+      v.setUint16(extraStart+2,8,true);
+      v.setBigUint64(extraStart+4,BigInt(offset),true);
+    }
+    return v.buffer;
+  }
+
+  function finishDirectory(count, directorySize, offset) {
+    // ZIP64 is required for very large expression matrices (including >65535 genes).
+    const zip64 = count >= 0xffff || directorySize >= max32 || offset >= max32;
+    const end = record(0x06054b50,22);
+    end.setUint16(8, Math.min(count,0xffff), true);
+    end.setUint16(10, Math.min(count,0xffff), true);
+    end.setUint32(12, Math.min(directorySize,max32), true);
+    end.setUint32(16, Math.min(offset,max32), true);
+    if (!zip64) return [end.buffer];
+    const ext = record(0x06064b50,56);
+    ext.setBigUint64(4,44n,true);
+    ext.setUint16(12,45,true);
+    ext.setUint16(14,45,true);
+    ext.setBigUint64(24,BigInt(count),true);
+    ext.setBigUint64(32,BigInt(count),true);
+    ext.setBigUint64(40,BigInt(directorySize),true);
+    ext.setBigUint64(48,BigInt(offset),true);
+    const locator = record(0x07064b50,20);
+    locator.setBigUint64(8,BigInt(offset+directorySize),true);
+    locator.setUint32(16,1,true);
+    return [ext.buffer, locator.buffer, end.buffer];
+  }
+
+  function supportsRawDeflate() {
+    try {
+      if (typeof CompressionStream !== 'function') return false;
+      new CompressionStream('deflate-raw');
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function checkAbort(signal) {
+    if (signal?.aborted) throw new DOMException('已取消导出。', 'AbortError');
+  }
+
+  async function makeEntry(config, name, compress) {
+    const raw = utf8.encode(window.PistilExport.serialize(config));
+    const item = {name:utf8.encode(name), crc:crc32(raw), rawSize:raw.byteLength, payload:raw, method:0};
+    if (compress) {
+      const stream = new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+      const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (compressed.byteLength < raw.byteLength) {
+        item.payload = compressed;
+        item.method = 8;
+      }
+    }
+    return item;
+  }
+
+  function uniqueName(base, seen, counters) {
+    let candidate = base;
+    const key = name => name.normalize('NFKC').toUpperCase();
+    const baseKey = key(base);
+    let n = counters.get(baseKey) || 1;
+    while (seen.has(key(candidate))) {
+      n++;
+      candidate = base.slice(0,-4) + '~' + n + '.svg';
+    }
+    counters.set(baseKey,n);
+    seen.add(key(candidate));
+    return candidate;
+  }
+
+  async function exportAllGenes({names, configForGene, onProgress, signal}) {
+    checkAbort(signal);
+    const order = Array.from(names);
+    if (!order.length) throw new Error('当前矩阵没有可导出的基因。');
+
+    // Freeze names, values, fill colours, physical scale, file attribution and geometry
+    // before the first await so that changing the UI cannot alter this archive.
+    const shapeCopies = new Map();
+    const seen = new Set();
+    const counters = new Map();
+    const snapshots = order.map(name => {
+      const snap = window.PistilExport.snapshot(configForGene(name));
+      if (!shapeCopies.has(snap.shapes)) {
+        shapeCopies.set(snap.shapes, snap.shapes.map(s => ({...s})));
+      }
+      snap.shapes = shapeCopies.get(snap.shapes);
+      return {config:snap, name:uniqueName(window.PistilExport.filename(snap),seen,counters)};
+    });
+    const first = snapshots[0].config;
+    const source = first.matrixName.replace(/\.[a-z0-9]{1,8}$/i,'') || 'rice_pistil';
+    const filename = window.PistilExport.portableStem(source) + '_' + order.length + '_SVG.zip';
+    const compression = supportsRawDeflate();
+    const local = [];
+    const directory = [];
+    let offset = 0;
+    let directorySize = 0;
+    let lastYield = performance.now();
+    onProgress?.(0, order.length);
+    const groupSize = compression ? 8 : 4;
+
+    for (let i=0; i<snapshots.length; i+=groupSize) {
+      checkAbort(signal);
+      const next = snapshots.slice(i, i+groupSize);
+      const entries = await Promise.all(next.map(({config,name}) => makeEntry(config,name,compression)));
+      checkAbort(signal);
+      for (const entry of entries) {
+        const header = localHeader(entry);
+        const listed = directoryEntry(entry,offset);
+        local.push(header, entry.payload);
+        directory.push(listed);
+        directorySize += listed.byteLength;
+        offset += header.byteLength + entry.payload.byteLength;
+      }
+      onProgress?.(i + entries.length, order.length);
+      if (performance.now() - lastYield >= 32 || i === 0) {
+        await new Promise(resolve => setTimeout(resolve,0));
+        lastYield = performance.now();
+      }
+    }
+    checkAbort(signal);
+    const ending = finishDirectory(order.length, directorySize, offset);
+    return {blob:new Blob([...local,...directory,...ending], {type:'application/zip'}), filename};
+  }
+
+  window.exportAllGenes = exportAllGenes;
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const slots = Array.from({ length: 6 }, (_, i) => 'Ov' + (i + 1));
+  const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+  const missingPattern = /^(?:NA|N\/A)$/i;
+  const dialogId = 'matrix-import-dialog';
+  let activeDialog;
+
+  // Use the header only. A comma in a quoted sample label is not a separator.
+  function delimiterFor(text) {
+    let quoted = false;
+    let commas = 0;
+    let tabs = 0;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === '"') {
+        if (quoted && text[i + 1] === '"') i++;
+        else quoted = !quoted;
+      } else if (!quoted) {
+        if (c === '\r' || c === '\n') break;
+        if (c === '\t') tabs++;
+        if (c === ',') commas++;
+      }
+    }
+    if (!commas && !tabs) throw Error('表头应使用制表符或逗号分隔列。');
+    return tabs ? '\t' : ',';
+  }
+
+  function readRows(raw) {
+    const text = String(raw).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/^(?:[ ]*\n)+/,'');
+    if (!text.trim()) throw Error('矩阵为空。');
+    const delimiter = delimiterFor(text);
+    const rows = [];
+    let row = [], field = '', state = 'plain', line = 1, rowLine = 1;
+    function endRow() {
+      // Ignore genuinely blank lines but retain explicit columns of missing values.
+      if (row.length || field.trim() || state === 'closed') {
+        row.push(field.trim());
+        rows.push({ fields: row, line: rowLine });
+      }
+      row = [];
+      field = '';
+      state = 'plain';
+    }
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (state === 'quoted') {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else state = 'closed';
+        } else {
+          field += c;
+          if (c === '\n') line++;
+        }
+      } else if (c === delimiter) {
+        row.push(field.trim());
+        field = '';
+        state = 'plain';
+      } else if (c === '\n') {
+        endRow();
+        rowLine = ++line;
+      } else if (state === 'closed') {
+        if (c !== ' ' && c !== '\t') throw Error('第 ' + line + ' 行的引号后出现了多余内容。');
+      } else if (c === '"') {
+        if (field.trim()) throw Error('第 ' + line + ' 行的引号位置有误。');
+        field = '';
+        state = 'quoted';
+      } else field += c;
+    }
+    if (state === 'quoted') throw Error('第 ' + rowLine + ' 行的引号未闭合。');
+    endRow();
+    return rows;
+  }
+
+  function readMatrix(text) {
+    const rows = readRows(text);
+    if (rows.length < 2) throw Error('至少需要一行表头和一行基因表达值。');
+    const header = rows[0].fields, names = header.slice(1);
+    if (names.length < 6) throw Error('矩阵只有 ' + names.length + ' 个样本列；雌蕊图需要 6 个样本列。');
+    const nameSet = new Set();
+    for (const [i, name] of names.entries()) {
+      if (!name) throw Error('第 ' + (i + 2) + ' 列缺少表头。请为样本列填写名称。');
+      if (nameSet.has(name)) throw Error('列名「' + name + '」重复。请使用唯一的列名。');
+      nameSet.add(name);
+    }
+    const body = rows.slice(1);
+    const seen = new Set();
+    for (const row of body) {
+      if (row.fields.length !== header.length) {
+        throw Error('第 ' + row.line + ' 行有 ' + row.fields.length + ' 列，表头有 ' + header.length + ' 列。');
+      }
+      const gene = row.fields[0];
+      if (!gene) throw Error('第 ' + row.line + ' 行缺少基因名称。');
+      if (seen.has(gene)) throw Error('第 ' + row.line + ' 行的基因「' + gene + '」重复。');
+      seen.add(gene);
+    }
+    return { names, body };
+  }
+
+  function defaultMapping(names, current) {
+    const lower = names.map(n => n.toLowerCase());
+    const chosen = slots.map(s => lower.indexOf(s.toLowerCase()));
+    const used = new Set(chosen.filter(i => i !== -1));
+    if (Array.isArray(current)) {
+      slots.forEach((_, i) => {
+        if (chosen[i] !== -1 || current[i] == null) return;
+        const match = names.indexOf(String(current[i]));
+        if (match !== -1 && !used.has(match)) {
+          chosen[i] = match;
+          used.add(match);
+        }
+      });
+    }
+    if (names.length === 6) {
+      const rest = names.map((_, i) => i).filter(i => !used.has(i));
+      for (let i = 0; i < chosen.length; i++) if (chosen[i] === -1) chosen[i] = rest.shift();
+    }
+    return chosen;
+  }
+
+  function mappedData(matrix, chosen) {
+    if (chosen.some(i => !Number.isInteger(i) || i < 0 || i >= matrix.names.length)) {
+      throw Error('请为六个雌蕊位置各选一列。');
+    }
+    if (new Set(chosen).size !== 6) throw Error('每个样本列只能对应一个雌蕊位置。');
+    const genes = Object.create(null);
+    let missing = 0;
+    for (const row of matrix.body) {
+      const fields = row.fields;
+      genes[fields[0]] = chosen.map(i => {
+        const s = fields[i + 1];
+        if (!s || missingPattern.test(s)) { missing++; return null; }
+        const n = Number(s);
+        if (!numberPattern.test(s) || !Number.isFinite(n) || n < 0) {
+          throw Error('第 ' + row.line + ' 行 · ' + fields[0] + ' · ' + matrix.names[i] +
+            ' 中的「' + s + '」无效。请输入非负有限数值，或填写 NA 表示缺失。');
+        }
+        return n;
+      });
+    }
+    return { genes, geneOrder: matrix.body.map(r => r.fields[0]), samples: chosen.map(i => matrix.names[i]), missing };
+  }
+
+  function exampleText(example) {
+    if (typeof example === 'string') return example;
+    if (typeof example?.tsv === 'string') return example.tsv;
+    const {samples, genes} = example || {};
+    if (!Array.isArray(samples) || !genes) return '';
+    const escape = value => {
+      const s = value == null ? 'NA' : String(value);
+      return /[\t\n\r"]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const entries = genes instanceof Map ? Array.from(genes.entries()) : (Array.isArray(example.geneOrder) ? example.geneOrder.map(gene => [gene, genes[gene]]) : Object.entries(genes));
+    return [['gene', ...samples], ...entries.map(([gene, expr]) => [gene, ...expr])]
+      .map(row => row.map(escape).join('\t')).join('\r\n') + '\r\n';
+  }
+  function saveExample() {
+    const text = exampleText(window.EFP_EXAMPLE);
+    if (!text) return;
+    const blob = new Blob(['\uFEFF', text], {type:'text/tab-separated-values;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'pistil_expression_example.tsv';
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
+
+  function node(tag, cls, content) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (content != null) e.textContent = content;
+    return e;
+  }
+
+  window.openMatrixImport = function openMatrixImport({ sampleNames = [], unit: initialUnit = 'FPKM', onApply } = {}) {
+    if (activeDialog?.isConnected) { activeDialog.focus(); return; }
+    if (typeof onApply !== 'function') return;
+    const focusTarget = document.activeElement;
+    const dialog = node('dialog', 'mi-dialog');
+    activeDialog = dialog;
+    dialog.id = dialogId;
+    dialog.setAttribute('aria-labelledby','mi-title');
+    dialog.innerHTML = `
+      <header class="mi-head"><h2 id="mi-title">导入表达矩阵</h2><button type="button" class="mi-close" aria-label="关闭">×</button></header>
+      <div class="mi-body">
+        <div class="mi-intro"><p>第一列为基因名称，随后为样本列。空单元格或 NA 表示缺失。</p><button class="mi-link mi-example" type="button">下载示例</button></div>
+        <div class="mi-tabs" role="group" aria-label="导入方式">
+          <button type="button" data-mode="file" aria-pressed="true">选择文件</button>
+          <button type="button" data-mode="paste" aria-pressed="false">粘贴矩阵</button>
+        </div>
+        <div class="mi-file-panel"><label class="mi-file-label">本地文件 <small>TSV、TXT 或 CSV</small><input class="mi-file" type="file" accept=".tsv,.txt,.csv,text/csv,text/plain,text/tab-separated-values"></label></div>
+        <div class="mi-paste-panel" hidden><label class="mi-paste-label">含表头的矩阵<textarea class="mi-paste" rows="4" wrap="off" spellcheck="false" placeholder="在此粘贴从 Excel 或文本文件复制的表格"></textarea></label></div>
+        <label class="mi-unit-label">输入数值单位<select class="mi-unit"><option>FPKM</option><option>TPM</option></select></label>
+        <section class="mi-map-panel" hidden><div class="mi-map-heading"><h3>样本列对应关系</h3><span>雌蕊从左到右排列</span></div><div class="mi-maps"></div></section>
+        <div class="mi-status" aria-live="polite"></div>
+        <section class="mi-preview" hidden><h3>数据预览</h3><div class="mi-table-wrap"><table><thead></thead><tbody></tbody></table></div></section>
+      </div>
+      <footer class="mi-actions"><button type="button" class="mi-cancel">取消</button><button type="button" class="mi-apply" disabled>应用矩阵</button></footer>
+    `;
+    const $ = q => dialog.querySelector(q);
+    const state = {mode:'file', file:null, paste:null, seq:0, parsed:null, mapped:null, source:''};
+    let pasteTimer = 0;
+    const unit = $('.mi-unit'), preview = $('.mi-preview'), status = $('.mi-status');
+    unit.value = initialUnit === 'TPM' ? 'TPM' : 'FPKM';
+    const mapPanel = $('.mi-map-panel'), maps = $('.mi-maps'), apply = $('.mi-apply');
+    const exampleButton = $('.mi-example');
+    exampleButton.hidden = !window.EFP_EXAMPLE;
+    exampleButton.addEventListener('click',saveExample);
+
+    function showStatus(text, error=false) {
+      status.textContent = text;
+      status.classList.toggle('mi-error',error);
+    }
+    function clearData(info='') {
+      state.parsed = null; state.mapped = null;
+      mapPanel.hidden = true; preview.hidden = true; apply.disabled = true;
+      maps.replaceChildren();
+      showStatus(info);
+    }
+    function renderPreview() {
+      let result;
+      state.mapped = null; preview.hidden = true; apply.disabled = true;
+      try {
+        const indices = Array.from(maps.querySelectorAll('select'), e => Number(e.value));
+        result = mappedData(state.parsed,indices);
+      } catch (err) { showStatus(err.message,true); return; }
+      const head = $('thead'); const body = $('tbody');
+      const header = node('tr');
+      for (const name of ['基因', ...result.samples]) {
+        const th = node('th', '', name); th.scope='col'; header.append(th);
+      }
+      head.replaceChildren(header);
+      const frag = document.createDocumentFragment();
+      for (const row of state.parsed.body.slice(0,3)) {
+        const gene = row.fields[0], tr = node('tr');
+        tr.append(node('th','',gene));
+        for (const val of result.genes[gene]) tr.append(node('td','',val === null ? 'NA' : String(val)));
+        frag.append(tr);
+      }
+      body.replaceChildren(frag);
+      const count = state.parsed.body.length;
+      showStatus(count + ' 个基因 · 已匹配 6 列 · ' + result.missing + ' 个缺失值');
+      preview.hidden = false; apply.disabled = false; state.mapped = result;
+    }
+    function load(source, text) {
+      clearData();
+      if (!text.trim()) {
+        if (state.mode === 'file') showStatus('所选文件为空。',true);
+        return;
+      }
+      try { state.parsed = readMatrix(text); }
+      catch (err) { showStatus(err.message,true); return; }
+      state.source = source;
+      const chosen = defaultMapping(state.parsed.names,sampleNames);
+      for (const [i, slot] of slots.entries()) {
+        const label = node('label','mi-map',slot);
+        const select = node('select');
+        select.setAttribute('aria-label', slot + ' 对应矩阵列');
+        select.add(new Option('选择样本列','-1'));
+        state.parsed.names.forEach((n,j) => select.add(new Option(n,String(j))));
+        select.value = String(chosen[i]);
+        select.addEventListener('change',renderPreview);
+        label.append(select); maps.append(label);
+      }
+      mapPanel.hidden = false;
+      renderPreview();
+    }
+    function restore() {
+      const saved = state[state.mode];
+      if (saved) load(saved.source,saved.text);
+      else clearData();
+    }
+    for (const b of dialog.querySelectorAll('[data-mode]')) b.addEventListener('click',() => {
+      const mode = b.dataset.mode;
+      if (state.mode === mode) return;
+      clearTimeout(pasteTimer);
+      if (state.mode === 'paste') state.paste={source:'pasted_matrix.tsv',text:$('.mi-paste').value};
+      state.mode = mode;
+      for (const m of dialog.querySelectorAll('[data-mode]')) m.setAttribute('aria-pressed',String(m===b));
+      $('.mi-file-panel').hidden = mode !== 'file'; $('.mi-paste-panel').hidden = mode !== 'paste';
+      restore();
+      if (mode === 'paste') $('.mi-paste').focus();
+    });
+    $('.mi-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const seq = ++state.seq;
+      state.file = null;
+      clearData('正在读取文件…');
+      try {
+        const text = await file.text();
+        if (seq !== state.seq || !dialog.isConnected) return;
+        state.file = {source:file.name, text};
+        if (state.mode === 'file') restore();
+      } catch {
+        if (seq === state.seq && state.mode === 'file') { clearData(); showStatus('无法读取该文件，请重新选择。',true); }
+      }
+    });
+    $('.mi-paste').addEventListener('input',e => {
+      const text = e.target.value;
+      state.paste = {source:'pasted_matrix.tsv',text};
+      clearData();
+      clearTimeout(pasteTimer);
+      pasteTimer = setTimeout(() => {
+        if (state.mode !== 'paste' || !dialog.isConnected) return;
+        load(state.paste.source, state.paste.text);
+      },130);
+    });
+    const close = () => dialog.close();
+    $('.mi-close').addEventListener('click',close); $('.mi-cancel').addEventListener('click',close);
+    apply.addEventListener('click', async () => {
+      if (apply.disabled || !state.mapped) return;
+      const {samples, genes, geneOrder} = state.mapped;
+      apply.disabled = true;
+      try { await onApply({samples,genes,geneOrder,source:state.source,unit:unit.value}); close(); }
+      catch { apply.disabled = false; showStatus('应用矩阵失败，请检查样本列并重试。',true); }
+    });
+    dialog.addEventListener('close',() => {
+      clearTimeout(pasteTimer); ++state.seq;
+      dialog.remove();
+      if (activeDialog === dialog) activeDialog = null;
+      if (focusTarget?.isConnected) focusTarget.focus({preventScroll:true});
+    },{once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+  };
+})();
+
+</script><script>
+(() => {
+  'use strict';
+
+  const presets = [
+    { name: '蓝白红', colors: ['#0571B0', '#92C5DE', '#F7F7F7', '#F4A582', '#CA0020'] },
+    { name: '黄橙红', colors: ['#FFFFB2', '#FECC5C', '#FD8D3C', '#F03B20', '#BD0026'] },
+    { name: 'Viridis', colors: ['#440154', '#3B528B', '#21918C', '#5EC962', '#FDE725'] }
+  ];
+  const anchorLabels = ['低值', '中值', '高值'];
+  const gradient = colors => 'linear-gradient(to right, ' + colors.join(', ') + ')';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  let activeDialog;
+
+  function hexColor(value) {
+    let hex = String(value).trim().replace(/^#/, '');
+    if (/^[0-9a-f]{3}$/i.test(hex)) hex = [...hex].map(char => char + char).join('');
+    return /^[0-9a-f]{6}$/i.test(hex) ? '#' + hex.toUpperCase() : null;
+  }
+
+  const bytes = color => [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16));
+  const fromBytes = rgb => '#' + rgb.map(byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+  function parseEntry(value) {
+    const entered = String(value ?? '').trim().replaceAll('，', ',');
+    const split = entered.match(/^(.+?)(?:\s*[,;；]\s*|\s*)(#[0-9a-f]{3}(?:[0-9a-f]{3})?)$/i);
+    if (split) {
+      const rgb = parseRGB(split[1]);
+      if (rgb) {
+        if (rgb === hexColor(split[2])) return { color: rgb };
+        return { error: 'RGB 与 HEX 表示的颜色不同。' };
+      }
+    }
+    const color = hexColor(entered) || parseRGB(entered);
+    return color ? { color } : { error: entered ? '请输入 HEX，或 0–255 的三个 RGB 整数。' : '请输入颜色。' };
+  }
+
+  function parseRGB(value) {
+    const css = value.match(/^rgb\s*\((.*)\)$/i);
+    const parts = (css ? css[1] : value).trim().match(/^(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})$/);
+    if (!parts) return null;
+    const numbers = parts.slice(1).map(Number);
+    return numbers.every(channel => channel <= 255) ? fromBytes(numbers) : null;
+  }
+
+  function expand(anchors) {
+    const midpoint = (a,b) => {
+      const right = bytes(b);
+      return fromBytes(bytes(a).map((start,i) => Math.round((start + right[i]) / 2)));
+    };
+    const [low,mid,high] = anchors;
+    return [low,midpoint(low,mid),mid,midpoint(mid,high),high];
+  }
+
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function lineIcon(path) {
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const line = document.createElementNS(svgNS, 'path');
+    line.setAttribute('d', path);
+    svg.append(line);
+    return svg;
+  }
+
+  window.openPaletteEditor = function openPaletteEditor(options = {}) {
+    if (activeDialog?.isConnected) return;
+    const incoming = Array.isArray(options.palette) ? options.palette.map(color => parseEntry(color).color) : [];
+    const initialPalette = incoming.length === 5 && incoming.every(Boolean) ? incoming : [...presets[0].colors];
+    let baseline = [...initialPalette];
+    let colors = [...baseline];
+    const origin = document.activeElement;
+    const dialog = make('dialog', 'efp-palette');
+    activeDialog = dialog;
+    dialog.setAttribute('aria-labelledby', 'efp-palette-title');
+    dialog.setAttribute('aria-modal', 'true');
+    const close = () => {
+      if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+      dialog.remove();
+      if (activeDialog === dialog) activeDialog = null;
+      if (origin?.isConnected) origin.focus({ preventScroll: true });
+    };
+
+    const head = make('header', 'efp-palette__head');
+    const title = make('h2', '', '编辑配色');
+    title.id = 'efp-palette-title';
+    const x = make('button', 'efp-palette__icon-action');
+    x.type = 'button';
+    x.setAttribute('aria-label', '关闭配色编辑器');
+    x.append(lineIcon('M6 6l12 12M18 6L6 18'));
+    x.addEventListener('click', close);
+    head.append(title, x);
+
+    const body = make('div', 'efp-palette__body');
+    const presetTitle = make('h3', '', '预设色带');
+    const presetsRow = make('div', 'efp-palette__presets');
+    const presetButtons = presets.map(preset => {
+      const button = make('button', 'efp-palette__preset');
+      button.type = 'button';
+      const swatch = make('span', 'efp-palette__mini-gradient');
+      swatch.style.backgroundImage = gradient(preset.colors);
+      swatch.setAttribute('aria-hidden', 'true');
+      button.append(swatch, make('span', '', preset.name));
+      button.addEventListener('click', () => {
+        baseline = [...preset.colors];
+        colors = [...baseline];
+        sync(true);
+      });
+      presetsRow.append(button);
+      return button;
+    });
+
+    const previewHead = make('div', 'efp-palette__row-heading');
+    previewHead.append(make('h3', '', '色带预览'));
+    const reverse = make('button', 'efp-palette__reverse', '');
+    reverse.type = 'button';
+    reverse.append(lineIcon('M3 8h16m-4-4 4 4-4 4M21 16H5m4-4-4 4 4 4'), make('span', '', '反转色带'));
+    previewHead.append(reverse);
+    const ramp = make('div', 'efp-palette__ramp');
+    ramp.setAttribute('aria-hidden', 'true');
+    const ticks = make('div', 'efp-palette__ticks');
+    const scaleLabels = [options.lowLabel, options.centerLabel, options.highLabel];
+    anchorLabels.forEach((label, i) => {
+      const tick = make('span', '', label + ' · ' + (scaleLabels[i] ?? (50 * i + '%')));
+      ticks.append(tick);
+    });
+
+    const anchorTitle = make('h3', '', '自定义三个锚点');
+    const hint = make('p', 'efp-palette__hint', '点选色块或输入 HEX / RGB，例如 #8B00F7 或 139,0,247。');
+    hint.id = 'efp-palette-hint';
+    const grid = make('div', 'efp-palette__grid');
+    const restore = make('button', 'efp-palette__restore', '还原本次修改');
+    restore.type = 'button';
+    const cancel = make('button', 'efp-palette__cancel', '取消');
+    const apply = make('button', 'efp-palette__apply', '应用配色');
+    cancel.type = apply.type = 'button';
+
+    const pickers = anchorLabels.map((label, index) => {
+      const item = make('div', 'efp-palette__item');
+      const name = make('label', 'efp-palette__anchor-label', label);
+      const input = make('input', 'efp-palette__color');
+      input.id = 'efp-palette-color-' + index;
+      input.type = 'color';
+      name.htmlFor = input.id;
+      const code = make('input', 'efp-palette__hex');
+      code.type = 'text';
+      code.spellcheck = false;
+      code.autocomplete = 'off';
+      code.placeholder = '#8B00F7';
+      code.setAttribute('aria-label', label + '颜色，HEX 或 RGB');
+      const error = make('span', 'efp-palette__error');
+      error.id = 'efp-palette-error-' + index;
+      error.setAttribute('aria-live', 'polite');
+      code.setAttribute('aria-describedby', hint.id + ' ' + error.id);
+      const rgb = make('span', 'efp-palette__rgb');
+      input.addEventListener('input', () => {
+        code.value = hexColor(input.value);
+        edit(index);
+      });
+      code.addEventListener('input', () => edit(index));
+      code.addEventListener('paste', event => {
+        // Single-line inputs can strip spreadsheet tabs or line breaks.
+        const pasted = event.clipboardData?.getData('text/plain');
+        if (!pasted || !/[\t\r\n]/.test(pasted)) return;
+        event.preventDefault();
+        const value = pasted.trim().replace(/\s+/g, ' ');
+        code.setRangeText(value, code.selectionStart, code.selectionEnd, 'end');
+        edit(index);
+      });
+      code.addEventListener('blur', () => {
+        const parsed = parseEntry(code.value);
+        if (parsed.color) code.value = parsed.color;
+        validateFields();
+      });
+      item.append(name, input, code, rgb, error);
+      grid.append(item);
+      return { input, code, rgb, error };
+    });
+
+    function edit(index) {
+      const pick = pickers[index];
+      const parsed = parseEntry(pick.code.value);
+      if (parsed.color) {
+        const anchors = [colors[0], colors[2], colors[4]];
+        anchors[index] = parsed.color;
+        colors = anchors.every((color, i) => color === baseline[i * 2]) ? [...baseline] : expand(anchors);
+        pick.input.value = parsed.color;
+      }
+      sync(false);
+    }
+
+    function validateFields() {
+      let valid = true;
+      for (const { code, error } of pickers) {
+        const parsed = parseEntry(code.value);
+        code.setAttribute('aria-invalid', String(!parsed.color));
+        error.textContent = parsed.error || '';
+        if (!parsed.color) valid = false;
+      }
+      apply.disabled = !valid;
+      reverse.disabled = !valid;
+      restore.disabled = valid && colors.every((color,i) => color === initialPalette[i]);
+      return valid;
+    }
+
+    function sync(writeFields) {
+      pickers.forEach((picker,i) => {
+        const color = colors[i * 2];
+        if (writeFields) {
+          picker.input.value = color;
+          picker.code.value = color;
+        }
+        picker.rgb.textContent = 'RGB ' + bytes(color).join(', ');
+      });
+      validateFields();
+      ramp.style.backgroundImage = gradient(colors);
+      presets.forEach((preset, i) => {
+        const selected = preset.colors.every((color, j) => colors[j] === color);
+        presetButtons[i].setAttribute('aria-pressed', String(selected));
+      });
+    }
+
+    reverse.addEventListener('click', () => {
+      baseline = [...baseline].reverse();
+      colors = [...colors].reverse();
+      sync(true);
+    });
+    restore.addEventListener('click', () => {
+      baseline = [...initialPalette];
+      colors = [...baseline];
+      sync(true);
+    });
+    cancel.addEventListener('click', close);
+    apply.addEventListener('click', () => {
+      if (!validateFields()) return;
+      const next = [...colors];
+      close();
+      if (typeof options.onApply === 'function') options.onApply(next);
+    });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) close();
+    });
+    body.append(presetTitle, presetsRow, previewHead, ramp, ticks, anchorTitle, hint, grid);
+    const footer = make('footer', 'efp-palette__footer');
+    footer.append(restore, cancel, apply);
+    dialog.append(head, body, footer);
+    document.body.append(dialog);
+    sync(true);
+    dialog.showModal();
+    x.focus({ preventScroll: true });
+  };
+})();
+
+</script><script>
+(() => {
+  'use strict';
+
+  const ns = 'http://www.w3.org/2000/svg';
+  const font = 'Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif';
+  const black = '#25312c';
+  const secondary = '#46564d';
+  const margin = 16;
+  const cellWidth = 200;
+  const columnGap = 16;
+  const rowGap = 17;
+  const drawingScale = 0.71;
+  const unitsPerMM = 4;
+  const geneFontSize = 12;
+  const geneLeading = 14;
+  const sampleFontSize = 9;
+  const measureContext = document.createElement('canvas').getContext('2d');
+
+  function element(parent, tag, attrs, content) {
+    const node = document.createElementNS(ns, tag);
+    for (const [key,value] of Object.entries(attrs || {})) node.setAttribute(key,String(value));
+    if (content !== undefined) node.textContent = String(content);
+    if (parent) parent.append(node);
+    return node;
+  }
+
+  function label(parent, x, y, value, size, style) {
+    const text = element(parent,'text',{x,y,'font-size':size,fill:black,...style},value);
+    return text;
+  }
+
+  function textWidth(value, size, bold) {
+    measureContext.font = (bold ? '600 ' : '') + size + 'px ' + font;
+    return measureContext.measureText(value).width;
+  }
+
+  function linesFor(name, size, limit, bold=false) {
+    if (textWidth(name,size,bold) <= limit) return [name];
+    const lines = [];
+    let line = '';
+    // Break long identifiers at a Unicode character boundary, without dropping characters.
+    for (const ch of name) {
+      const extended = line + ch;
+      if (line && textWidth(extended,size,bold) > limit) {
+        lines.push(line);
+        line = ch;
+      } else line = extended;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function tick(value) {
+    return value === 0 ? '0' : String(Number(value.toPrecision(3)));
+  }
+
+  function gradient(defs, id, palette) {
+    const grad = element(defs, 'linearGradient', {id, x1:'0%', y1:'0%', x2:'100%', y2:'0%'});
+    palette.forEach((c,i) => element(grad,'stop',{offset:i/(palette.length-1),'stop-color':c}));
+  }
+
+  function drawRamp(parent, x, y, length, maximum, palette, gradientID, compact) {
+    const height = compact ? 4 : 6;
+    const color = maximum > 0 ? 'url(#' + gradientID + ')' : palette[0];
+    element(parent,'rect',{x,y,width:length,height,fill:color,stroke:'#78867e','stroke-width':0.35});
+    const fractions = maximum <= 0 ? [0] : (compact || length < 140 ? [0,0.5,1] : [0,0.25,0.5,0.75,1]);
+    fractions.forEach(f => {
+      const point = x + length*f;
+      element(parent,'line',{x1:point,x2:point,y1:y+height,y2:y+height+2,stroke:secondary,'stroke-width':0.50});
+      const anchor = f === 0 ? 'start' : f === 1 ? 'end' : 'middle';
+      label(parent,point,y+height+(compact ? 9.5 : 12),tick(maximum*f),compact ? 8.6 : 10,
+        {'text-anchor':anchor,fill:secondary});
+    });
+  }
+
+  function drawMissing(parent,x,y,color,size=9.5) {
+    element(parent,'rect',{x,y:y-7.5,width:8,height:8,fill:color,stroke:'#78867e','stroke-width':0.4});
+    label(parent,x+12,y,'NA',size,{fill:secondary});
+  }
+
+  function specimenX(shape, shapes) {
+    const span = shapes[shapes.length-1].center - shapes[0].center;
+    return span > 0 ? 11 + (shape.center - shapes[0].center)/span * (cellWidth - 25) : cellWidth/2;
+  }
+
+  function drawGene(parent, entry, layout, base, displaySamples, perGene, gradientID) {
+    const {snap, geneLines, index} = entry;
+    const g = element(parent,'g',{'data-gene':snap.gene,'data-gene-index':index,
+      transform:'translate(' + (margin+layout*(cellWidth+columnGap)) + ' 0)'});
+    element(g,'title',{},snap.gene);
+    geneLines.forEach((line,i) => label(g,0,11.6 + geneLeading*i,line,geneFontSize,{'font-weight':600}));
+    snap.shapes.forEach((shape,i) => {
+      const x = specimenX(shape,snap.shapes);
+      const value = snap.values[i];
+      const sample = element(g,'g',{'data-sample':snap.sampleNames[i], 'data-raw':value ?? 'NA',
+        'data-mapped':snap.transformed[i] ?? 'NA'});
+      element(sample,'title',{},snap.sampleNames[i] + ' · ' + (value ?? 'NA') + ' ' + snap.unit);
+      element(sample,shape.tag,{
+        [shape.tag === 'path' ? 'd' : 'points']:shape.geom,
+        transform:'translate(' + (x-shape.center*drawingScale) + ' ' + (base-149*drawingScale) + ') scale(' + drawingScale + ')',
+        fill:snap.colors[i],stroke:black,'stroke-width':0.80,'stroke-linejoin':'round','stroke-linecap':'round'
+      });
+      label(sample,x,base+13.2,displaySamples[i],sampleFontSize,{'text-anchor':'middle',fill:secondary});
+    });
+    if (perGene) {
+      drawRamp(g,0,base+20,cellWidth-5,snap.max,snap.palette,gradientID,true);
+    }
+  }
+
+  function create({names,configForGene,columns=4}) {
+    const ordered = Array.from(names);
+    if (!ordered.length) throw new Error('没有可排版的基因。');
+    if (!Number.isInteger(columns) || columns<1 || columns>6) throw new Error('组合图列数应为 1 到 6。');
+    const refs = new Map();
+    const rows = [];
+    const entries = ordered.map((name,index) => {
+      const snap = window.PistilExport.snapshot(configForGene(name));
+      if (!refs.has(snap.shapes)) refs.set(snap.shapes, snap.shapes.map(shape => ({...shape})));
+      snap.shapes = refs.get(snap.shapes);
+      const geneLines = linesFor(snap.gene,geneFontSize,cellWidth-2,true);
+      const row = Math.floor(index/columns);
+      if (!rows[row]) rows[row] = {first:index, headingLines:0};
+      rows[row].headingLines = Math.max(rows[row].headingLines,geneLines.length);
+      return {snap,index,geneLines};
+    });
+    const first = entries[0].snap;
+    const perGene = first.scope === 'gene';
+    const hasMissing = entries.some(e => e.snap.values.some(v => v === null));
+    const plottedColumns = Math.min(columns,entries.length);
+    const width = 2*margin + plottedColumns*cellWidth + (plottedColumns-1)*columnGap;
+    const innerWidth = width-2*margin;
+    const longSamples = first.sampleNames.some(name => textWidth(name,sampleFontSize) > 27);
+    const displaySamples = longSamples ? first.sampleNames.map((_,i) => String(i+1)) : first.sampleNames;
+    const keyCols = Math.min(3,plottedColumns);
+    const keyWidth = (innerWidth-(keyCols-1)*columnGap)/keyCols;
+    const sampleKey = longSamples ? first.sampleNames.map((name,i) =>
+      linesFor((i+1)+'  '+name,9.5,keyWidth-3)) : [];
+    const unit = first.log ? 'log₂(' + first.unit + ' + 1)' : first.unit;
+    const rowOffsets = [0];
+    rows.forEach(row => {
+      row.base = (row.headingLines-1)*geneLeading + 91;
+      row.height = row.base + (perGene ? 36 : 15);
+      rowOffsets.push(rowOffsets[rowOffsets.length-1]+row.height+rowGap);
+    });
+
+    const keyRowHeights = [];
+    sampleKey.forEach((lines,i) => {
+      const r = Math.floor(i/keyCols);
+      keyRowHeights[r] = Math.max(keyRowHeights[r] || 0,lines.length*12.2);
+    });
+    const keyHeight = sampleKey.length ? 12 + keyRowHeights.reduce((a,b) => a+b+3,0) : 0;
+    const footerHeight = (perGene ? 23 : (plottedColumns===1 ? 53 : 41)) + keyHeight;
+    const shortHeader = 2;
+    const continuationHeader = 16;
+    const figureHeight = (from,to) => {
+      const head = from===0 && to===rows.length ? shortHeader : continuationHeader;
+      return margin + head + rowOffsets[to]-rowOffsets[from]-rowGap + 15 + footerHeight + 8;
+    };
+
+    function drawFooter(svg, top, gradientID) {
+      const g = element(svg,'g',{id:'plate-legend',transform:'translate('+margin+' '+top+')'});
+      element(g,'line',{x1:0,x2:innerWidth,y1:0,y2:0,stroke:'#c7cec9','stroke-width':0.55});
+      const unitLabel = unit + (perGene ? '  ·  Scale per gene' : '  ·  Shared scale');
+      label(g,0,17,unitLabel,10.6,{fill:black});
+      if (perGene) {
+        if (hasMissing) drawMissing(g,innerWidth-22,17,first.missing);
+      } else if (plottedColumns===1) {
+        drawRamp(g,0,26,innerWidth-(hasMissing ? 35 : 0),first.max,first.palette,gradientID,false);
+        if (hasMissing) drawMissing(g,innerWidth-24,31,first.missing);
+      } else {
+        const rampX = Math.max(148,Math.ceil(textWidth(unitLabel,10.6))+18);
+        const rampLength = Math.min(254,innerWidth-rampX-(hasMissing ? 39 : 0));
+        drawRamp(g,rampX,10.5,rampLength,first.max,first.palette,gradientID,false);
+        if (hasMissing) drawMissing(g,rampX+rampLength+14,17,first.missing);
+      }
+      if (sampleKey.length) {
+        let y = footerHeight-keyHeight+4;
+        const keys = element(g,'g',{'data-sample-key':'true'});
+        label(keys,0,y,'Samples',9.5,{'font-weight':600});
+        y += 13;
+        for (let r=0;r<keyRowHeights.length;r++) {
+          for (let c=0;c<keyCols;c++) {
+            const lines = sampleKey[r*keyCols+c];
+            if (lines) lines.forEach((v,i) => label(keys,c*(keyWidth+columnGap),y+i*12.2,v,9.5,{fill:secondary}));
+          }
+          y += keyRowHeights[r]+3;
+        }
+      }
+    }
+
+    function svg({startRow=0,rowCount=rows.length}={}) {
+      if (!Number.isInteger(startRow) || startRow<0 || startRow>=rows.length ||
+          !Number.isInteger(rowCount) || rowCount<1) throw new Error('组合图行范围无效。');
+      const end = Math.min(rows.length,startRow+rowCount);
+      const partial = startRow!==0 || end!==rows.length;
+      const firstIndex = startRow*columns;
+      const lastIndex = Math.min(ordered.length,end*columns);
+      const height = figureHeight(startRow,end);
+      const root = element(null,'svg',{version:'1.1',width:(width/unitsPerMM)+'mm',height:(height/unitsPerMM)+'mm',
+        viewBox:'0 0 '+width+' '+height,'font-family':font,role:'img','aria-label':'Rice pistil gene expression',
+        'data-plate-rows':end-startRow,'data-start-row':startRow,'data-gene-count':lastIndex-firstIndex});
+      element(root,'title',{},'Rice pistil expression · '+first.matrixName);
+      element(root,'desc',{},'Genes follow matrix row order. Read the panels from left to right, then top to bottom. '+
+        (perGene ? 'Each panel has a separate scale.' : 'All panels share one scale.')+
+        ' Raw units: '+first.unit+'. Colour mapping: '+unit+'.');
+      const members=entries.slice(firstIndex,lastIndex);
+      element(root,'metadata',{},JSON.stringify({
+        matrix:first.matrixName,template:first.templateName,unit:first.unit,transform:unit,
+        geneCount:ordered.length,columns,firstRow:startRow+1,lastRow:end,
+        samples:first.sampleNames,scope:first.scope,colors:first.palette,missingColor:first.missing,
+        genes:members.map(({snap,index})=>({rowInMatrix:index+1,name:snap.gene,raw:snap.values,
+          transformed:snap.transformed,colorDomain:[0,snap.max]}))
+      }));
+      element(root,'rect',{width,height,fill:'#ffffff'});
+      const gradientID='plate-ramp';
+      gradient(element(root,'defs',{}),gradientID,first.palette);
+      if (partial) {
+        label(root,margin,margin+5,'Genes '+(firstIndex+1)+'–'+lastIndex+' / '+ordered.length,10,{fill:secondary});
+      }
+      let top = margin + (partial ? continuationHeader : shortHeader);
+      for (let r=startRow;r<end;r++) {
+        const row=rows[r];
+        const rowGroup=element(root,'g',{'data-plate-row':r,'data-y':top,'data-height':row.height,
+          transform:'translate(0 '+top+')'});
+        for (let c=0;c<columns && row.first+c<entries.length;c++) {
+          drawGene(rowGroup,entries[row.first+c],c,row.base,displaySamples,perGene,gradientID);
+        }
+        top += row.height+rowGap;
+      }
+      drawFooter(root,top-rowGap+15,gradientID);
+      return root;
+    }
+
+    const source = first.matrixName.replace(/\.[a-z0-9]{1,8}$/i,'');
+    const filenameStem = window.PistilExport.portableStem(source || 'rice_pistil')+'_plate_'+
+      (first.log ? 'log2' : '')+first.unit+'_'+(perGene ? 'gene' : 'global');
+    return Object.freeze({svg,rows:rows.length,columns,geneCount:ordered.length,filenameStem,
+      widthMM:width/unitsPerMM,heightMM:figureHeight(0,rows.length)/unitsPerMM});
+  }
+
+  window.PistilPlate=Object.freeze({create});
+})();
+
+</script><script>
+/* Vector PDF exporter for the SVG primitives used by eFP Studio.
+   The paths for repeated organs are shared PDF form objects. Fonts for unusual
+   sample labels are created on demand from the browser's local glyphs. */
+(() => {
+  'use strict';
+  const encoder = new TextEncoder();
+  const num = value => String(Math.round(value * 1e5) / 1e5 || 0);
+  const numbers = value => (String(value || '').match(/[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/ig) || []).map(Number);
+  const pt = value => {
+    const match = /^\s*([\d.e+\-]+)\s*(mm|cm|in|pt|pc|px)?\s*$/i.exec(value || '');
+    return match ? +match[1] * ({mm:72/25.4,cm:72/2.54,in:72,pt:1,pc:12,px:0.75}[match[2]] || .75) : 0;
+  };
+  const and = (x, y) => num(x) + ' ' + num(y);
+  const ref = id => id + ' 0 R';
+
+  class PdfDocument {
+    constructor() { this.objects = [null]; }
+    reserve() { this.objects.push(null); return this.objects.length - 1; }
+    add(text) { const id=this.reserve(); this.objects[id]=text; return id; }
+    stream(text, options = '') {
+      return this.add({bytes:encoder.encode(text),options});
+    }
+    async finish(catalog) {
+      const chunks=[], offsets=[0];
+      let length=0;
+      const append=data=>{
+        const bytes=typeof data==='string'?encoder.encode(data):data;
+        chunks.push(bytes); length+=bytes.length;
+      };
+      append('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n');
+      for (let id=1;id<this.objects.length;id++) {
+        offsets.push(length); append(id+' 0 obj\n');
+        const object=this.objects[id];
+        if (typeof object==='string') append(object);
+        else {
+          let {bytes,options}=object;
+          if (bytes.length>430 && typeof CompressionStream==='function') {
+            const pipe=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+            const compressed=new Uint8Array(await new Response(pipe).arrayBuffer());
+            if(compressed.length<bytes.length){bytes=compressed;options+=' /Filter /FlateDecode';}
+          }
+          append('<< /Length '+bytes.length+' '+options+' >>\nstream\n');
+          append(bytes); append('\nendstream');
+        }
+        append('\nendobj\n');
+      }
+      const xref=length;
+      append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+      offsets.slice(1).forEach(pos=>append(String(pos).padStart(10,'0')+' 00000 n \n'));
+      append('trailer\n<< /Size '+offsets.length+' /Root '+ref(catalog)+' >>\nstartxref\n'+xref+'\n%%EOF\n');
+      return new Blob(chunks,{type:'application/pdf'});
+    }
+  }
+
+  function rgb(value) {
+    if (!value || value==='none' || value==='transparent') return null;
+    let hex=value.replace(/^#/,'');
+    if (/^[0-9a-f]{3}$/i.test(hex)) hex=hex.split('').map(c=>c+c).join('');
+    if (/^[0-9a-f]{6}$/i.test(hex)) return [0,2,4].map(i=>num(parseInt(hex.slice(i,i+2),16)/255)).join(' ');
+    if (/^rgb\(/i.test(value)) return numbers(value).slice(0,3).map(n=>num(n/255)).join(' ');
+    return /^white$/i.test(value)?'1 1 1':'0 0 0';
+  }
+
+  function matrixFor(list) {
+    const out=[];
+    for (const match of (list||'').matchAll(/([a-zA-Z]+)\s*\(([^)]*)\)/g)) {
+      const [a=0,b=0,c=0,d=0,e=0,f=0]=numbers(match[2]);
+      let m;
+      switch(match[1]){
+        case 'translate': m=[1,0,0,1,a,b];break;
+        case 'scale': m=[a,0,0,numbers(match[2]).length>1?b:a,0,0];break;
+        case 'matrix': m=[a,b,c,d,e,f];break;
+        case 'rotate': {
+          const rad=a*Math.PI/180,co=Math.cos(rad),si=Math.sin(rad);
+          m=[co,si,-si,co,b-b*co+c*si,c-b*si-c*co];break;
+        }
+        default: throw Error('PDF 无法识别 SVG 变换 '+match[1]);
+      }
+      out.push(m.map(num).join(' ')+' cm');
+    }
+    return out;
+  }
+
+  function pathData(value) {
+    const tokens=value.match(/[a-df-z]|[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:e[-+]?\d+)?/ig)||[];
+    const out=[];
+    let i=0,cmd='',x=0,y=0,startX=0,startY=0,prev='',cx=0,cy=0;
+    const isCommand=v=>/^[a-z]$/i.test(v||'');
+    while(i<tokens.length) {
+      if(isCommand(tokens[i]))cmd=tokens[i++];
+      const upper=cmd.toUpperCase(),relative=upper!==cmd;
+      if(upper==='Z'){out.push('h');x=startX;y=startY;prev='Z';cmd='';continue;}
+      const count={M:2,L:2,H:1,V:1,C:6,S:4,Q:4,T:2}[upper];
+      if(!count||i+count>tokens.length||isCommand(tokens[i]))throw Error('PDF 路径不受支持：'+upper);
+      const args=tokens.slice(i,i+count).map(Number);i+=count;
+      const xx=k=>args[k]+(relative?x:0), yy=k=>args[k]+(relative?y:0);
+      let endX=x,endY=y;
+      if(upper==='M'||upper==='L'||upper==='H'||upper==='V') {
+        if(upper!=='V')endX=xx(0);
+        if(upper!=='H')endY=yy(upper==='V'?0:1);
+        out.push(and(endX,endY)+(upper==='M'?' m':' l'));
+        if(upper==='M'){startX=endX;startY=endY;cmd=relative?'l':'L';}
+      }else{
+        endX=xx(count-2);endY=yy(count-1);
+        if(upper==='C'||upper==='S'){
+          const c1x=upper==='C'?xx(0):('CS'.includes(prev)&&prev?2*x-cx:x);
+          const c1y=upper==='C'?yy(1):('CS'.includes(prev)&&prev?2*y-cy:y);
+          cx=xx(count-4);cy=yy(count-3);
+          out.push([c1x,c1y,cx,cy,endX,endY].map(num).join(' ')+' c');
+        }else{
+          cx=upper==='Q'?xx(0):('QT'.includes(prev)&&prev?2*x-cx:x);
+          cy=upper==='Q'?yy(1):('QT'.includes(prev)&&prev?2*y-cy:y);
+          out.push([x+(cx-x)*2/3,y+(cy-y)*2/3,endX+(cx-endX)*2/3,endY+(cy-endY)*2/3,endX,endY].map(num).join(' ')+' c');
+        }
+      }
+      x=endX;y=endY;prev=upper;
+    }
+    return out.join('\n');
+  }
+
+  function rectPath(x,y,w,h,rx,ry) {
+    if(!rx||!ry)return [x,y,w,h].map(num).join(' ')+' re';
+    rx=Math.min(rx,w/2);ry=Math.min(ry,h/2);
+    const k=.55228475, r=x+w, b=y+h;
+    return [
+      and(x+rx,y)+' m',and(r-rx,y)+' l',
+      [r-rx+k*rx,y,r,y+ry-k*ry,r,y+ry].map(num).join(' ')+' c',
+      and(r,b-ry)+' l',[r,b-ry+k*ry,r-rx+k*rx,b,r-rx,b].map(num).join(' ')+' c',
+      and(x+rx,b)+' l',[x+rx-k*rx,b,x,b-ry+k*ry,x,b-ry].map(num).join(' ')+' c',
+      and(x,y+ry)+' l',[x,y+ry-k*ry,x+rx-k*rx,y,x+rx,y].map(num).join(' ')+' c','h'
+    ].join('\n');
+  }
+
+  // Marching squares over antialiased glyph coverage gives a single scalable
+  // outline with holes (even-odd winding). These paths are embedded as Unicode
+  // Type 3 glyphs, so labels remain searchable even on machines without CJK fonts.
+  function glyphOutline(ch,bold,ctx) {
+    const em=160;
+    const css=(bold?'bold ':'')+em+'px Arial, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
+    ctx.font=css;
+    const m=ctx.measureText(ch), left=Math.max(0,Math.ceil(m.actualBoundingBoxLeft))+2;
+    const base=Math.max(0,Math.ceil(m.actualBoundingBoxAscent))+3;
+    const w=Math.max(4,left+Math.ceil(m.actualBoundingBoxRight)+3);
+    const h=Math.max(4,base+Math.ceil(m.actualBoundingBoxDescent)+3);
+    const advance=Math.round(m.width*1000/em);
+    ctx.canvas.width=w;ctx.canvas.height=h;ctx.font=css;ctx.fillText(ch,left,base);
+    const pix=ctx.getImageData(0,0,w,h).data;
+    const graph=new Map(), points=new Map();
+    function edge(key,x,y,vA,vB,isVertical) {
+      if(!points.has(key)){
+        const t=(127.5-vA)/(vB-vA);
+        points.set(key,[x+(isVertical?0:t),y+(isVertical?t:0)]);
+      }
+      return key;
+    }
+    function join(a,b) {
+      if(!graph.has(a))graph.set(a,[]);if(!graph.has(b))graph.set(b,[]);
+      graph.get(a).push(b);graph.get(b).push(a);
+    }
+    for(let y=0;y<h-1;y++)for(let x=0;x<w-1;x++){
+      const i=y*w+x, a=pix[4*i+3], b=pix[4*(i+1)+3], c=pix[4*(i+w+1)+3], d=pix[4*(i+w)+3];
+      if((a>127)===(b>127)&&(a>127)===(c>127)&&(a>127)===(d>127))continue;
+      const es=[];
+      if((a>127)!==(b>127))es.push(edge(i*2,x,y,a,b,false));
+      if((b>127)!==(c>127))es.push(edge((i+1)*2+1,x+1,y,b,c,true));
+      if((d>127)!==(c>127))es.push(edge((i+w)*2,x,y+1,d,c,false));
+      if((a>127)!==(d>127))es.push(edge(i*2+1,x,y,a,d,true));
+      if(es.length===2)join(es[0],es[1]);
+      else if(((a+b+c+d)/4>127)===(a>127)){join(es[0],es[1]);join(es[2],es[3]);}
+      else{join(es[0],es[3]);join(es[1],es[2]);}
+    }
+    const scale=1000/em;
+    const fmt=p=>and(Math.round((p[0]-left)*scale),Math.round((base-p[1])*scale));
+    const done=new Set(), outlines=[];
+    for(const start of graph.keys()){
+      if(done.has(start))continue;
+      let id=start,prev=-1;const ring=[];
+      while(!done.has(id)) {
+        done.add(id);ring.push(points.get(id));
+        const neighbors=graph.get(id), n=neighbors[0]===prev?neighbors[1]:neighbors[0];
+        prev=id;id=n;
+      }
+      if(ring.length<3)continue;
+      // Eliminate almost-collinear points while retaining counter shapes.
+      const reduced=[ring[0]];
+      for(let k=1;k<ring.length-1;k++){
+        const [ax,ay]=reduced[reduced.length-1],[bx,by]=ring[k],[cx,cy]=ring[k+1];
+        const cross=Math.abs((bx-ax)*(cy-ay)-(by-ay)*(cx-ax));
+        if(cross>.09*Math.hypot(cx-ax,cy-ay)||Math.hypot(bx-ax,by-ay)>8)reduced.push(ring[k]);
+      }
+      reduced.push(ring[ring.length-1]);
+      outlines.push(fmt(reduced[0])+' m',...reduced.slice(1).map(p=>fmt(p)+' l'),'h');
+    }
+    const box=[-left*scale,(base-h)*scale,(w-left)*scale,base*scale].map(Math.round);
+    const commands=[advance,0,...box].join(' ')+' d1\n'+outlines.join('\n')+'\nf*';
+    return {advance,box,commands};
+  }
+
+  const asciiWidths=[
+    [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+    [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]
+  ];
+  const hex2=n=>n.toString(16).padStart(2,'0');
+  function utf16(ch) {return Array.from({length:ch.length},(_,i)=>ch.charCodeAt(i).toString(16).padStart(4,'0')).join('');}
+  class Fonts {
+    constructor(pdf) {
+      this.pdf=pdf;this.chars=new Map();this.banks=[[],[]];this.all={};
+      for(let i=0;i<2;i++)this.all['F'+i]=pdf.add('<< /Type /Font /Subtype /Type1 /Encoding /WinAnsiEncoding /BaseFont /Helvetica'+(i?'-Bold':'')+' >>');
+      this.ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+    }
+    glyph(ch,bold) {
+      const n=ch.codePointAt(0),style=bold?1:0;
+      if(n>=32&&n<=126)return {font:'F'+style,width:asciiWidths[style][n-32],code:hex2(n)};
+      const key=style+ch;if(this.chars.has(key))return this.chars.get(key);
+      const banks=this.banks[style];let bank=banks[banks.length-1];
+      if(!bank||bank.glyphs.length===254){bank={name:'U'+style+'_'+banks.length,glyphs:[]};banks.push(bank);}
+      const g=glyphOutline(ch,bold,this.ctx),id=bank.glyphs.length+1;
+      bank.glyphs.push({ch,...g});
+      const char={font:bank.name,width:g.advance,code:hex2(id)};this.chars.set(key,char);return char;
+    }
+    embed() {
+      for(const banks of this.banks)for(const bank of banks){
+        const gs=bank.glyphs, pairs=[],difference=[],procedures=[],widths=[];
+        let box=[0,0,0,0];
+        gs.forEach((g,i)=>{
+          const name='/g'+(i+1);difference.push(name);widths.push(g.advance);
+          procedures.push(name+' '+ref(this.pdf.stream(g.commands)));
+          pairs.push('<'+hex2(i+1)+'> <'+utf16(g.ch)+'>');
+          box=box.map((v,j)=>(j<2?Math.min:Math.max)(v,g.box[j]));
+        });
+        const chunks=[];
+        for(let i=0;i<pairs.length;i+=80){const p=pairs.slice(i,i+80);chunks.push(p.length+' beginbfchar\n'+p.join('\n')+'\nendbfchar');}
+        const cmap='/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /'+bank.name+' def\n/CMapType 2 def\n1 begincodespacerange\n<00> <FF>\nendcodespacerange\n'+chunks.join('\n')+'\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend';
+        const toUnicode=this.pdf.stream(cmap);
+        this.all[bank.name]=this.pdf.add('<< /Type /Font /Subtype /Type3 /Name /'+bank.name+' /FontBBox ['+box.join(' ')+'] /FontMatrix [0.001 0 0 0.001 0 0] /CharProcs << '+procedures.join(' ')+' >> /Encoding << /Type /Encoding /Differences [1 '+difference.join(' ')+'] >> /FirstChar 1 /LastChar '+gs.length+' /Widths ['+widths.join(' ')+'] /Resources << >> /ToUnicode '+ref(toUnicode)+' >>');
+      }
+    }
+  }
+
+  function dictionary(entries) {
+    return '<< '+Object.entries(entries).map(([k,id])=>'/'+k+' '+ref(id)).join(' ')+' >>';
+  }
+
+  function getGradient(pdf,gradient,resources,cache) {
+    const fraction=(v,def)=>v==null?def:parseFloat(v)/(String(v).endsWith('%')?100:1);
+    const coords=['x1','y1','x2','y2'].map((a,i)=>fraction(gradient.getAttribute(a),i===2?1:0));
+    const stops=Array.from(gradient.children).map(s=>({
+      at:fraction(s.getAttribute('offset'),0),
+      color:rgb(s.getAttribute('stop-color')||'#000')
+    }));
+    const key=JSON.stringify([coords,stops]);
+    if(cache.has(key))return cache.get(key);
+    if(stops.length<2)throw Error('PDF 色带至少需要两个颜色');
+    const functions=stops.slice(1).map((s,i)=>'<< /FunctionType 2 /Domain [0 1] /C0 ['+stops[i].color+'] /C1 ['+s.color+'] /N 1 >>');
+    const fn=functions.length===1?functions[0]:'<< /FunctionType 3 /Domain [0 1] /Functions ['+functions.join(' ')+'] /Bounds ['+stops.slice(1,-1).map(s=>num(s.at)).join(' ')+'] /Encode ['+functions.map(()=>'0 1').join(' ')+'] >>';
+    const id=pdf.add('<< /ShadingType 2 /ColorSpace /DeviceRGB /Coords ['+coords.map(num).join(' ')+'] /Function '+fn+' /Extend [true true] >>');
+    const name='S'+cache.size;resources[name]=id;cache.set(key,name);return name;
+  }
+
+  function drawText(node,style,fonts) {
+    const text=node.textContent||'';
+    if(!text)return '';
+    const size=parseFloat(style['font-size'])||12, bold=style['font-weight']==='bold'||Number(style['font-weight'])>=600;
+    const chars=Array.from(text,ch=>fonts.glyph(ch,bold));
+    const natural=chars.reduce((sum,ch)=>sum+ch.width*size/1000,0);
+    const target=parseFloat(node.getAttribute('textLength'))||natural;
+    if(!natural)return '';
+    const anchor=style['text-anchor'], x=parseFloat(node.getAttribute('x')||0)-(anchor==='middle'?target/2:anchor==='end'?target:0);
+    const y=parseFloat(node.getAttribute('y')||0);
+    const groups=[];
+    for(const ch of chars){
+      const last=groups[groups.length-1];if(last&&last.font===ch.font)last.encoded+=ch.code;
+      else groups.push({font:ch.font,encoded:ch.code});
+    }
+    return 'BT\n'+num(target/natural)+' 0 0 -1 '+and(x,y)+' Tm\n'+
+      groups.map(g=>'/'+g.font+' '+num(size)+' Tf <'+g.encoded+'> Tj').join('\n')+'\nET';
+  }
+
+  function renderPage(svg,env) {
+    const {pdf,fonts,formIds,formNames,shadeIds,shadeNames}=env;
+    const [left=0,top=0,vw=0,vh=0]=numbers(svg.getAttribute('viewBox'));
+    const width=pt(svg.getAttribute('width'))||vw*.75, height=pt(svg.getAttribute('height'))||vh*.75;
+    if(!(width>0&&height>0&&vw>0&&vh>0))throw Error('PDF 图形尺寸无效');
+    // ISO 32000 pages are limited to 14,400 default units in either direction.
+    const userUnit=Math.max(1,Math.ceil(Math.max(width,height)/14400));
+    if(userUnit>75000)throw Error('PDF 图版过长，请分批导出。');
+    const w=width/userUnit,h=height/userUnit;
+    const commands=['q',[w/vw,0,0,-h/vh,-left*w/vw,h+top*h/vh].map(num).join(' ')+' cm'];
+    const gradients=new Map(Array.from(svg.querySelectorAll('linearGradient'),g=>[g.id,g]));
+    const inherited=['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','font-size','font-weight','text-anchor'];
+    function visit(node,parentStyle) {
+      const tag=node.localName;
+      if(!['svg','g','text','path','polygon','polyline','line','rect'].includes(tag))return;
+      const style={...parentStyle};
+      for(const key of inherited)if(node.hasAttribute(key))style[key]=node.getAttribute(key);
+      const n=key=>parseFloat(node.getAttribute(key))||0;
+      const m=matrixFor(node.getAttribute('transform'));
+      if(tag==='svg'||tag==='g'){
+        if(m.length)commands.push('q',...m);
+        for(const child of node.children)visit(child,style);
+        if(m.length)commands.push('Q');
+        return;
+      }
+      commands.push('q',...m);
+      let fill=tag==='line'?null:rgb(style.fill), stroke=rgb(style.stroke);
+      if(fill)commands.push(fill+' rg');
+      if(stroke){
+        commands.push(stroke+' RG',num(parseFloat(style['stroke-width']||1))+' w',
+          ({round:1,square:2}[style['stroke-linecap']]||0)+' J',
+          ({round:1,bevel:2}[style['stroke-linejoin']]||0)+' j');
+      }
+      const even=style['fill-rule']==='evenodd'?'*':'';
+      const paint=fill&&stroke?'B'+even:fill?'f'+even:stroke?'S':'n';
+      if(tag==='text'){
+        if(fill)commands.push(drawText(node,style,fonts));
+      }else if(tag==='rect'){
+        const x=n('x'),y=n('y'),rw=n('width'),rh=n('height');
+        const path=rectPath(x,y,rw,rh,n('rx')||n('ry'),n('ry')||n('rx'));
+        const match=/^url\(\s*['"]?#([^'")\s]+)['"]?\s*\)$/.exec(style.fill);
+        if(match&&gradients.has(match[1])){
+          const name=getGradient(pdf,gradients.get(match[1]),shadeIds,shadeNames);
+          commands.push('q',path,'W n',[rw,0,0,rh,x,y].map(num).join(' ')+' cm','/'+name+' sh','Q');
+          if(stroke)commands.push(path,'S');
+        }else commands.push(path,paint);
+      }else if(tag==='line'){
+        commands.push(and(n('x1'),n('y1'))+' m',and(n('x2'),n('y2'))+' l',paint);
+      }else{
+        const data=node.getAttribute(tag==='path'?'d':'points')||'';
+        const key=tag+'/'+paint+'/'+data;
+        let name=formNames.get(key);
+        if(!name){
+          let geometry;
+          if(tag==='path')geometry=pathData(data);
+          else{
+            const coords=numbers(data),parts=[];
+            for(let i=0;i+1<coords.length;i+=2)parts.push(and(coords[i],coords[i+1])+(i?' l':' m'));
+            if(tag==='polygon')parts.push('h');
+            geometry=parts.join('\n');
+          }
+          // Expand the local clip to include the entire template and its strokes.
+          name='P'+formNames.size;
+          const bbox='[-100000 -100000 100000 100000]';
+          formIds[name]=pdf.stream(geometry+'\n'+paint,'/Type /XObject /Subtype /Form /BBox '+bbox+' /Resources << >>');
+          formNames.set(key,name);
+        }
+        commands.push('/'+name+' Do');
+      }
+      commands.push('Q');
+    }
+    visit(svg,{fill:'#000',stroke:'none','font-size':'12'});
+    commands.push('Q');
+    return {w,h,userUnit,content:pdf.stream(commands.join('\n'))};
+  }
+
+  function getSVG(input){
+    const svg=typeof input==='string'?new DOMParser().parseFromString(input,'image/svg+xml').documentElement:input;
+    if(!svg||svg.localName!=='svg')throw Error('PDF 需要有效的 SVG 图形。');
+    return svg;
+  }
+
+  async function encode(input) {
+    const pages=Array.isArray(input)?input:[input];
+    if(!pages.length)throw Error('PDF 没有可导出的页面。');
+    const pdf=new PdfDocument(),catalog=pdf.reserve(),tree=pdf.reserve(),resources=pdf.reserve();
+    const fonts=new Fonts(pdf),env={pdf,fonts,formIds:{},formNames:new Map(),shadeIds:{},shadeNames:new Map()};
+    const children=[];
+    for(const page of pages){
+      const {w,h,userUnit,content}=renderPage(getSVG(page),env);
+      children.push(pdf.add('<< /Type /Page /Parent '+ref(tree)+' /MediaBox [0 0 '+and(w,h)+']'+(userUnit>1?' /UserUnit '+userUnit:'')+' /Resources '+ref(resources)+' /Contents '+ref(content)+' >>'));
+      if(pages.length>1)await new Promise(resolve=>setTimeout(resolve,0));
+    }
+    fonts.embed();
+    pdf.objects[resources]='<< /Font '+dictionary(fonts.all)+' /XObject '+dictionary(env.formIds)+' /Shading '+dictionary(env.shadeIds)+' >>';
+    pdf.objects[tree]='<< /Type /Pages /Count '+children.length+' /Kids ['+children.map(ref).join(' ')+'] >>';
+    pdf.objects[catalog]='<< /Type /Catalog /Pages '+ref(tree)+' >>';
+    return pdf.finish(catalog);
+  }
+  window.EfpPDF=Object.freeze({encode});
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const dpi = 300;
+  const maxOffset = 0xffffffff;
+  const inches = {mm:1/25.4, cm:1/2.54, in:1, pt:1/72, pc:1/6, px:1/96};
+
+  function pixels(length) {
+    const match = /^\s*(\d*\.?\d+(?:e[+-]?\d+)?)\s*(mm|cm|in|pt|pc|px)?\s*$/i.exec(length);
+    const value = match && Math.round(Number(match[1]) * inches[(match[2] || 'px').toLowerCase()] * dpi);
+    if (!value || value < 1 || value > maxOffset) throw new Error('无法读取图版的打印尺寸，请改用 SVG 导出。');
+    return value;
+  }
+
+  function svgRoot(svg) {
+    if (typeof svg === 'string') svg = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+    if (svg?.localName !== 'svg') throw new Error('TIFF 导出需要完整的 SVG 图版。');
+    return svg;
+  }
+
+  // Serialize each publication row once. Clipping the SVG viewport and omitting distant
+  // rows keeps raster buffers small even when the entire plate is taller than a canvas.
+  function prepareBands(svg, width, height) {
+    const serialize = new XMLSerializer();
+    const frame = svg.cloneNode(false);
+    frame.setAttribute('width', width);
+    frame.setAttribute('height', height);
+    const open = serialize.serializeToString(frame).replace(/\/>$/, '>').replace(/<\/(?:[\w.-]+:)?svg>$/, '');
+    const base = svg.viewBox.baseVal;
+    const sections = [];
+    let rowSection;
+    for (const node of svg.children) {
+      if (['title','desc','metadata'].includes(node.localName)) continue;
+      const markup = serialize.serializeToString(node);
+      const top = Number(node.getAttribute('data-y'));
+      const span = Number(node.getAttribute('data-height'));
+      if (node.hasAttribute('data-plate-row') && Number.isFinite(top) && span > 0) {
+        if (!rowSection) {
+          rowSection = [];
+          sections.push(rowSection);
+        }
+        rowSection.push({top, bottom:top + span, markup});
+      } else {
+        rowSection = null;
+        sections.push(markup);
+      }
+    }
+    // Account for subpixel rounding at the declared print size. On a very tall plate,
+    // even a fractional pixel of horizontal letterboxing can shift rows significantly.
+    const hasBox = base.width > 0 && base.height > 0;
+    const aspect = svg.preserveAspectRatio.baseVal;
+    const scaleX = width / base.width, scaleY = height / base.height;
+    const scale = aspect.align === 1 ? scaleY :
+      (aspect.meetOrSlice === 2 ? Math.max(scaleX, scaleY) : Math.min(scaleX, scaleY));
+    const yAlign = aspect.align <= 4 ? 0 : aspect.align <= 7 ? 0.5 : 1;
+    const yOffset = (height - base.height * scale) * yAlign;
+    return (y, rows) => {
+      const parts = [`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${rows}" viewBox="0 ${y} ${width} ${rows}">`, open];
+      const extra = 4 / scale;
+      const min = hasBox ? base.y + (y - yOffset) / scale - extra : -Infinity;
+      const max = hasBox ? base.y + (y + rows - yOffset) / scale + extra : Infinity;
+      for (const section of sections) {
+        if (typeof section === 'string') { parts.push(section); continue; }
+        // Row extents from the plate layout are ordered from top to bottom.
+        let low = 0, high = section.length;
+        while (low < high) {
+          const middle = low + Math.floor((high - low) / 2);
+          if (section[middle].bottom < min) low = middle + 1;
+          else high = middle;
+        }
+        for (let i = low; i < section.length && section[i].top <= max; i++) parts.push(section[i].markup);
+      }
+      parts.push(`</${svg.tagName}></svg>`);
+      return new Blob(parts, {type:'image/svg+xml;charset=utf-8'});
+    };
+  }
+
+  async function paint(ctx, blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      ctx.drawImage(image, 0, 0);
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  function rgbStrip(ctx, width, y, rows) {
+    const rgba = ctx.getImageData(0, y, width, rows).data;
+    const rgb = new Uint8Array(width * rows * 3);
+    for (let r = 0, w = 0; w < rgb.length; r += 4, w += 3) {
+      rgb[w] = rgba[r]; rgb[w+1] = rgba[r+1]; rgb[w+2] = rgba[r+2];
+    }
+    return rgb;
+  }
+
+  function directory(width, height, rowsPerStrip, strips, compression) {
+    // Classic little-endian TIFF. StripOffsets and StripByteCounts must be inlined
+    // when a tiny figure fits in a single strip. Offsets refer to the final Blob.
+    const count = 13;
+    const ifdEnd = 8 + 2 + count * 12 + 4;
+    const bits = ifdEnd, resolution = bits + 6;
+    const offsets = resolution + 8, lengths = offsets + 4 * strips.length;
+    const dataStart = strips.length === 1 ? offsets : lengths + 4 * strips.length;
+    const head = new Uint8Array(dataStart);
+    const out = new DataView(head.buffer);
+    out.setUint16(0, 0x4949, true);
+    out.setUint16(2, 42, true);
+    out.setUint32(4, 8, true);
+    out.setUint16(8, count, true);
+    let pos = 10;
+    function tag(id, type, n, value) {
+      out.setUint16(pos, id, true); out.setUint16(pos + 2, type, true); out.setUint32(pos + 4, n, true);
+      if (type === 3 && n === 1) out.setUint16(pos + 8, value, true);
+      else out.setUint32(pos + 8, value, true);
+      pos += 12;
+    }
+    tag(256,4,1,width); tag(257,4,1,height); tag(258,3,3,bits); tag(259,3,1,compression);
+    tag(262,3,1,2); // RGB
+    tag(273,4,strips.length,strips.length === 1 ? dataStart : offsets);
+    tag(277,3,1,3); tag(278,4,1,rowsPerStrip);
+    tag(279,4,strips.length,strips.length === 1 ? strips[0].size : lengths);
+    tag(282,5,1,resolution); tag(283,5,1,resolution); tag(284,3,1,1); // chunky RGB
+    tag(296,3,1,2); // inches
+    for (let i = 0; i < 3; i++) out.setUint16(bits + 2 * i, 8, true);
+    out.setUint32(resolution, dpi, true); out.setUint32(resolution + 4, 1, true);
+    let at = dataStart;
+    strips.forEach((strip, i) => {
+      if (strips.length > 1) {
+        out.setUint32(offsets + 4 * i, at, true);
+        out.setUint32(lengths + 4 * i, strip.size, true);
+      }
+      at += strip.size;
+      if (at > maxOffset) throw new Error('文件超过单张标准 TIFF 的 4 GB 上限，请改为导出 SVG 或 PDF。');
+    });
+    return head;
+  }
+
+  async function encode(input, {onProgress, signal} = {}) {
+    const svg = svgRoot(input);
+    const width = pixels(svg.getAttribute('width'));
+    const height = pixels(svg.getAttribute('height'));
+    if (width > 16384) throw new Error('当前图版太宽，请减少每行的列数，或导出矢量 PDF / SVG。');
+    const makeBand = prepareBands(svg, width, height);
+    const rowsPerStrip = Math.max(1, Math.min(256, Math.floor(512 * 1024 / (3 * width))));
+    const bandBudget = Math.min(4096, Math.floor(4 * 1024 * 1024 / width));
+    const rowsPerBand = Math.max(1, Math.floor(bandBudget / rowsPerStrip)) * rowsPerStrip;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    const ctx = canvas.getContext('2d', {alpha:false,willReadFrequently:true});
+    if (!ctx) throw new Error('浏览器无法创建绘图画布，请改用 SVG 或 PDF 导出。');
+    let compression = 1;
+    try { new CompressionStream('deflate'); compression = 8; } catch { /* Uncompressed baseline TIFF is valid everywhere. */ }
+    const strips = [];
+    try {
+      for (let y = 0; y < height; y += rowsPerBand) {
+        signal?.throwIfAborted();
+        const rows = Math.min(rowsPerBand, height - y);
+        canvas.height = rows;
+        await paint(ctx, makeBand(y, rows));
+        for (let line = 0; line < rows; line += rowsPerStrip) {
+          signal?.throwIfAborted();
+          const raw = new Blob([rgbStrip(ctx, width, line, Math.min(rowsPerStrip, rows - line))]);
+          const compressed = compression === 8 ? await new Response(raw.stream().pipeThrough(new CompressionStream('deflate'))).blob() : raw;
+          strips.push(compressed);
+        }
+        onProgress?.((y + rows) / height);
+        if (y + rows < height) await new Promise(done => setTimeout(done, 0));
+      }
+      return new Blob([directory(width, height, rowsPerStrip, strips, compression), ...strips], {type:'image/tiff'});
+    } finally { canvas.width = canvas.height = 1; }
+  }
+  window.EfpTIFF = Object.freeze({encode});
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const nextFrame = () => new Promise(resolve => setTimeout(resolve, 0));
+  const formatNumber = n => Number(n.toFixed(1)).toLocaleString('zh-CN');
+  const previewRows = 5;
+  const previewGeneLimit = 100;
+  let view = null;
+  let lastFormat = 'svg';
+  let lastColumns = 4;
+
+  function saveFile(file) {
+    const href = URL.createObjectURL(file.blob);
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = file.filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 60000);
+  }
+
+  function selectedSVG(session) {
+    if (session.single) return session.singleSvg;
+    return session.plate.svg();
+  }
+
+  function makePages(session) {
+    // Typical gene panels fit a single sheet. Tile exceptionally tall figures
+    // before reaching the 200-inch compatibility limit of PDF readers.
+    const plate = session.plate;
+    if (!plate || plate.heightMM < 4900) return selectedSVG(session);
+    const pageRows = Math.max(1, Math.floor(4600 * plate.rows / plate.heightMM));
+    const pages = [];
+    for (let row = 0; row < plate.rows; row += pageRows) {
+      pages.push(plate.svg({startRow:row, rowCount:Math.min(pageRows,plate.rows-row)}));
+    }
+    return pages;
+  }
+
+  function status(message, error = false) {
+    el('plate-status').textContent = message;
+    el('plate-status').dataset.error = String(error);
+  }
+
+  function updateControls() {
+    if (!view) return;
+    const format = el('output-format').value;
+    const zip = format === 'zip';
+    const single = view.single;
+    const columns = Number(el('plate-columns').value);
+    const plate = view.plate;
+    const mmWidth = single ? parseFloat(view.singleSvg.getAttribute('width')) : plate.widthMM;
+    const mmHeight = single ? parseFloat(view.singleSvg.getAttribute('height')) : plate.heightMM;
+    el('columns-field').hidden = single;
+    el('plate-columns').disabled = zip || !!view.controller;
+    el('output-format').disabled = !!view.controller;
+    el('plate-layout-label').textContent = single ? '当前基因 · 6 个样本' : zip ?
+      view.names.length.toLocaleString() + ' 张独立 SVG' : plate.rows.toLocaleString() + ' 行 × ' + Math.min(plate.columns,view.names.length) + ' 列';
+    const mm = [mmWidth,mmHeight].map(formatNumber).join(' × ')+' mm';
+    const px = [mmWidth,mmHeight].map(v=>Math.round(v*300/25.4).toLocaleString('zh-CN')).join(' × ')+' px';
+    el('plate-size-label').textContent = zip ? '180 × 72 mm / 张' : (format==='tif' ? mm+' · '+px : mm);
+    const note = el('preview-note');
+    let message = '';
+    if (zip) message = 'ZIP 包含每个基因各自的矢量图。';
+    else if (!single && plate.geneCount>previewGeneLimit && plate.rows>previewRows) message = '预览前 '+previewRows+' 行，下载包含全部 '+plate.rows.toLocaleString()+' 行。';
+    if (!single && format==='pdf' && plate.heightMM>=4900) message += ' 超长 PDF 会按完整行分页。';
+    note.textContent = message;
+    note.hidden = !message;
+    el('plate-save').disabled = !!view.controller;
+    el('plate-save').querySelector('span').textContent = view.controller ? '正在生成…' :
+      (zip ? '下载 ZIP' : single ? '下载单图' : '下载组图');
+    lastColumns = columns;
+  }
+
+  function updatePreview() {
+    if (!view) return;
+    const preview = el('plate-preview');
+    if (view.single) {
+      preview.classList.remove('long-proof');
+      preview.replaceChildren(view.singleSvg.cloneNode(true));
+    } else {
+      view.plate = window.PistilPlate.create({
+        names:view.names,configForGene:view.configForGene,columns:Number(el('plate-columns').value)
+      });
+      const rows = view.plate.geneCount<=previewGeneLimit ? view.plate.rows : Math.min(previewRows,view.plate.rows);
+      preview.classList.toggle('long-proof',rows>previewRows);
+      preview.replaceChildren(view.plate.svg({startRow:0,rowCount:rows}));
+    }
+    status('');
+    updateControls();
+  }
+
+  async function exportPicture() {
+    const session = view;
+    if (!session || session.controller) return;
+    const ctrl = new AbortController();
+    session.controller = ctrl;
+    const format = el('output-format').value;
+    const single = session.single;
+    updateControls();
+    status('正在生成文件…');
+    try {
+      await nextFrame();
+      if (ctrl.signal.aborted) return;
+      let file;
+      if (format==='zip') {
+        file = await window.exportAllGenes({
+          names:session.names,configForGene:session.configForGene,signal:ctrl.signal,
+          onProgress:(count,total)=>{if (!ctrl.signal.aborted) status('正在打包 '+count+' / '+total+' 张 SVG');}
+        });
+      } else {
+        const stem = single ? session.singleFilename.replace(/\.svg$/i,'') : session.plate.filenameStem;
+        let blob;
+        if (format==='pdf') {
+          blob = await window.EfpPDF.encode(makePages(session));
+        } else if (format==='tif') {
+          blob = await window.EfpTIFF.encode(selectedSVG(session), {
+            signal:ctrl.signal,
+            onProgress:fraction=>{if (!ctrl.signal.aborted) status('正在生成 TIFF · '+Math.round(fraction*100)+'%');}
+          });
+        } else {
+          const svg = selectedSVG(session);
+          const xml = '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(svg);
+          blob = new Blob([xml], {type:'image/svg+xml;charset=utf-8'});
+        }
+        file = {blob,filename:stem+(format==='tif'?'_300dpi':'')+'.'+format};
+      }
+      if (ctrl.signal.aborted || session!==view) return;
+      saveFile(file);
+      status('已开始下载 '+file.filename);
+    } catch (error) {
+      if (!ctrl.signal.aborted && session===view) status('生成失败：'+error.message,true);
+    } finally {
+      if (session===view) {session.controller=null;updateControls();}
+    }
+  }
+
+  function open(options) {
+    const session = Object.assign({},options,{controller:null});
+    const dialog = el('plate-dialog');
+    if (dialog.open) return;
+    view=session;
+    if (session.single) {
+      const api = window.PistilExport;
+      const snap = api.snapshot(session.configForGene(session.current));
+      session.singleFilename=api.filename(snap);
+      session.singleSvg = new DOMParser().parseFromString(api.serialize(snap),'image/svg+xml').documentElement;
+    }
+    const format=el('output-format');
+    const zipOption=format.querySelector('[value="zip"]');
+    zipOption.disabled=session.single;
+    zipOption.hidden=session.single;
+    format.value=session.single && lastFormat==='zip' ? 'svg' : lastFormat;
+    el('plate-columns').value=String(lastColumns);
+    el('plate-title').textContent=session.single ? '导出当前基因' : '全部基因组图';
+    el('plate-description').textContent=session.single ? session.current+' · '+session.source :
+      session.names.length.toLocaleString()+' 个基因 · 按矩阵行序从左到右排列';
+    updatePreview();
+    dialog.showModal();
+  }
+
+  const dialog=el('plate-dialog');
+  el('plate-columns').addEventListener('change',updatePreview);
+  el('output-format').addEventListener('change',()=>{
+    lastFormat=el('output-format').value;
+    status('');
+    updateControls();
+  });
+  el('plate-save').addEventListener('click',exportPicture);
+  el('plate-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{
+    if (view?.controller) view.controller.abort();
+    view=null;
+    el('plate-preview').replaceChildren();
+  });
+  window.openExpressionExport=open;
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const example = window.EFP_EXAMPLE;
+  const defaults = ['#0571B0','#92C5DE','#F7F7F7','#F4A582','#CA0020'];
+  const missingColor = '#ACB4B1';
+  const pageSize = 12;
+  const fmt = value => Number.isFinite(value) ? String(Number(value.toPrecision(5))) : 'NA';
+  const logValue = value => Number.isFinite(value) ? Math.log1p(value)/Math.LN2 : null;
+  let matrix, geneNames=[], filtered=[], current='', picked=-1, page=0, rawMax=0, palette=defaults.slice(), channels, db;
+
+  const storeName='workspace';
+  function openStorage() {
+    return new Promise((resolve,reject) => {
+      const req=indexedDB.open('rice-pistil-efp-studio',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore(storeName);
+      req.onsuccess=()=>{db=req.result;db.onversionchange=()=>db.close();resolve();};
+      req.onerror=()=>reject(req.error);
+      req.onblocked=()=>reject(new Error('本地存储暂时不可用'));
+    });
+  }
+  function read(key) {
+    return new Promise((resolve,reject)=>{
+      const req=db.transaction(storeName).objectStore(storeName).get(key);
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });
+  }
+  function save(key,value) {
+    if(!db)return;
+    try{
+      const tx=db.transaction(storeName,'readwrite');
+      const store=tx.objectStore(storeName);
+      if(value==null)store.delete(key);else store.put(value,key);
+      tx.onabort=()=>{ $('storage-status').textContent='本地保存未完成，当前标签页仍可使用'; };
+    }catch{ $('storage-status').textContent='本地保存未完成，当前标签页仍可使用'; }
+  }
+  function storeSettings(){save('options',{palette,transform:$('transform').value,scope:$('scope').value});}
+  function updatePalette(colors){
+    palette=colors.slice();
+    channels=palette.map(hex=>[1,3,5].map(pos=>parseInt(hex.slice(pos,pos+2),16)));
+    document.documentElement.style.setProperty('--palette','linear-gradient(to right,'+palette.join(',')+')');
+  }
+  function getColor(value,max){
+    if(!Number.isFinite(value)) return missingColor;
+    const p=(max>0?Math.max(0,Math.min(1,value/max)):0)*(palette.length-1);
+    const k=Math.min(Math.floor(p),palette.length-2), f=p-k;
+    return '#'+channels[k].map((c,i)=>Math.round(c+(channels[k+1][i]-c)*f).toString(16).padStart(2,'0')).join('');
+  }
+  function useMatrix(next){
+    matrix=next;
+    geneNames=next.geneOrder||Object.keys(next.genes);
+    current=next===example?'EPFL10':geneNames[0];
+    rawMax=0;
+    for(const g of geneNames) for(const value of next.genes[g]) if(Number.isFinite(value)&&value>rawMax)rawMax=value;
+    picked=-1;page=0;$('gene-search').value='';
+    $('source-label').textContent=matrix.source;$('source-label').title=matrix.source;
+    $('dataset-count').textContent=geneNames.length.toLocaleString()+' 个基因 · '+matrix.samples.length+' 个样本';
+    $('dataset-unit').textContent=matrix.unit;
+    $('reset-demo').hidden=matrix===example;
+    $('transform').options[0].textContent='log₂('+matrix.unit+' + 1)';
+    $('transform').options[1].textContent='原始 '+matrix.unit;
+    $('raw-header').textContent=matrix.unit;$('log-header').textContent=$('transform').options[0].textContent;
+    filterGenes();render();
+  }
+  function configForGene(gene){
+    const scope=$('scope').value, log=$('transform').value==='log', values=matrix.genes[gene];
+    const transformed=log?values.map(logValue):values;
+    const sampleMax = values.reduce((a,b)=>Number.isFinite(b)?Math.max(a,b):a,0);
+    const rawLimit=scope==='all'?rawMax:sampleMax;
+    return {gene,values,sampleNames:matrix.samples,shapes:example.shapes,transformed,max:log?logValue(rawLimit):rawLimit,
+      log,scope,palette,format:fmt,color:getColor,selectSample,matrixName:matrix.source,unit:matrix.unit};
+  }
+  function spark(values){
+    const svgNS='http://www.w3.org/2000/svg', el=document.createElementNS(svgNS,'svg');
+    el.setAttribute('viewBox','0 0 46 17');el.setAttribute('aria-hidden','true');
+    const mapped=values.map(logValue), defined=mapped.filter(Number.isFinite);
+    if(!defined.length)return el;
+    const lo=Math.min(...defined),hi=Math.max(...defined);
+    let group=[];
+    function draw(){
+      if(!group.length)return;
+      const l=document.createElementNS(svgNS,'polyline');l.setAttribute('points',group.length===1?group[0]+' '+group[0]:group.join(' '));el.append(l);group=[];
+    }
+    mapped.forEach((v,i)=>{
+      if(v===null){draw();return;}
+      const y=hi===lo?8.5:15-(v-lo)/(hi-lo)*13;
+      group.push((1+i*8.8).toFixed(1)+','+y.toFixed(2));
+    });
+    draw();return el;
+  }
+  function filterGenes(){
+    const q=$('gene-search').value.trim().toLowerCase();
+    filtered=q?geneNames.filter(name=>name.toLowerCase().includes(q)):geneNames;
+    page=0;geneList();
+  }
+  function geneList(){
+    const list=$('gene-list');list.replaceChildren();
+    $('gene-count').textContent=filtered.length.toLocaleString();
+    $('no-results').hidden=!!filtered.length;
+    for(const gene of filtered.slice(page*pageSize,(page+1)*pageSize)){
+      const b=document.createElement('button');b.type='button';b.className='gene-button';b.dataset.gene=gene;
+      const s=document.createElement('span');s.textContent=gene;b.append(s,spark(matrix.genes[gene]));
+      b.title=gene;b.setAttribute('aria-pressed',String(gene===current));
+      b.onclick=()=>{current=gene;picked=-1;
+        for(const x of list.children)x.setAttribute('aria-pressed',String(x.dataset.gene===gene));render();};
+      list.append(b);
+    }
+    const pages=Math.ceil(filtered.length/pageSize);
+    $('pager').hidden=pages<=1;$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+    $('page-num').textContent=(page+1)+' / '+pages;
+  }
+  function selectSample(index){
+    picked=index;
+    Array.from($('value-table').tBodies[0].rows).forEach((row,i)=>{row.dataset.picked=String(i===index);});
+    window.markPistilSample(index);
+  }
+  function render(){
+    const c=configForGene(current);
+    $('gene-title').textContent=current;
+    const measured = c.values.filter(Number.isFinite);
+    const maxValue=measured.length?Math.max(...measured):null;
+    let peak='全部样本未测';
+    if(measured.length){
+      const peaks=c.sampleNames.filter((_,i)=>c.values[i]===maxValue);
+      peak=peaks.length===measured.length&&peaks.length>1?'已测样本数值相同 · '+fmt(maxValue)+' '+matrix.unit:'最高 '+peaks.join(' / ')+' · '+fmt(maxValue)+' '+matrix.unit;
+    }
+    $('peak').textContent=peak;
+    window.drawPistilFigure(c);
+    $('legend-title').textContent=c.log?'log₂('+c.unit+' + 1)':c.unit;
+    $('legend-scope').textContent=c.scope==='all'?'全矩阵色标':'当前基因色标';
+    const ramp=document.querySelector('.scale-ramp');
+    ramp.style.background=c.max>0?'var(--palette)':palette[0];
+    $('legend-ticks').replaceChildren();
+    for(const fraction of c.max>0?[0,.25,.5,.75,1]:[0]){
+      const tick=document.createElement('span');tick.textContent=String(Number((fraction*c.max).toPrecision(4)));$('legend-ticks').append(tick);
+    }
+    $('na-key').hidden=measured.length===c.values.length;
+    const tbody=$('value-table').tBodies[0];tbody.replaceChildren();
+    c.values.forEach((value,i)=>{
+      const row=tbody.insertRow();row.dataset.sample=c.sampleNames[i];
+      const name=row.insertCell(), sw=document.createElement('i'), color=getColor(c.transformed[i],c.max);
+      sw.className='swatch';sw.style.background=color;name.append(sw,document.createTextNode(c.sampleNames[i]));
+      row.insertCell().textContent=Number.isFinite(value)?String(value):'NA';
+      const tr=row.insertCell();tr.textContent=fmt(logValue(value));
+      if(Number.isFinite(value))tr.title=String(logValue(value));
+      const cell=row.insertCell();const track=document.createElement('div');track.className='measure';
+      if(Number.isFinite(value)){
+        const pct=c.max>0?100*(c.transformed[i]/c.max):0;
+        const bar=document.createElement('b');bar.style.width=pct+'%';bar.style.background=color;track.append(bar);track.title=fmt(pct)+'%';
+        cell.append(track);
+      }else{cell.textContent='—';}
+      row.onclick=()=>selectSample(i);
+    });
+    selectSample(picked);
+  }
+  function bind(){
+    $('gene-search').oninput=filterGenes;
+    $('gene-search').onkeydown=e=>{
+      const first=$('gene-list').querySelector('button');if(!first)return;
+      if(e.key==='Enter'){first.click();e.preventDefault();}
+      if(e.key==='ArrowDown'){first.focus();e.preventDefault();}
+    };
+    $('prev').onclick=()=>{if(page>0){page--;geneList();}};
+    $('next').onclick=()=>{if((page+1)*pageSize<filtered.length){page++;geneList();}};
+    for(const id of ['transform','scope'])$(id).onchange=()=>{render();storeSettings();};
+    $('palette-btn').onclick=()=>{
+      const max=configForGene(current).max;
+      window.openPaletteEditor({
+        palette,lowLabel:'0',centerLabel:fmt(max/2),highLabel:fmt(max),
+        onApply:colors=>{updatePalette(colors);render();storeSettings();}
+      });
+    };
+    $('import-btn').onclick=()=>window.openMatrixImport({sampleNames:matrix.samples,unit:matrix.unit,onApply:next=>{useMatrix(next);save('matrix',next);}});
+    $('reset-demo').onclick=()=>{useMatrix(example);save('matrix',null);};
+    const openExport = single => window.openExpressionExport({
+      single, current, names:geneNames, configForGene, source:matrix.source
+    });
+    $('export-svg').onclick=()=>openExport(true);
+    $('batch-btn').onclick=()=>openExport(false);
+  }
+  async function init(){
+    let saved,options;
+    try{
+      await openStorage();[saved,options]=await Promise.all([read('matrix'),read('options')]);
+      $('storage-status').textContent='数据与配色仅保存在当前浏览器';
+    }catch{$('storage-status').textContent='数据与配色仅在本次页面中使用';}
+    const custom=options?.palette;
+    updatePalette(Array.isArray(custom)&&custom.length===5&&custom.every(v=>/^#[a-f0-9]{6}$/i.test(v))?custom:defaults);
+    if(['raw','log'].includes(options?.transform))$('transform').value=options.transform;
+    if(['gene','all'].includes(options?.scope))$('scope').value=options.scope;
+    useMatrix(saved&&saved.genes&&saved.samples?.length===6?saved:example);
+    bind();
+  }
+  init();
+})();
+
+</script>
+</body></html>
