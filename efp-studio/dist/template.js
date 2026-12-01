@@ -277,6 +277,7 @@
     cached.set(tpl,root);
     return tpl;
   }
+  const hasOwn=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
   const norm=value=>String(value).normalize('NFKC').trim().toLocaleLowerCase('en-US');
   function restored(template){
     if(!recovered.has(template))recovered.set(template,build(template.svg,template.name,true));
@@ -284,7 +285,7 @@
   }
   function ensureOriginalColors(template){
     if(hydrated.has(template))return hydrated.get(template);
-    if(template.regions.every(r=>Object.hasOwn(r,'sourceColor')))return template;
+    if(template.regions.every(r=>hasOwn(r,'sourceColor')))return template;
     const rebuilt=restored(template),byID=new Map(rebuilt.regions.map(r=>[r.id,r]));
     const fixed={...template,regions:template.regions.map(r=>({...r,sourceColor:byID.get(r.id)?.sourceColor??null}))};
     cached.set(fixed,cached.get(rebuilt));hydrated.set(template,fixed);return fixed;
@@ -296,7 +297,7 @@
     const mapping={};
     for(const group of Array.from(template.groups||[]).reverse()){
       const sample=match(group.sourceId)||match(group.label);
-      if(sample)for(const id of group.ids)if(!Object.hasOwn(mapping,id))mapping[id]=sample;
+      if(sample)for(const id of group.ids)if(!hasOwn(mapping,id))mapping[id]=sample;
     }
     for(const r of template.regions){const sample=match(r.sourceId)||match(r.label);if(sample)mapping[r.id]=sample;}
     return mapping;
@@ -317,22 +318,22 @@
     const ids=new Set(src.regions.map(r=>r.id));
     const previous=src.mapping||{},origins=src.mappingOrigins||{};
     const manual={...(src.manualMapping||{})};
-    const untracked=Object.keys(previous).filter(id=>!origins[id]&&!Object.hasOwn(manual,id));
+    const untracked=Object.keys(previous).filter(id=>!origins[id]&&!hasOwn(manual,id));
     if(untracked.length){
       // Old saves predate provenance. Their same-name matches can be regenerated.
       // Preserve explicit unmapping and assignments which cannot come from name matching.
       const legacyNames=nameMatches(src,[...sampleNames,...Object.values(previous).filter(s=>typeof s==='string')]);
       for(const id of untracked)if(previous[id]===null||legacyNames[id]!==previous[id])manual[id]=previous[id];
     }
-    for(const [id,origin] of Object.entries(origins))if(origin==='manual'&&Object.hasOwn(previous,id)&&!Object.hasOwn(manual,id))manual[id]=previous[id];
+    for(const [id,origin] of Object.entries(origins))if(origin==='manual'&&hasOwn(previous,id)&&!hasOwn(manual,id))manual[id]=previous[id];
     const candidates=src.colorCode?colorCoverage(src,sampleNames).mapping:nameMatches(src,sampleNames);
     out.manualMapping={};out.mapping={};out.mappingOrigins={};
     for(const id of ids){
-      if(Object.hasOwn(manual,id)){
+      if(hasOwn(manual,id)){
         const sample=manual[id];
         out.manualMapping[id]=sample;out.mappingOrigins[id]='manual';
         if(sample===null||valid.has(sample))out.mapping[id]=sample;
-      }else if(Object.hasOwn(candidates,id)){
+      }else if(hasOwn(candidates,id)){
         out.mapping[id]=candidates[id];out.mappingOrigins[id]=src.colorCode?'color':'name';
       }
     }
@@ -503,7 +504,7 @@
       cmd('code-reset-manual').hidden=!draft||!manualCount;
     }
     function rememberManual(ids){
-      const before=ids.map(id=>[id,Object.hasOwn(draft.manualMapping,id),draft.manualMapping[id],draft.paintModes[id]]);
+      const before=ids.map(id=>[id,hasOwn(draft.manualMapping,id),draft.manualMapping[id],draft.paintModes[id]]);
       history.push(before);if(history.length>40)history.shift();
     }
     function dropManual(id){
@@ -521,8 +522,8 @@
       if(!draft||!item)return;
       const ids=activeMembers(item),sample=sampleSelect.value||null,paint=$('paint').value;
       const restore=sample===revertValue;
-      const changes=ids.filter(id=>restore?Object.hasOwn(draft.manualMapping,id):
-        !Object.hasOwn(draft.manualMapping,id)||sample!==draft.manualMapping[id]||(sample&&paint!==(draft.paintModes[id]||'auto')));
+      const changes=ids.filter(id=>restore?hasOwn(draft.manualMapping,id):
+        !hasOwn(draft.manualMapping,id)||sample!==draft.manualMapping[id]||(sample&&paint!==(draft.paintModes[id]||'auto')));
       if(!changes.length){notify(item.label+' 已是当前分配。');return;}
       rememberManual(changes);
       changes.forEach(id=>{

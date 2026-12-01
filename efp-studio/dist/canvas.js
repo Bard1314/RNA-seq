@@ -54,7 +54,7 @@
     function changed() {onChange({...current},sync());}
     preset.onchange = () => {
       const mode = preset.value;
-      if (Object.hasOwn(paper,mode)) {
+      if (Object.prototype.hasOwnProperty.call(paper,mode)) {
         const [short,long] = paper[mode];
         const landscape = current.width > current.height;
         show({mode, width:landscape?long:short, height:landscape?short:long});

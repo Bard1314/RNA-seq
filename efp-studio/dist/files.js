@@ -129,7 +129,15 @@
         catch(e){draft.matrix=null;errors.set('conversion',e.message);}
       }
       const names=draft.matrix?.samples||[];
-      const mapped=window.EfpTemplate.withColorCode(draft.template,draft.code,names);
+      let mapped=null;
+      try {
+        mapped=window.EfpTemplate.withColorCode(draft.template,draft.code,names);
+        showPreview();
+        errors.delete('preview');
+      } catch(e) {
+        $('[data-preview-content]').textContent='';
+        errors.set('preview','无法生成映射预览，请重新选择文件。'+e.message);
+      }
       const linked=mapped?names.length-window.EfpTemplate.missing(mapped,names).length:0;
       const regions=mapped?Object.values(mapped.mapping).filter(Boolean).length:0;
       const filenames={matrix:matrixInput?.source||draft.matrix?.source,template:draft.template?.name,code:draft.code?.name};
@@ -138,14 +146,13 @@
       const overview=[];
       if(draft.matrix){overview.push(`${draft.matrix.geneOrder?.length||Object.keys(draft.matrix.genes).length} 个基因 · ${names.length} 个样本`);if(parsed)overview.push(draft.matrix.direction==='samples'?'样本在行':'基因在行');}
       if(mapped && names.length)overview.push(`已映射 ${linked} / ${names.length} 个样本 · ${regions} 个区域`);
-      if(!mapped && names.length)overview.push('未选择 SVG，将按样本显示色块');
+      if(!draft.template && names.length)overview.push('未选择 SVG，将按样本显示色块');
       if(!names.length && (draft.template||draft.code))overview.push('待导入表达矩阵');
       summary.textContent=[...errors.values(),...(pending?['正在读取文件…']:overview)].join('　');summary.hidden=!summary.textContent;
       dir.disabled=!parsed||pending>0;unit.disabled=pending>0||(!draft.matrix&&!parsed);
       $('[data-advanced="matrix"]').disabled=pending>0;
-      $('[data-advanced="template"]').disabled=!draft.template||pending>0;
+      $('[data-advanced="template"]').disabled=!mapped||pending>0;
       apply.disabled=!dirty||!!errors.size||pending>0;
-      showPreview();
       return mapped;
     }
     function stageFiles(candidates,forcedKey){
@@ -209,7 +216,7 @@
       const files=e.dataTransfer.files,key=e.target.closest('[data-drop]')?.dataset.drop;
       stageFiles(files,files.length===1&&key!=='auto'?key:null);
     });
-    for(const b of dialog.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;showPreview();};
+    for(const b of dialog.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;update();};
     dir.onchange=()=>{dirty=true;view='matrix';update(true);};
     unit.onchange=()=>{dirty=true;if(draft.matrix)draft.matrix={...draft.matrix,unit:unit.value};view='matrix';update();};
     $('[data-advanced="matrix"]').onclick=()=>{
@@ -220,7 +227,12 @@
       draft.template=next;draft.code=next.colorCode||null;errors.delete('template');errors.delete('code');errors.delete('drop');dirty=true;view='template';update(true);
     }});
     for(const b of dialog.querySelectorAll('[data-close]'))b.onclick=()=>dialog.close();
-    apply.onclick=()=>{if(apply.disabled)return;const tpl=update();onApply({matrix:draft.matrix,template:tpl,code:draft.code});dialog.close();};
+    apply.onclick=()=>{
+      if(apply.disabled)return;
+      const tpl=update();
+      if(apply.disabled)return;
+      onApply({matrix:draft.matrix,template:tpl,code:draft.code});dialog.close();
+    };
     dialog.addEventListener('close',()=>dialog.remove(),{once:true});update();dialog.showModal();
   };
 })();
