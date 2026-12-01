@@ -55,8 +55,8 @@
     const missing = config.color(null, max);
     const palette = Array.from(config.palette);
     return {
-      gene: xmlText(config.gene), matrixName: xmlText(config.matrixName || ''), 
-      template:config.template || null, templateName: xmlText(config.template?.name || config.templateName || 'Pistil-1.svg'), unit: config.unit || 'FPKM',
+      sizePercent:window.EfpSize.validate(config.sizePercent), gene: xmlText(config.gene), matrixName: xmlText(config.matrixName || ''), 
+      template:config.template || null, templateName: xmlText(config.template?.name || config.templateName || 'template.svg'), unit: config.unit || 'FPKM',
       log: Boolean(config.log), scope: config.scope, sampleNames: Array.from(config.sampleNames, n => xmlText(n)),
       shapes: config.shapes || [], max, min, domain:[min,max], palette, missing, values: raw, transformed: values, inputValues:inputs,
       transform:config.transform || (config.log?'log':'raw'), mode, method:config.method || 'none',
@@ -248,7 +248,7 @@
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
     const chart = svgNode('svg', {
       class:'pistil-plate-svg', viewBox:`0 0 ${width} ${height}`, role:'group',
-      'aria-label': `${config.gene} 水稻雌蕊 ${config.unit} 表达图`,
+      'aria-label': `${config.gene} ${config.unit} 表达图`,
       preserveAspectRatio:'xMidYMid meet'
     });
     const tooltip = document.createElement('div');
@@ -312,7 +312,8 @@
     const insetH = tpl ? Math.max(130,Math.min(760,808*tpl.viewBox[3]/tpl.viewBox[2])) : 0;
     const chartBottom = tpl ? Math.ceil(67+insetH) : 266;
     const figureHeight = chartBottom + 86;
-    const svg = svgNode('svg', {version:'1.1',width:'180mm',height:(180*figureHeight/880)+'mm',viewBox:'0 0 880 '+figureHeight,'font-family':textFont});
+    const widthMM=180*config.sizePercent/100;
+    const svg = svgNode('svg', {version:'1.1',width:widthMM+'mm',height:(widthMM*figureHeight/880)+'mm',viewBox:'0 0 880 '+figureHeight,'font-family':textFont});
     svg.append(svgNode('title', {}, `${config.gene} · ${config.templateName} · ${unit(config)}`));
     svg.append(svgNode('desc', {}, `原始单位 ${config.unit}。填色使用 ${unit(config)}，${scopeName}。灰色表示未测值。样本为 ${config.sampleNames.join('、')}。`));
     svg.append(svgNode('metadata', {}, JSON.stringify({
@@ -334,7 +335,7 @@
       const fitted=templatePanel(config,36,52,808,insetH,'single-'+(++idCounter));
       svg.append(fitted);
     }else{
-      svg.append(svgNode('text', {x:844,y:38,'font-size':15,'text-anchor':'end',fill:'#55665b'},'水稻雌蕊 · Oryza sativa'));
+      svg.append(svgNode('text', {x:844,y:38,'font-size':15,'text-anchor':'end',fill:'#55665b'},config.templateName));
       const plot = svgNode('g', {id:'specimens',transform:'translate(0 37)'});
       shapes.forEach((shape,i) => {
         plot.append(makeSpecimen(shape, specimenPosition(shape, shapes), config.sampleNames[i], config.values[i], config.transformed[i], config, false));

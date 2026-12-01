@@ -147,37 +147,16 @@
       samples:sampleIndices.map(i=>sampleAxis.names[i]), missing};
   }
 
-  function exampleText(example, direction) {
-    if (!example?.samples || !example?.genes) {
-      const text=typeof example==='string'?example:example?.tsv;
-      if (typeof text!=='string') return '';
-      if (direction!=='samples') return text;
-      const grid=readMatrix(text);
-      const sampleAxis=axis(grid.columns),geneAxis=axis(grid.rowNames);
-      example=mappedData(grid,'genes',sampleAxis,geneAxis);
-    }
-    const {samples,genes}=example;
-    const escape = value => {
-      const s = value == null ? 'NA' : String(value);
-      return /[\t\n\r"]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-    };
-    const geneOrder = example.geneOrder || (genes instanceof Map ? Array.from(genes.keys()) : Object.keys(genes));
-    const values = name => genes instanceof Map ? genes.get(name) : genes[name];
-    const records=direction==='samples' ? [['sample', ...geneOrder],
-      ...samples.map((s,i) => [s,...geneOrder.map(g => values(g)[i])])] :
-      [['gene', ...samples], ...geneOrder.map(g => [g,...values(g)])];
-    return records.map(row=>row.map(escape).join('\t')).join('\r\n')+'\r\n';
+  function convertMatrix(parsed, hints, direction = 'auto') {
+    const mode = direction === 'auto' ? detectDirection(parsed,hints.samples,hints.genes).mode : direction;
+    const genesInRows = mode === 'genes';
+    const samples = axis(genesInRows ? parsed.columns : parsed.rowNames);
+    const genes = axis(genesInRows ? parsed.rowNames : parsed.columns);
+    const rows = genesInRows ? genes : samples;
+    rows.selected = new Set(rows.order);
+    return {...mappedData(parsed,mode,samples,genes),direction:mode};
   }
-  function saveExample(direction) {
-    const text = exampleText(window.EFP_EXAMPLE, direction);
-    if (!text) return;
-    const url = URL.createObjectURL(new Blob(['\uFEFF', text], {type:'text/tab-separated-values;charset=utf-8'}));
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = direction==='samples'?'pistil_samples_in_rows.tsv':'pistil_genes_in_rows.tsv';
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(url), 15000);
-  }
+  window.EfpMatrix = Object.freeze({parse:readMatrix,convert:convertMatrix});
 
   function node(tag, cls, content) {
     const e = document.createElement(tag);
@@ -193,7 +172,7 @@
       <div class="mi-axis-list"></div><div class="mi-pages"><button class="mi-prev" type="button">上一页</button><span class="mi-page-info"></span><button class="mi-next" type="button">下一页</button></div></div></details>`;
   }
 
-  window.openMatrixImport = function openMatrixImport({ sampleNames = [], unit: initialUnit = 'FPKM', geneNames = [], onApply } = {}) {
+  window.openMatrixImport = function openMatrixImport({ sampleNames = [], unit: initialUnit = 'FPKM', geneNames = [], initialFile, onApply } = {}) {
     if (activeDialog?.isConnected) { activeDialog.focus(); return; }
     if (typeof onApply !== 'function') return;
     const focusTarget = document.activeElement;
@@ -205,7 +184,6 @@
       <header class="mi-head"><h2 id="mi-title">导入表达矩阵</h2><button type="button" class="mi-close" aria-label="关闭">×</button></header>
       <div class="mi-body">
         <div class="mi-intro"><p>首行和首列填写名称，数值区填写表达量。空单元格或 NA 表示缺失。</p></div>
-        <div class="mi-examples"><span>下载示例</span><button type="button" class="mi-link mi-example" data-direction="genes">基因在行</button><button type="button" class="mi-link mi-example" data-direction="samples">样本在行</button></div>
         <div class="mi-tabs" role="group" aria-label="导入方式">
           <button type="button" data-mode="file" aria-pressed="true">选择文件</button>
           <button type="button" data-mode="paste" aria-pressed="false">粘贴矩阵</button>
@@ -228,9 +206,6 @@
     const unit=$('.mi-unit'), preview=$('.mi-preview'), status=$('.mi-status'), apply=$('.mi-apply');
     unit.value=initialUnit==='TPM'?'TPM':'FPKM';
     const orientation=$('#mi-orientation'), axisPanel=$('#mi-axis-panel'), sampleBox=$('#mi-samples'), geneBox=$('#mi-genes');
-    const examples=$('.mi-examples');
-    examples.hidden=!window.EFP_EXAMPLE;
-    for (const button of examples.querySelectorAll('button')) button.onclick=()=>saveExample(button.dataset.direction);
     function showStatus(message, error=false) {
       status.textContent=message;
       status.classList.toggle('mi-error',error);
@@ -330,7 +305,7 @@
     function orient() {
       if (!state.parsed)return;
       const suggested=detectDirection(state.parsed, Array.isArray(sampleNames)?sampleNames:[],
-        Array.isArray(geneNames)&&geneNames.length?geneNames:Object.keys(window.EFP_EXAMPLE?.genes||{}));
+        geneNames);
       const auto=orientation.value==='auto';
       state.direction=auto?suggested.mode:orientation.value;
       const genesOnRows=state.direction==='genes';
@@ -412,5 +387,6 @@
     },{once:true});
     document.body.append(dialog);
     dialog.showModal();
+    if(initialFile){state.file=initialFile;restore();}
   };
 })();

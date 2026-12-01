@@ -1,8 +1,7 @@
 (() => {
   'use strict';
   const ns = 'http://www.w3.org/2000/svg';
-  const original = window.EFP_EXAMPLE;
-  let rice = null;
+
 
   function add(parent, tag, attrs, text) {
     const n = document.createElementNS(ns,tag);
@@ -14,25 +13,6 @@
 
   function fromDrawing(svg,name) {
     return window.EfpTemplate.parse(new XMLSerializer().serializeToString(svg),name);
-  }
-
-  function riceTemplate() {
-    if (rice) return rice;
-    const svg=add(null,'svg',{viewBox:'0 0 880 225'});
-    const shapes=original.shapes;
-    const first=shapes[0].center, span=shapes[shapes.length-1].center-first;
-    shapes.forEach((shape,i)=>{
-      const cx=66+(shape.center-first)/span*748;
-      const name=original.samples[i];
-      add(svg,shape.tag,{
-        id:name,transform:'translate('+(cx-shape.center*1.72)+' '+(182-149*1.72)+') scale(1.72)',
-        [shape.tag==='path'?'d':'points']:shape.geom,fill:'#eaede9',stroke:'#293831',
-        'stroke-width':0.77,'stroke-linejoin':'round','stroke-linecap':'round'
-      });
-      add(svg,'text',{x:cx,y:212,'text-anchor':'middle','font-size':15,fill:'#516258'},name);
-    });
-    rice=fromDrawing(svg,'水稻雌蕊.svg');
-    return rice;
   }
 
   function sampleGrid(names) {
@@ -59,13 +39,7 @@
 
   function resolve(custom,names) {
     if (custom) return {kind:'custom',template:window.EfpTemplate.reconcile(custom,names)};
-    if (names.length===original.samples.length && names.every((name,i)=>name===original.samples[i])) {
-      return {kind:'rice',template:null};
-    }
-    if (names.length===original.samples.length && names.every(name=>original.samples.includes(name))) {
-      return {kind:'rice',template:window.EfpTemplate.reconcile(riceTemplate(),names)};
-    }
     return {kind:'grid',template:sampleGrid(names)};
   }
-  window.EfpStudioTemplate=Object.freeze({riceTemplate,resolve});
+  window.EfpStudioTemplate=Object.freeze({resolve});
 })();

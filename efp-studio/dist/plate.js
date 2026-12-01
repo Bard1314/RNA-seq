@@ -6,7 +6,7 @@
   const black = '#25312c';
   const secondary = '#46564d';
   const margin = 16;
-  const cellWidth = 200;
+  const baseCellWidth = 200;
   const columnGap = 16;
   const rowGap = 17;
   const drawingScale = 0.71;
@@ -79,12 +79,12 @@
     label(parent,x+12,y,'NA',size,{fill:secondary});
   }
 
-  function specimenX(shape, shapes) {
+  function specimenX(shape, shapes, cellWidth) {
     const span = shapes[shapes.length-1].center - shapes[0].center;
     return span > 0 ? 11 + (shape.center - shapes[0].center)/span * (cellWidth - 25) : cellWidth/2;
   }
 
-  function drawGene(parent, entry, layout, base, displaySamples, perGene, gradientID, insetH) {
+  function drawGene(parent, entry, layout, base, displaySamples, perGene, gradientID, insetH, cellWidth) {
     const {snap, geneLines, index} = entry;
     const g = element(parent,'g',{'data-gene':snap.gene,'data-gene-index':index,
       transform:'translate(' + (margin+layout*(cellWidth+columnGap)) + ' 0)'});
@@ -93,7 +93,7 @@
     if (snap.template) {
       g.append(window.PistilExport.templatePanel(snap,0,base-insetH,cellWidth-3,insetH,'gene-'+index));
     } else snap.shapes.forEach((shape,i) => {
-      const x = specimenX(shape,snap.shapes);
+      const x = specimenX(shape,snap.shapes,cellWidth);
       const value = snap.values[i];
       const sample = element(g,'g',{'data-sample':snap.sampleNames[i], 'data-raw':value ?? 'NA',
         'data-mapped':snap.transformed[i] ?? 'NA'});
@@ -110,7 +110,9 @@
     }
   }
 
-  function create({names,configForGene,columns=4}) {
+  function create({names,configForGene,columns=4,percent=100}) {
+    const ratio=window.EfpSize.validate(percent)/100;
+    const cellWidth=baseCellWidth*ratio;
     const ordered = Array.from(names);
     if (!ordered.length) throw new Error('没有可排版的基因。');
     if (!Number.isInteger(columns) || columns<1 || columns>6) throw new Error('组合图列数应为 1 到 6。');
@@ -139,7 +141,7 @@
     const sampleKey = longSamples ? first.sampleNames.map((name,i) =>
       linesFor((i+1)+'  '+name,9.5,keyWidth-3)) : [];
     const unit = first.scaleLabel;
-    const insetH = first.template ? Math.max(50,Math.min(325,(cellWidth-3)*first.template.viewBox[3]/first.template.viewBox[2])) : 0;
+    const insetH = first.template ? Math.max(50*ratio,Math.min(325*ratio,(cellWidth-3)*first.template.viewBox[3]/first.template.viewBox[2])) : 0;
     const rowOffsets = [0];
     rows.forEach(row => {
       row.base = (row.headingLines-1)*geneLeading + (first.template ? 19+insetH : 91);
@@ -203,7 +205,7 @@
       const firstIndex = startRow*columns;
       const lastIndex = Math.min(ordered.length,end*columns);
       const height = figureHeight(startRow,end);
-      const subject=first.template ? first.templateName : 'Rice pistil';
+      const subject=first.template ? first.templateName : 'Expression';
       const root = element(null,'svg',{version:'1.1',width:(width/unitsPerMM)+'mm',height:(height/unitsPerMM)+'mm',
         viewBox:'0 0 '+width+' '+height,'font-family':font,role:'img','aria-label':subject+' gene expression',
         'data-plate-rows':end-startRow,'data-start-row':startRow,'data-gene-count':lastIndex-firstIndex});
@@ -231,7 +233,7 @@
         const rowGroup=element(root,'g',{'data-plate-row':r,'data-y':top,'data-height':row.height,
           transform:'translate(0 '+top+')'});
         for (let c=0;c<columns && row.first+c<entries.length;c++) {
-          drawGene(rowGroup,entries[row.first+c],c,row.base,displaySamples,perGene,gradientID,insetH);
+          drawGene(rowGroup,entries[row.first+c],c,row.base,displaySamples,perGene,gradientID,insetH,cellWidth);
         }
         top += row.height+rowGap;
       }

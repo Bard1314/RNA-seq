@@ -55,11 +55,12 @@
     el('columns-field').hidden = single;
     el('plate-columns').disabled = zip || !!view.controller;
     el('output-format').disabled = !!view.controller;
+    sizeControl.disable(!!view.controller);
     el('plate-layout-label').textContent = single ? '当前基因 · '+view.sampleCount+' 个样本' : zip ?
       view.names.length.toLocaleString() + ' 张独立 SVG' : plate.rows.toLocaleString() + ' 行 × ' + Math.min(plate.columns,view.names.length) + ' 列';
     const mm = [mmWidth,mmHeight].map(formatNumber).join(' × ')+' mm';
     const px = [mmWidth,mmHeight].map(v=>Math.round(v*300/25.4).toLocaleString('zh-CN')).join(' × ')+' px';
-    el('plate-size-label').textContent = zip ? '每个基因随模式图尺寸导出' : (format==='tif' ? mm+' · '+px : mm);
+    el('plate-size-label').textContent = zip ? '每张宽 '+formatNumber(180*view.percent/100)+' mm' : (format==='tif' ? mm+' · '+px : mm);
     const note = el('preview-note');
     let message = '';
     if (zip) message = 'ZIP 包含每个基因各自的矢量图。';
@@ -77,16 +78,21 @@
     if (!view) return;
     const preview = el('plate-preview');
     if (view.single) {
+      const api=window.PistilExport;
+      const snap=api.snapshot({...view.configForGene(view.current),sizePercent:view.percent});
+      view.singleFilename=api.filename(snap);
+      view.singleSvg=new DOMParser().parseFromString(api.serialize(snap),'image/svg+xml').documentElement;
       preview.classList.remove('long-proof');
       preview.replaceChildren(view.singleSvg.cloneNode(true));
     } else {
       view.plate = window.PistilPlate.create({
-        names:view.names,configForGene:view.configForGene,columns:Number(el('plate-columns').value)
+        names:view.names,configForGene:view.configForGene,percent:view.percent,columns:Number(el('plate-columns').value)
       });
       const rows = view.plate.geneCount<=previewGeneLimit ? view.plate.rows : Math.min(previewRows,view.plate.rows);
       preview.classList.toggle('long-proof',rows>previewRows);
       preview.replaceChildren(view.plate.svg({startRow:0,rowCount:rows}));
     }
+    preview.style.setProperty('--proof-width',view.percent+'%');
     status('');
     updateControls();
   }
@@ -106,7 +112,7 @@
       let file;
       if (format==='zip') {
         file = await window.exportAllGenes({
-          names:session.names,configForGene:session.configForGene,signal:ctrl.signal,
+          names:session.names,configForGene:name=>({...session.configForGene(name),sizePercent:session.percent}),signal:ctrl.signal,
           onProgress:(count,total)=>{if (!ctrl.signal.aborted) status('正在打包 '+count+' / '+total+' 张 SVG');}
         });
       } else {
@@ -147,12 +153,9 @@
     const dialog = el('plate-dialog');
     if (dialog.open) return;
     view=session;
-    if (session.single) {
-      const api = window.PistilExport;
-      const snap = api.snapshot(session.configForGene(session.current));
-      session.singleFilename=api.filename(snap);
-      session.singleSvg = new DOMParser().parseFromString(api.serialize(snap),'image/svg+xml').documentElement;
-    }
+    session.percent=window.EfpSize.validate(session.percent);
+    sizeControl.set(session.percent);
+    el('export-size-label').textContent=session.single?'单图大小':'每张子图大小';
     const format=el('output-format');
     const zipOption=format.querySelector('[value="zip"]');
     zipOption.disabled=session.single;
@@ -166,6 +169,10 @@
     dialog.showModal();
   }
 
+  const sizeControl=window.EfpSize.control(el('plate-size'),'导出单张图大小',percent=>{
+    if(!view)return;
+    view.percent=percent;view.onSize(percent);updatePreview();
+  });
   const dialog=el('plate-dialog');
   el('plate-columns').addEventListener('change',updatePreview);
   el('output-format').addEventListener('change',()=>{

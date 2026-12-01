@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const example = window.EFP_EXAMPLE;
+  let colorCode=null, singlePercent=100, platePercent=100, mainSizeControl;
   const defaults = ['#0571B0','#92C5DE','#F7F7F7','#F4A582','#CA0020'];
   const missingColor = '#ACB4B1';
   const pageSize = 12;
@@ -34,7 +34,7 @@
       tx.onabort=()=>{ $('storage-status').textContent='本地保存未完成，当前标签页仍可使用'; };
     }catch{ $('storage-status').textContent='本地保存未完成，当前标签页仍可使用'; }
   }
-  function storeSettings(){save('options',{palette,transform:$('transform').value,scope:$('scope').value});}
+  function storeSettings(){save('options',{palette,transform:$('transform').value,scope:$('scope').value,singlePercent,platePercent});}
   function updatePalette(colors){
     palette=colors.slice();
     channels=palette.map(hex=>[1,3,5].map(pos=>parseInt(hex.slice(pos,pos+2),16)));
@@ -49,11 +49,7 @@
   function refreshTemplate(){
     const resolved=window.EfpStudioTemplate.resolve(chosenTemplate,matrix.samples);
     activeTemplate=resolved.template;
-    const isRice=resolved.kind==='rice';
-    $('taxon').hidden=!isRice;
-    $('workspace-title').textContent=isRice?'水稻雌蕊表达图谱':'基因表达图谱';
-    $('template-name').textContent=activeTemplate?.name || '水稻雌蕊.svg';
-    $('reset-template').hidden=isRice && !chosenTemplate;
+    $('template-name').textContent=activeTemplate.name;
     const missing=activeTemplate ? window.EfpTemplate.missing(activeTemplate,matrix.samples) : [];
     const linked=matrix.samples.length-missing.length;
     const key=activeTemplate?.colorCode;
@@ -65,23 +61,17 @@
     $('mapping-status').title=[detail,missing.length?'未映射样本：'+missing.join('、'):''].filter(Boolean).join('。');
     let notice='';
     if(linked===0){
-      notice=key ? '尚无区域对应当前矩阵样本。请在「导入颜色对照表」核对样本名与 SVG 原色，或更换对应文件。'
-        : '尚未建立区域对应关系。请导入颜色对照表，或在「更换 SVG / 映射区域」中逐个指定样本。';
+      notice=key ? '尚无区域对应当前矩阵样本。请在「输入文件」核对样本名与 SVG 原色，或更换对应文件。'
+        : '尚未建立区域对应关系。请导入颜色对照表，或在「输入文件」的「编辑区域映射」中逐个指定样本。';
       notice+=' 图中显示的是模板原色。';
     }else if(missing.length){
       notice='有 '+missing.length+' 个矩阵样本尚未映射。已分配区域按表达量着色，其余区域保留模板原色。';
     }else if(report && !report.matchedRegions){
-      notice='颜色表与当前文件没有可用匹配。已分配的区域使用手动映射，可在「导入颜色对照表」中核对。';
+      notice='颜色表与当前文件没有可用匹配。已分配的区域使用手动映射，可在「输入文件」中核对。';
     }
     $('mapping-notice').textContent=notice;
     $('mapping-notice').hidden=!notice;
     $('export-svg').disabled=$('batch-btn').disabled=linked===0;
-  }
-  function editTemplate(starter,startAt){
-    window.EfpTemplate.open({
-      template:starter,sampleNames:matrix.samples,startAt,
-      onApply:next=>{chosenTemplate=next;save('template',next);refreshTemplate();picked=-1;render();}
-    });
   }
   function normalizationNote(c){
     const target=c.scope==='sample'?'在每个样本内比较不同基因':c.scope==='gene'?'在每个基因内比较不同样本':'在整个矩阵中比较基因和样本';
@@ -91,14 +81,23 @@
   }
   function useMatrix(next){
     matrix=next;
+    $('workspace').hidden=!next;$('dataset-info').hidden=!next;$('empty-workspace').hidden=!!next;
+    $('template-info').hidden=!next&&!chosenTemplate&&!colorCode;
+    if(!next){
+      $('template-name').textContent=chosenTemplate?.name||'尚未选择';
+      $('mapping-status').textContent=colorCode?'颜色映射文件 · '+colorCode.name:'';
+      $('batch-btn').disabled=true;
+      $('empty-title').textContent=chosenTemplate||colorCode?'等待表达矩阵':'工作区为空';
+      return;
+    }
+
     geneNames=next.geneOrder||Object.keys(next.genes);
-    current=next===example?'EPFL10':geneNames[0];
+    current=geneNames[0];
     refreshTemplate();
     picked=-1;page=0;$('gene-search').value='';
     $('source-label').textContent=matrix.source;$('source-label').title=matrix.source;
     $('dataset-count').textContent=geneNames.length.toLocaleString()+' 个基因 · '+matrix.samples.length+' 个样本';
     $('dataset-unit').textContent=matrix.unit;
-    $('reset-demo').hidden=matrix===example;
     $('transform').options[0].textContent='log₂('+matrix.unit+' + 1)';
     $('transform').options[1].textContent='原始 '+matrix.unit;
     $('raw-header').textContent=matrix.unit;
@@ -107,8 +106,8 @@
   function configForGene(gene){
     const engine=window.EFPNormalization.prepare(matrix,$('transform').value,$('scope').value);
     const base=engine.forGene(gene);
-    return {...base,gene,sampleNames:matrix.samples,shapes:example.shapes,
-      template:activeTemplate,templateName:activeTemplate?.name||'Pistil-1.svg',unitLabel:base.scaleLabel,
+    return {...base,gene,sampleNames:matrix.samples,sizePercent:singlePercent,
+      template:activeTemplate,templateName:activeTemplate.name,unitLabel:base.scaleLabel,
       palette,format:fmt,color:value=>getColor(value,base.min,base.max),
       selectSample,matrixName:matrix.source,unit:matrix.unit};
   }
@@ -216,26 +215,35 @@
         onApply:colors=>{updatePalette(colors);render();storeSettings();}
       });
     };
-    $('import-btn').onclick=()=>{
-      const candidates=new Set(matrix.samples);
-      if (chosenTemplate?.colorCode) for(const entry of chosenTemplate.colorCode.entries) candidates.add(entry.sample);
-      if (chosenTemplate) for (const region of [...chosenTemplate.regions,...(chosenTemplate.groups||[])]) {
-        if(region.sourceId) candidates.add(region.sourceId);
-        if(region.label) candidates.add(region.label);
+    $('import-btn').onclick=()=>window.openInputFiles({matrix,template:chosenTemplate,code:colorCode,onApply:next=>{
+      const keepGene=matrix===next.matrix?current:null;
+      chosenTemplate=next.template;colorCode=next.code;
+      useMatrix(next.matrix);
+      if(keepGene && geneNames.includes(keepGene)){current=keepGene;geneList();render();}
+      if(db){
+        try{
+          const tx=db.transaction(storeName,'readwrite'),store=tx.objectStore(storeName);
+          for(const [key,value] of [['matrix',next.matrix],['template',chosenTemplate],['colorCode',colorCode]]){
+            if(value==null)store.delete(key);else store.put(value,key);
+          }
+          tx.onabort=()=>{$('storage-status').textContent='文件已载入，本次更改未保存到浏览器';};
+        }catch{$('storage-status').textContent='文件已载入，本次更改未保存到浏览器';}
       }
-      window.openMatrixImport({sampleNames:[...candidates],geneNames,unit:matrix.unit,
-        onApply:next=>{useMatrix(next);save('matrix',next);}});
-    };
-    $('template-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate());
-    $('color-code-btn').onclick=()=>editTemplate(activeTemplate || window.EfpStudioTemplate.riceTemplate(),'color-code');
-    $('reset-template').onclick=()=>{
-      if(matrix.samples.length===6 && matrix.samples.every(name=>example.samples.includes(name))){
-        chosenTemplate=null;save('template',null);refreshTemplate();picked=-1;render();
-      }else editTemplate(window.EfpStudioTemplate.riceTemplate());
-    };
-    $('reset-demo').onclick=()=>{useMatrix(example);save('matrix',null);};
+    }});
+    function setSingle(percent){
+      singlePercent=percent;mainSizeControl.set(percent);
+      const viewport=$('figure-stage').parentElement;
+      viewport.style.setProperty('--figure-ratio',String(percent/100));
+      viewport.dataset.scaled=String(percent!==100);
+    }
+    mainSizeControl=window.EfpSize.control($('single-size'),'单图大小',percent=>{setSingle(percent);storeSettings();});
+    setSingle(singlePercent);
     const openExport = single => window.openExpressionExport({
-      single, current, names:geneNames, configForGene, source:matrix.source, sampleCount:matrix.samples.length
+      single,current,names:geneNames,configForGene,source:matrix.source,sampleCount:matrix.samples.length,
+      percent:single?singlePercent:platePercent,onSize:percent=>{
+        if(single)setSingle(percent);else platePercent=percent;
+        storeSettings();
+      }
     });
     $('export-svg').onclick=()=>openExport(true);
     $('batch-btn').onclick=()=>openExport(false);
@@ -243,14 +251,16 @@
   async function init(){
     let saved,options;
     try{
-      await openStorage();[saved,options,chosenTemplate]=await Promise.all([read('matrix'),read('options'),read('template')]);
+      await openStorage();[saved,options,chosenTemplate,colorCode]=await Promise.all([read('matrix'),read('options'),read('template'),read('colorCode')]);
+      colorCode=colorCode||chosenTemplate?.colorCode||null;
       $('storage-status').textContent='数据、模式图与配色仅保存在当前浏览器';
     }catch{$('storage-status').textContent='数据与配色仅在本次页面中使用';}
     const custom=options?.palette;
     updatePalette(Array.isArray(custom)&&custom.length===5&&custom.every(v=>/^#[a-f0-9]{6}$/i.test(v))?custom:defaults);
     if(['raw','log'].includes(options?.transform))$('transform').value=options.transform;
     if(Array.from($('scope').options).some(o=>o.value===options?.scope))$('scope').value=options.scope;
-    useMatrix(saved&&saved.genes&&saved.samples?.length>0?saved:example);
+    singlePercent=window.EfpSize.validate(options?.singlePercent);platePercent=window.EfpSize.validate(options?.platePercent);
+    useMatrix(saved?.genes&&saved.samples?.length?saved:null);
     bind();
   }
   init();
